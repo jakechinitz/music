@@ -1,0 +1,526 @@
+/* Styles for the Learn section. */
+
+/* ---- Layout ---- */
+
+/* On narrow screens the tab bar scrolls sideways instead of wrapping its labels. */
+.learn-tabs {
+  overflow-x: auto;
+}
+
+.learn-tabs .tabs__tab {
+  white-space: nowrap;
+}
+
+.learn-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.learn-columns--wide {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+}
+
+@media (max-width: 900px) {
+  .learn-columns,
+  .learn-columns--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.learn-overview__bar {
+  margin-top: 10px;
+  max-width: 420px;
+}
+
+.learn-overview__next {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.learn-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 12px var(--gap);
+}
+
+.learn-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.learn-details[open] summary {
+  margin-bottom: 12px;
+}
+
+.learn-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.learn-resources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.learn-resources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+/* ---- Skill tree ---- */
+
+.learn-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.learn-tree__edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.learn-tree__edges path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.24;
+  transition: opacity 120ms;
+}
+
+.learn-tree__edges .learn-tree__edge--met {
+  stroke: var(--good);
+  stroke-dasharray: none;
+  opacity: 0.55;
+}
+
+/* While a skill is pointed at, only its own prerequisite lines stand out. */
+.learn-tree--focused .learn-tree__edges path {
+  opacity: 0.1;
+}
+
+.learn-tree--focused .learn-tree__edges .learn-tree__edge--active {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.learn-tree__stage-name {
+  /* Sits above the connecting lines with a solid background, so lines pass behind the text. */
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding-right: 10px;
+  background: var(--bg);
+}
+
+.learn-tree__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 30px 14px;
+}
+
+.learn-node {
+  /* Above the connecting lines, so a line never crosses a label. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms, transform 120ms;
+}
+
+.learn-node:hover {
+  transform: translateY(-1px);
+  border-color: var(--text-muted);
+}
+
+.learn-node__icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 0.85rem;
+}
+
+.learn-node__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.learn-node__title {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.learn-node__state {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Muted colours instead of transparency: the lines behind must not show through. */
+.learn-node--locked {
+  border-color: color-mix(in srgb, var(--border) 60%, var(--bg));
+  background: color-mix(in srgb, var(--surface) 55%, var(--bg));
+}
+
+.learn-node--locked .learn-node__title,
+.learn-node--locked .learn-node__icon {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.learn-node--available {
+  border-color: var(--accent);
+}
+
+.learn-node--available .learn-node__state {
+  color: var(--accent);
+}
+
+.learn-node--learning {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.learn-node--learning .learn-node__icon {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.learn-node--mastered {
+  border-color: color-mix(in srgb, var(--good) 60%, transparent);
+}
+
+.learn-node--mastered .learn-node__icon {
+  background: var(--good);
+  color: var(--accent-contrast);
+}
+
+.learn-node--mastered .learn-node__state {
+  color: var(--good);
+}
+
+@media (max-width: 760px) {
+  .learn-tree__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 10px;
+  }
+}
+
+/* ---- Skill page, drills, timers ---- */
+
+.learn-drill {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.learn-drill:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.learn-drill p {
+  margin-top: 6px;
+}
+
+.learn-clock {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.learn-clock--small {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.learn-done-mark {
+  color: var(--good);
+  font-size: 0.85rem;
+}
+
+.learn-instructions {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.learn-plan {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.learn-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.learn-check input {
+  margin-top: 5px;
+  accent-color: var(--good);
+}
+
+.learn-hours {
+  width: 90px;
+}
+
+/* ---- Practice calendar ---- */
+
+.learn-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.learn-calendar__weekday {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.learn-calendar__day {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.learn-calendar__day--practised {
+  background: var(--good);
+  border-color: var(--good);
+}
+
+.learn-calendar__day--today {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.learn-calendar__day--future {
+  opacity: 0.3;
+}
+
+/* ---- Session timetable ---- */
+
+.learn-blocks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.learn-block button {
+  display: grid;
+  grid-template-columns: 44px 92px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-left: 3px solid var(--instrument);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.learn-block button:not(:disabled) {
+  cursor: pointer;
+}
+
+.learn-block button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--text) 8%, var(--surface-raised));
+}
+
+.learn-block__time,
+.learn-block__kind {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.learn-block__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.learn-block--learn button {
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.learn-block--hands-off button {
+  border-left-color: var(--voice);
+}
+
+.learn-block--play button,
+.learn-block--consolidate button,
+.learn-block--review button {
+  border-left-color: var(--master);
+}
+
+.learn-block--break button,
+.learn-block--meal button {
+  border-left-color: var(--good);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.learn-block--wrap-up button,
+.learn-block--warmup button {
+  border-left-color: var(--text-muted);
+}
+
+.learn-block--done {
+  opacity: 0.45;
+}
+
+.learn-block--current button {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@media (max-width: 520px) {
+  .learn-block button {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+  }
+
+  .learn-block__kind {
+    display: none;
+  }
+}
+
+/* ---- Tuner ---- */
+
+.learn-tuner__strings {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.learn-tuner__string {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+.learn-tuner__string--active {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.learn-tuner__string--in-tune {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.learn-tuner__dial {
+  position: relative;
+  height: 44px;
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.learn-tuner__zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 10px;
+  background: color-mix(in srgb, var(--good) 25%, transparent);
+}
+
+.learn-tuner__needle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--warn);
+  transition: left 90ms linear;
+}
+
+.learn-tuner__dial--in-tune .learn-tuner__needle {
+  background: var(--good);
+}
+
+.learn-tuner__readout {
+  min-height: 1.5em;
+  text-align: center;
+}
+
+/* ---- Metronome ---- */
+
+.learn-metronome__bpm {
+  font-family: var(--mono);
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.learn-metronome__beats {
+  display: flex;
+  gap: 8px;
+}
+
+.learn-metronome__beat {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.learn-metronome__beat--first {
+  border-color: var(--accent);
+}
+
+.learn-metronome__beat--on {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.learn-metronome__beat--first.learn-metronome__beat--on {
+  background: var(--accent);
+  border-color: var(--accent);
+}

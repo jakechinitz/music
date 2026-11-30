@@ -1,0 +1,57 @@
+.assistant__log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  min-height: 120px;
+  overflow-y: auto;
+}
+
+.assistant__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.assistant__suggestions p {
+  width: 100%;
+}
+
+.assistant__turn {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  max-width: 92%;
+  font-size: 0.9rem;
+}
+
+.assistant__turn--user {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+}
+
+.assistant__turn--assistant {
+  align-self: flex-start;
+  background: var(--surface-raised);
+}
+
+.assistant__changes {
+  margin: 6px 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.assistant__problem {
+  color: var(--warn);
+  font-size: 0.8rem;
+}
+
+.assistant__form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.assistant__form textarea {
+  flex: 1;
+}

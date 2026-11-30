@@ -1,0 +1,78 @@
+.live-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 140px;
+}
+
+.live-meter {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-volume {
+  width: 260px;
+}
+
+.live-now {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.live-now__section {
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+.live-now__chord {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.live-now__next {
+  font-size: 1.8rem;
+  font-family: var(--mono);
+}
+
+.live-now__status {
+  text-align: right;
+}
+
+.live-now__lock {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.live-now__lock--searching {
+  color: var(--warn);
+}
+
+.live-reference {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.live-reference th,
+.live-reference td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.live-reference th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+}

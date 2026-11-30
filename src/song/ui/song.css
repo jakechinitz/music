@@ -1,0 +1,195 @@
+/* Timeline, scene editor and chart editor shared by Live and Studio. */
+
+.song-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.song-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  text-align: left;
+}
+
+.song-section--base {
+  cursor: pointer;
+  justify-content: flex-start;
+  min-width: 110px;
+}
+
+.song-section--selected {
+  border-color: var(--accent);
+}
+
+.song-section--playing {
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 1px var(--good);
+}
+
+.song-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.song-section__name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.song-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.song-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(46px, auto));
+  gap: 3px;
+}
+
+.song-bar {
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.song-bar--cue {
+  border-bottom: 2px solid var(--master);
+}
+
+.song-bar--selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+}
+
+.song-bar--current {
+  background: var(--good);
+  border-color: var(--good);
+  color: #062312;
+  font-weight: 700;
+}
+
+.song-cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.song-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.scene-editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: var(--gap);
+}
+
+.scene-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scene-strip h3 {
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--border);
+}
+
+.scene-strip--voice h3 {
+  border-color: var(--voice);
+}
+
+.scene-strip--instrument h3 {
+  border-color: var(--instrument);
+}
+
+.scene-strip--master h3 {
+  border-color: var(--master);
+}
+
+.effect-row {
+  padding: 6px 8px;
+  border-radius: var(--radius-small);
+  border: 1px solid transparent;
+}
+
+.effect-row--on {
+  background: var(--surface-raised);
+  border-color: var(--border);
+}
+
+.effect-row__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.effect-row__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.effect-row--on .effect-row__toggle {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.effect-row__toggle input {
+  accent-color: var(--accent);
+}
+
+.effect-row__params {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+/* Scene editor beside the assistant; stacked on narrow screens. */
+.song-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .song-columns {
+    grid-template-columns: 1fr;
+  }
+}

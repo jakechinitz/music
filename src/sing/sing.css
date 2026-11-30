@@ -1,0 +1,213 @@
+/* Styles for the Sing section. */
+
+.sing-roll {
+  display: block;
+  width: 100%;
+  height: 320px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sing-status {
+  min-height: 3.2em;
+  font-size: 1.05rem;
+}
+
+.sing-status--listen {
+  color: var(--accent);
+}
+
+.sing-status--sing {
+  color: var(--text);
+}
+
+.sing-countdown {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.sing-countdown__bar {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: sing-countdown linear forwards;
+}
+
+@keyframes sing-countdown {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.sing-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.sing-review {
+  padding-left: 10px;
+  border-left: 3px solid var(--border);
+}
+
+.sing-review--good {
+  border-left-color: var(--good);
+}
+
+.sing-review--ok {
+  border-left-color: var(--warn);
+}
+
+.sing-review--bad {
+  border-left-color: var(--bad);
+}
+
+p.sing-review--good {
+  color: var(--good);
+}
+
+p.sing-review--ok {
+  color: var(--warn);
+}
+
+p.sing-review--bad {
+  color: var(--bad);
+}
+
+.sing-outcome {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.sing-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+}
+
+.sing-score__value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sing-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px 24px;
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+}
+
+.sing-metrics dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.sing-tip {
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-small);
+  background: var(--surface-raised);
+}
+
+.sing-tip h3 {
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.sing-howto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.sing-big {
+  font-size: 1.6rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.sing-routine-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.sing-days {
+  display: flex;
+  gap: 5px;
+}
+
+.sing-day {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.sing-day--done {
+  background: var(--good);
+  border-color: var(--good);
+}
+
+.sing-exercise-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sing-trend {
+  font-size: 0.85rem;
+  font-family: var(--mono);
+}
+
+.sing-trend--up {
+  color: var(--good);
+}
+
+.sing-trend--down {
+  color: var(--bad);
+}
+
+.sing-sparkline {
+  color: var(--voice);
+}
+
+.sing-consensus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.sing-resources {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
