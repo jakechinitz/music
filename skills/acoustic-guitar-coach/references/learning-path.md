@@ -35,6 +35,12 @@ Sit comfortably, know the parts and string names, and get the guitar in tune.
 
 **Got it when:** You can pick up the guitar, tune all six strings in under two minutes and name any open string without thinking.
 
+**Watch**
+
+- [How to (Really) Hold a Guitar When Playing](https://www.youtube.com/watch?v=MlV6WhM9YhE) — JustinGuitar. Sitting posture and guitar position, the basics of holding it comfortably
+- [How to Tune A Guitar for Beginners (Guitar Basics - Lesson 4)](https://www.youtube.com/watch?v=HfjWaIgRddI) — Andy Guitar. Andy Guitar's step-by-step tuning lesson for beginners
+- [How to Tune Your Guitar For Beginners](https://www.youtube.com/watch?v=X2EmpWr9vUc) — JustinGuitar. Justin's beginner tuning lesson with a tuner
+
 **Read and courses**
 
 - [Before You Begin: Guitar Basics (Grade 1, Module 0)](https://www.justinguitar.com/modules/before-you-begin-guitar-basics) — JustinGuitar. Free module: tuning, holding the guitar, holding a pick, chord boxes; the standard first stop.
@@ -60,6 +66,12 @@ Press strings so every note rings clearly, and wake up all four fingers. Builds 
 - **One-string melody** (2 min): On the 1st string, play frets 0-0-7-7-9-9-7, 5-5-4-4-2-2-0 (Twinkle Twinkle). Use one finger and slide between frets, listening for a clear note every time.
 
 **Got it when:** You can play the 1-2-3-4 exercise across all six strings with every note clear and no buzzing.
+
+**Watch**
+
+- [Body Posture and Finger Placement Exercise (Guitar Lesson BC-106) Guitar for beginners](https://www.youtube.com/watch?v=IscDj_-Nr0s) — JustinGuitar. Posture and a finger-placement exercise for clean fretted notes
+- [How to Avoid Finger Pain When Learning Guitar](https://www.youtube.com/watch?v=VB0vWNqNMbA) — JustinGuitar. Sore fingertips: how hard to press and how to avoid finger pain
+- [Finger Dexterity Exercise Guitar #1 - Spider Exercises](https://www.youtube.com/watch?v=DBNNf4Ri3yc) — Lauren Bateman. Spider exercise to wake up all four fingers, one finger per fret
 
 **Read and courses**
 
@@ -87,6 +99,12 @@ Three open chords that unlock hundreds of songs. Builds on: Fret clean notes.
 
 **Got it when:** You can form A, D and E from memory, each within about three seconds, with every string ringing.
 
+**Watch**
+
+- [How to Play the D Chord on Guitar](https://www.youtube.com/watch?v=QkrIZBLZEXw) — JustinGuitar. The D chord, finger by finger
+- [Beginner Acoustic Guitar Lesson 2 - The A Major Chord](https://www.youtube.com/watch?v=6ny8htqHHuM) — Marty Music. The A major chord taught by a second teacher
+- [How to Play the E Chord | Guitar for Beginners](https://www.youtube.com/watch?v=9NSoRXC9PJI) — JustinGuitar. The E chord and keeping all six strings ringing
+
 **Read and courses**
 
 - [How To Play The D Chord](https://www.justinguitar.com/guitar-lessons/how-to-play-the-d-chord-b1-105) — JustinGuitar. First chord in the Grade 1 course.
@@ -112,6 +130,12 @@ Keep an even pulse with down strums while counting out loud. Builds on: Hold it 
 - **Lean on beat one** (1 min): Same steady down strums, but make beat 1 of each bar a little louder than 2, 3 and 4. This is what makes strumming sound like music instead of a machine.
 
 **Got it when:** You can strum four even down strums per bar for a full minute at 80 bpm without drifting off the click.
+
+**Watch**
+
+- [Your FIRST Strumming Pattern EVER! | Guitar for Beginners](https://www.youtube.com/watch?v=n45PDizCRLw) — JustinGuitar. First strumming pattern: steady down strums in time while counting
+- [WHY and HOW? Foot Tapping While Playing | Guitar for Beginners](https://www.youtube.com/watch?v=RPBtKqD6ddQ) — JustinGuitar. Why and how to tap your foot on the beat while strumming
+- [Rhythm Guitar Lessons for BEGINNERS - How to Count Rhythm on Guitar](https://www.youtube.com/watch?v=iXOvC_j_Rz8) — Lauren Bateman. Counting the beat out loud while strumming, from a second teacher
 
 **Read and courses**
 
@@ -142,6 +166,12 @@ Change between chords in time — the single biggest hurdle for beginners. Build
 
 **Got it when:** You score 30 or more on one-minute changes for every pair of A, D and E, and can change between them at 60 bpm without stopping your strumming.
 
+**Watch**
+
+- [Get FASTER Chord Changes On Guitar!](https://www.youtube.com/watch?v=mAgc7hr44WM) — JustinGuitar. Faster chord changes with the One-Minute Changes drill
+- [A, D, and E - Easy Chord Changes Using Anchor Fingers](https://www.youtube.com/watch?v=McSfLPmXcLw) — JustinGuitar. Anchor fingers between A, D and E
+- [Change Chords FASTER on Guitar for Beginners](https://www.youtube.com/watch?v=VaegrntyEgk) — Andy Guitar. Andy Guitar's beginner tips for changing chords faster
+
 **Read and courses**
 
 - [Stage 1: One Minute Changes](https://www.justinguitar.com/guitar-lessons/stage-1-one-minute-changes-bc-115) — JustinGuitar. The famous timed chord-change drill; aim for ~30 changes per minute before moving on.
@@ -170,6 +200,12 @@ Add Em, Am, Dm, G and C — with these eight chords you can play most songs. Bui
 
 **Got it when:** You can play all eight open chords (A, D, E, Em, Am, Dm, G, C) from memory with clean notes, and loop G–Em–C–D at 60 bpm.
 
+**Watch**
+
+- [8 Open Chords That You Should Know! | Guitar for Beginners](https://www.youtube.com/watch?v=lRJ_d3PqPIQ) — JustinGuitar. Overview of the eight essential open chords, including Em, Am, Dm, G and C
+- [First 7 Chords To Learn on Guitar](https://www.youtube.com/watch?v=R_qmvyUDvEc) — Andy Guitar. The first open chords to learn, shown slowly with finger placement
+- [The 7 Chords You NEED To Know - Beginner Chords For Acoustic Guitar](https://www.youtube.com/watch?v=lTPHjzI0mF8) — Lauren Bateman. The core beginner open chords from a third teacher
+
 **Read and courses**
 
 - [The 8 Essential Beginner Chord Grips](https://www.justinguitar.com/guitar-lessons/the-8-essential-beginner-chord-grips-b1-701) — JustinGuitar. Review of all eight Grade 1 open chords (A, D, E, Am, Em, Dm, C, G).
@@ -196,6 +232,12 @@ Add up-strums and learn the patterns that fit almost every song. Builds on: Stea
 
 **Got it when:** You can play Old Faithful on a single chord for a minute at 80 bpm with a hand that never stops swinging.
 
+**Watch**
+
+- [The Most Common Strumming Pattern of All Time! Guitar for Beginners](https://www.youtube.com/watch?v=6LmQCdt_ZhQ) — JustinGuitar. Justin's 'Old Faithful' pattern, the most common strumming pattern
+- [Beginner Guitar Strumming: Learn the 'Down Down Up Up' Pattern](https://www.youtube.com/watch?v=aF661jj7QdU) — Marty Music. The 'down down up up' pattern taught step by step
+- [Top 5 Strumming Patterns for Acoustic Guitar (must know!)](https://www.youtube.com/watch?v=4bPp3-p0H2k) — Andy Guitar. Five common acoustic strumming patterns to try once Old Faithful is solid
+
 **Read and courses**
 
 - [Metronome, Stretches & THE Pattern (Grade 1, Module 4)](https://www.justinguitar.com/modules/metronome-stretches-the-pattern) — JustinGuitar. Module containing 'THE Strumming Pattern' (Old Faithful) lesson and practice schedule.
@@ -221,6 +263,12 @@ Play three- and four-chord songs from start to finish. Builds on: Fast chord cha
 - **Play along with the record** (3 min): Put the original recording on and play along with four down strums per bar. Do not stop when you get lost — find your place and jump back in at the next chord.
 
 **Got it when:** You can play two complete songs from beginning to end without stopping, at or near the original tempo.
+
+**Watch**
+
+- [Super EASY 3 Chord Songs using A, D, E | Guitar for Beginners](https://www.youtube.com/watch?v=p5Ln39q8cj4) — JustinGuitar. Three-chord songs using just A, D and E
+- [Beginner Play Along with Three Little Birds by Bob Marley Guitar Lesson Guitar-aoke](https://www.youtube.com/watch?v=1hOYm1iQr3o) — JustinGuitar. Play along with Three Little Birds: a first whole song with A, D and E
+- [Play 20 guitar songs with 3 EASY chords - E, A and D major](https://www.youtube.com/watch?v=lr9yxVx-KWc) — Andy Guitar. Twenty songs with E, A and D to pick a first song from
 
 **Read and courses**
 
@@ -250,6 +298,12 @@ Read the two notations nearly all guitar music is written in. Builds on: Fret cl
 
 **Got it when:** Given the tab of a simple riff you have never seen, you can play it slowly without help.
 
+**Watch**
+
+- [How to Read Guitar TABs made EASY for Beginners!](https://www.youtube.com/watch?v=9xsG7n4Jalo) — JustinGuitar. How to read tab: lines are strings, numbers are frets
+- [How to Read Guitar TAB & Chord Boxes (Guitar Basics - Lesson 6)](https://www.youtube.com/watch?v=E5Kne6ElzI0) — Andy Guitar. Tab and chord boxes in one short lesson
+- [How to Read Guitar Chord Charts](https://www.youtube.com/watch?v=LlN2yrFQKzY) — JustinGuitar. How to read chord charts: strings, frets, dots, x and o
+
 **Read and courses**
 
 - [Metronome, Stretches & THE Pattern (Grade 1, Module 4)](https://www.justinguitar.com/modules/metronome-stretches-the-pattern) — JustinGuitar. Module containing the 'How To Read Guitar TAB' lesson.
@@ -275,6 +329,12 @@ Lock to a metronome and feel eighth and sixteenth notes. Builds on: Strumming pa
 - **Keep time through silence** (1 min): Metronome at 70 bpm. Strum a chord for one bar, then stay silent for one bar while still counting and moving your hand, and come back in exactly on beat 1. Repeat eight times.
 
 **Got it when:** You can switch between quarter, eighth and sixteenth-note strumming at 70 bpm without losing the click.
+
+**Watch**
+
+- [HOW and WHY to Use a Metronome | Guitar for Beginners](https://www.youtube.com/watch?v=sNa44EmrsDc) — JustinGuitar. How and why to practise with a metronome
+- [Difference Between 8th and 16th Note Strumming - Guitar Lesson Tutorial [QA-001] - JustinGuitar](https://www.youtube.com/watch?v=xkNTYfum2pI) — JustinGuitar. The difference between eighth- and sixteenth-note strumming
+- [How To Count Rhythm On Guitar - Guitar Rhythm Basics](https://www.youtube.com/watch?v=YQ9H_tbiRug) — Lauren Bateman. Counting quarter, eighth and sixteenth notes on guitar
 
 **Read and courses**
 
@@ -303,6 +363,12 @@ The famous beginner wall: learn the small F first, then the full barre. Builds o
 
 **Got it when:** You can change to a small F in time in the C–Am–F–G loop at 70 bpm and all four strings ring.
 
+**Watch**
+
+- [The Easiest F Chord Guitar Lesson You'll Find :)](https://www.youtube.com/watch?v=4cR1sa1_d_8) — JustinGuitar. Justin's easiest way into the F chord, building up step by step
+- [Beginner Lesson 7 F Major Chord](https://www.youtube.com/watch?v=yrn3kbBaOMI) — Marty Music. The F major chord taught step by step by a second teacher
+- [Pain Free F Chord for Beginners](https://www.youtube.com/watch?v=vUNxt5EvXv8) — Lauren Bateman. A pain-free F for beginners, without squeezing
+
 **Read and courses**
 
 - [The F Chord](https://www.justinguitar.com/guitar-lessons/the-f-chord-b2-901) — JustinGuitar. The community's go-to F chord lesson; builds F from the E shape.
@@ -327,6 +393,12 @@ Small changes to chords you know that add colour and movement. Builds on: More o
 - **Twelve-bar blues in A** (2 min): Four strums per bar at 70 bpm: A7 ×4 bars, D7 ×2, A7 ×2, E7 ×1, D7 ×1, A7 ×1, E7 ×1. Loop it. This is the most-played chord sequence in history.
 
 **Got it when:** You can decorate D and A with sus chords without stopping your strumming, and play a twelve-bar blues in A from memory.
+
+**Watch**
+
+- [The Ultimate Sus Chords Guide For Beginners :)](https://www.youtube.com/watch?v=otjuDwSMRjk) — JustinGuitar. Beginner guide to sus2 and sus4 chords and how to use them
+- [7th Chord Grips & Variations For Beginners Guitar Players](https://www.youtube.com/watch?v=JBUKxR_y0nA) — JustinGuitar. Open seventh chord grips and variations for beginners
+- [The beauty of Sus2/Sus4 and  Barre Chords! (Music theory ep. 4)](https://www.youtube.com/watch?v=WOr7gRlWe5o) — Paul Davids. Why sus2 and sus4 sound the way they do (theory; also touches on barre chords)
 
 **Read and courses**
 
@@ -353,6 +425,12 @@ Put the pick down and play chords one string at a time. Builds on: More open cho
 - **Thumb finds the root** (2 min): Play the same pattern through G (thumb on 6th), C (5th), D (4th), Em (6th), twice each, metronome at 60 bpm with one note per click.
 
 **Got it when:** You can fingerpick p-i-m-a-m-i through G–C–D–Em at 60 bpm without looking at your picking hand.
+
+**Watch**
+
+- [Finger Style For Beginners. Start Here.](https://www.youtube.com/watch?v=2WB8otOcz78) — JustinGuitar. Where to start with fingerstyle: finger names, hand position, first patterns
+- [2 MUST KNOW Beginner Fingerpicking Patterns](https://www.youtube.com/watch?v=UWY1OnCXPB0) — Lauren Bateman. Two beginner fingerpicking patterns over open chords
+- [Beginner Fingerpicking Guitar Lesson - How to play Fingerstyle Guitar For a Beginner](https://www.youtube.com/watch?v=RY3BllNolnY) — Marty Music. A full beginner fingerpicking lesson from a third teacher
 
 **Read and courses**
 
@@ -382,6 +460,12 @@ Two movable shapes that give you every major and minor chord. Builds on: The F c
 
 **Got it when:** You can play F, G, A, Bm and C as barre chords with clean notes and change between open and barre chords in time at 70 bpm.
 
+**Watch**
+
+- [E Shape Barre Chord Grip, Major and Minor (Guitar Lesson  IM-111) How to play IF Stage 1](https://www.youtube.com/watch?v=-uJP2rWbMig) — JustinGuitar. E-shape barre chords, major and minor
+- [A Shape Major Barre Chords on Guitar (my best tricks and exercises)](https://www.youtube.com/watch?v=C7k0CWgI-xI) — JustinGuitar. A-shape major barre chords with exercises
+- [How To Have Cleaner & Buzz Free Barre Chords - Tips for Beginners!](https://www.youtube.com/watch?v=EMerE4R8gW8) — Lauren Bateman. Getting barre chords clean and buzz-free
+
 **Read and courses**
 
 - [E Shape Barre Chords (module)](https://www.justinguitar.com/modules/e-shape-barre-chords) — JustinGuitar. Major, minor and 7th E-shape barres with technique tips.
@@ -407,6 +491,12 @@ Two-note chords and the palm mute — the sound of rock rhythm guitar. Builds on
 - **Four-chord punk loop** (2 min): G5 – D5 – E5 – C5, eight palm-muted down-strums each at 90 bpm. Lift the mute on the last two strums of each chord for an accent.
 
 **Got it when:** You can play a four-power-chord progression in steady eighth notes at 100 bpm, palm-muted, with no extra strings ringing.
+
+**Watch**
+
+- [Your Very First Guitar Power Chord Lesson](https://www.youtube.com/watch?v=DVveuwoVmmY) — Marty Music. A first power chord lesson: the two-finger shape and moving it
+- [Power Chord Shifts and Palm Mutes (Guitar Lesson BC-192) Guitar for beginners Stage 9](https://www.youtube.com/watch?v=QJO5vYO4_8I) — JustinGuitar. Shifting power chords and adding palm mutes
+- [This Is How Rock Guitar Players Palm Mute](https://www.youtube.com/watch?v=5H7Q6dSxuQc) — JustinGuitar. How to palm mute: where the picking hand rests
 
 **Read and courses**
 
@@ -434,6 +524,12 @@ The five-note scale behind most guitar solos and riffs. Builds on: Read tab and 
 
 **Got it when:** You can play pattern 1 up and down from memory at 90 bpm with alternate picking, and improvise simple phrases over a backing track.
 
+**Watch**
+
+- [Minor Pentatonic Scale - Stage 7 Guitar Lesson - Guitar For Beginners [BC-176]](https://www.youtube.com/watch?v=G-X1RemAzks) — JustinGuitar. Justin's beginner lesson on the minor pentatonic, pattern 1
+- [The MINOR PENTATONIC scale on Guitar Explained](https://www.youtube.com/watch?v=l6ayje1ug_0) — Lauren Bateman. The minor pentatonic scale explained by a second teacher
+- [Beginner’s Guide to the Minor Pentatonic Scale: Essential Lesson for Blues Guitar](https://www.youtube.com/watch?v=0zE_VkM8fI8) — Marty Music. A beginner's guide to the minor pentatonic for blues and rock
+
 **Read and courses**
 
 - [Minor Pentatonic Pattern 1](https://www.justinguitar.com/guitar-lessons/minor-pentatonic-pattern-1-bl-402) — JustinGuitar. The first scale pattern most guitarists learn, taught in A.
@@ -459,6 +555,12 @@ Move any song to a key that suits your voice. Builds on: First whole songs.
 - **Transpose by hand** (2 min): Take the progression G – Em – C – D. Work out and play it two semitones higher (A – F♯m – D – E) and five semitones higher (C – Am – F – G) with no capo.
 
 **Got it when:** You can move a song you know into a comfortable key for your voice, with or without a capo.
+
+**Watch**
+
+- [All About Guitar Capo | Guitar for Beginners](https://www.youtube.com/watch?v=A4mEBSFn-7w) — JustinGuitar. What a capo does, how to put it on and how it changes the key
+- [How to Use a Guitar Capo to Change a Song's Key](https://www.youtube.com/watch?v=Ky8uOOfI2tY) — JustinGuitar. Using a capo to move a song to a key that suits your voice
+- [How to use a capo (and why you NEED to get one!)](https://www.youtube.com/watch?v=B-49h6lZP_w) — Andy Guitar. A second teacher on using a capo and why every player needs one
 
 **Read and courses**
 
@@ -487,6 +589,12 @@ Optional: read melodies from sheet music, for songbooks, classical guitar and an
 
 **Got it when:** You can play an unfamiliar eight-bar melody in first position from sheet music at a slow, steady tempo.
 
+**Watch**
+
+- [How To Read Guitar Notation (Part 1)](https://www.youtube.com/watch?v=K7m91m6yK74) — Rainy Day Studio. Guitar-specific intro to standard notation: the staff and the notes on the neck
+- [How To Read Guitar Notation (Part 2)](https://www.youtube.com/watch?v=_JH8Hnt2Cgg) — Rainy Day Studio. Part 2 of the same series, continuing the notes and rhythms
+- [How to Practice Sight-Reading on Guitar (methods and tips)](https://www.youtube.com/watch?v=IZU3BZBRq2A) — Classical Guitar Shed. How to practise sight-reading slowly and steadily
+
 **Read and courses**
 
 - [The Staff, Clefs, and Ledger Lines](https://www.musictheory.net/lessons/10) — musictheory.net. Free, clear first lesson in reading the staff; treble clef is all guitar needs.
@@ -511,6 +619,12 @@ Why certain chords belong together, and how to find them in any key. Builds on: 
 - **Chords of the key** (2 min): Say and play the I, IV, V and vi chords in G (G, C, D, Em), in C (C, F, G, Am) and in D (D, G, A, Bm). Then play I–V–vi–IV in each key.
 
 **Got it when:** You can play a major scale in one position, and name and play the I, IV, V and vi chords in the keys of G, C and D.
+
+**Watch**
+
+- [What you need to know: The most important SCALE (Ep. 2 Music Theory)](https://www.youtube.com/watch?v=jfDxUUW6o6Y) — Paul Davids. Paul Davids on the major scale, the most important scale in theory
+- [Understanding Chords in a Key | Guitar for Beginners](https://www.youtube.com/watch?v=q_0X6b_MFGw) — JustinGuitar. How the chords of a key come from the major scale
+- [The Most Important Piece of Music Theory - Chords of a Key](https://www.youtube.com/watch?v=40WtL0Ehe9c) — Marty Music. The chords of a key and why they belong together
 
 **Read and courses**
 
@@ -540,6 +654,12 @@ A steady alternating thumb with a melody on top — the classic fingerstyle soun
 
 **Got it when:** You can Travis-pick through C–G–Am–F at 80 bpm with an unbroken alternating thumb.
 
+**Watch**
+
+- [The LEGENDARY picking pattern - 'Travis Picking'](https://www.youtube.com/watch?v=m6b371mNkCw) — Paul Davids. Paul Davids on Travis picking, the alternating-thumb pattern
+- [Basic Fingerstyle - Travis Finger Picking - Folk Guitar Lesson [FO-108]](https://www.youtube.com/watch?v=K2Z3RZc5t-A) — JustinGuitar. Basic Travis picking from Justin's folk course
+- [How To Travis Pick On Guitar - AWESOME FINGERPICKING PATTERN](https://www.youtube.com/watch?v=wvUG7AyZ4aw) — Lauren Bateman. A step-by-step Travis picking pattern from a third teacher
+
 **Read and courses**
 
 - [Folk Fingerstyle Patterns Part 1](https://www.justinguitar.com/guitar-lessons/folk-fingerstyle-patterns-part-1-fo-101) — JustinGuitar. Four basic patterns; recommended starting point before Travis picking.
@@ -564,6 +684,12 @@ Join notes smoothly and decorate chords the way records do. Builds on: Minor pen
 - **Decorated chords** (2 min): Strum D with the middle finger lifted, then hammer it on. Strum Am with the index lifted, then hammer it on. Work the hammer into Old Faithful on beat 1 of each bar.
 
 **Got it when:** You can play the pentatonic scale using hammer-ons going up and pull-offs coming down, and add hammer-ons to open chords while strumming.
+
+**Watch**
+
+- [Hammer-Ons Explained + Exercise For Beginners](https://www.youtube.com/watch?v=7hDdZAjKBjY) — JustinGuitar. Hammer-ons explained with a beginner exercise
+- [Hammer-Ons and Pull-Offs Guitar Lesson](https://www.youtube.com/watch?v=To7vDfgzSJE) — Guitar Compass. Hammer-ons and pull-offs with clear technique tips
+- [Beginner Guitar Lesson For Acoustic Embellishments](https://www.youtube.com/watch?v=xBvqYS9otiQ) — Marty Music. Simple embellishments that bring strummed open chords to life
 
 **Read and courses**
 
@@ -591,6 +717,12 @@ Add a snare-like slap on beats two and four for groove. Builds on: Rhythm and ti
 
 **Got it when:** You can play a slap groove through a four-chord song at 90 bpm without the rhythm wobbling.
 
+**Watch**
+
+- [Here's How You Get A Percussive Strumming on Guitar](https://www.youtube.com/watch?v=MP292DdVOKs) — JustinGuitar. How to get a percussive strum on acoustic guitar
+- [How to Strum and Drum - Percussive Acoustic Guitar Lesson 1](https://www.youtube.com/watch?v=Vu3lEj16Vus) — Andy Guitar. Strum and drum: basic percussive acoustic grooves
+- [How to slap strum (percussive muting technique)](https://www.youtube.com/watch?v=iQ7pLK4oUEc) — Song Notes by David Pots. The slap strum (percussive muting technique), step by step
+
 **Read and courses**
 
 - [The Backbeat Hit](https://www.justinguitar.com/guitar-lessons/the-backbeat-hit-bg-1405) — JustinGuitar. Percussive mute-hit on beats 2 and 4 within a strumming pattern.
@@ -614,6 +746,12 @@ Make the guitar automatic so your attention is free for your voice. Builds on: F
 - **Loop the hard line** (1 min): Find the line where the words and the chord change fight each other. Play just that line, slowly, five times in a row.
 
 **Got it when:** You can sing and play one complete song with a strumming pattern without the guitar stopping.
+
+**Watch**
+
+- [How To Sing And Play Guitar At The Same Time - 10 Step Method Guitar Lesson Singing Tutorial](https://www.youtube.com/watch?v=29w4RyBjugo) — JustinGuitar. Justin's 10-step method: automate the guitar, then hum, speak, sing
+- [How To Sing and Play Guitar at the Same Time](https://www.youtube.com/watch?v=lOWmdTuUwJY) — Marty Music. Marty's tips for singing and playing at the same time
+- [Play Guitar & Sing at the Same Time (in 3 Easy Steps)](https://www.youtube.com/watch?v=ttSjXUlsuxA) — Tony Polecastro. Three steps to singing and playing at the same time
 
 **Read and courses**
 
@@ -641,6 +779,12 @@ Hear a song and find its key, chords and melody on your own. Builds on: The majo
 
 **Got it when:** You can work out the chords of a simple three- or four-chord song from the recording alone.
 
+**Watch**
+
+- [Play It By Ear For Beginners :)](https://www.youtube.com/watch?v=heaI1aGdYCg) — JustinGuitar. Justin's introduction to playing by ear for beginners
+- [How To Figure Out The KEY Of A Song by EAR On Guitar | GUITAR EAR TRAINING](https://www.youtube.com/watch?v=8Ldj9PLhI1I) — Samjamguitar. Finding the key of a song by ear on guitar
+- [Find The Chords To Any Song On Guitar In 3 Steps (Without Tabs or Sheet Music)](https://www.youtube.com/watch?v=kmAK4tRmLec) — Andrew Clarke. A three-step method to find a song's chords by ear, without tabs
+
 **Read and courses**
 
 - [Ear Training Grade 1 (module)](https://www.justinguitar.com/modules/ear-training-grade-1) — JustinGuitar. Free ear course to start after Grade 1: hear, sing and play 4ths, 5ths, octaves.
@@ -666,6 +810,11 @@ Memorise songs and play them start to finish for other people. Builds on: Sing w
 - **Record and review** (3 min): Record one take of a verse and chorus. Listen back once and write down one thing to keep and one thing to fix. Fix it in the next take.
 
 **Got it when:** You can play and sing three complete songs from memory, and have performed at least one for another person or a camera.
+
+**Watch**
+
+- [My Best Tips On How to Memorize Songs on Guitar](https://www.youtube.com/watch?v=0X99ZZhdsQY) — JustinGuitar. Tips for memorising whole songs so you can play them without a chart
+- [How To Overcome Stage Fright (For Guitar Players)](https://www.youtube.com/watch?v=WcH0kyEcYtk) — HowToPracticeGuitar. Overcoming stage fright and playing for other people
 
 **Read and courses**
 

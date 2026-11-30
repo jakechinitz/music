@@ -111,7 +111,15 @@ that definition. An effect that needs sample-by-sample code gets a plain DSP cla
 **Add an app section** — create a folder with a default-exported page component and add an
 entry to `src/app/sections.ts`.
 
-**Add a guitar or piano skill** — add an entry to `src/learn/curriculum/<instrument>.ts`.
+**Add a guitar or piano skill** — add an entry to `src/learn/curriculum/<instrument>.ts`, its videos
+to `videos.ts` and reading links to `resources.ts` in the same folder. For guitar, then run
+`UPDATE_SKILLS=1 npx vitest run src/learn` and `python skills/package.py` to update the Claude app skill.
+
+**Add a lesson video** — videos live in `src/learn/curriculum/videos.ts` (lessons), `src/coach/videos.ts`
+(Coach advice, keyed `guitar:`, `piano:` or `voice:` plus the finding id) and `src/sing/videos.ts`
+(singing topics). Only add a video you have confirmed exists: YouTube's oEmbed endpoint
+(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json`) returns its real
+title and channel. The skills' references carry the same videos in their **Watch** lists.
 
 **Add a singing exercise** — add a file under `src/sing/exercises/` and list it in that
 folder's `index.ts`.

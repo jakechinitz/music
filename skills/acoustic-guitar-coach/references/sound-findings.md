@@ -46,6 +46,11 @@ The script also says how late the strum was, whether the stalls come regularly (
 
 **Picture:** the strumming hand is a windscreen wiper. It keeps the same sweep whatever else is going on.
 
+
+**Watch:**
+- [Stopping Between Chord Changes? Here's How To Fix It!](https://www.youtube.com/watch?v=d9YRzCF5A9M) — JustinGuitar. Fixing the pause between chord changes so the rhythm keeps going
+- [One Minute Changes (Guitar Lesson BC-115) Guitar for beginners Stage 1](https://www.youtube.com/watch?v=qXK_If0QzDM) — JustinGuitar. The classic one-minute-changes drill, step by step.
+
 **Drill — One-minute changes (4 min):**
 1. Take the two chords either side of a stall.
 2. Set a 60-second timer and switch between them, one strum each, counting changes. Write the number down.
@@ -74,6 +79,11 @@ The script also says how late the strum was, whether the stalls come regularly (
 
 **Picture:** tuning is washing your hands before cooking. Thirty seconds that everything afterwards depends on.
 
+
+**Watch:**
+- [How to Tune Your Guitar For Beginners](https://www.youtube.com/watch?v=X2EmpWr9vUc) — JustinGuitar. Justin's beginner tuning lesson with a tuner
+- [How to Tune an Acoustic Guitar for Beginners | Fender Play | Fender](https://www.youtube.com/watch?v=woGj3RsJwv8) — Fender. A short, clear tuner walkthrough for acoustic guitar
+
 **Drill — Tune up properly (2 min):** use a tuner (a clip-on, any phone app, or the Music app's Learn ▸ Tools). Tune each string from lowest to highest, approaching each note from below. Go round a second time. Strum G and E minor and listen.
 
 *Got it when:* every string reads within 5 cents and the chords ring without a wobble.
@@ -100,6 +110,11 @@ If `agreement` is low (under about 0.4) no single offset is reported: the string
 
 **Picture:** walking downhill. Unless you deliberately take small, even steps, you break into a run.
 
+
+**Watch:**
+- [Are You Strumming on the Beat?](https://www.youtube.com/watch?v=JRhwvxl46-8) — JustinGuitar. Checking that your strums land on the beat, not ahead of it
+- [TOTW #8 | Improving your timing made fun and easy! | Rhythm and Timing |](https://www.youtube.com/watch?v=MRfDhl-utjg) — Paul Davids. Paul Davids' exercises for tighter rhythm and timing
+
 **Drill — Stay with the click (3 min):** metronome at the tempo the take *started* at, one click per beat. Play the progression round for two minutes, counting out loud. If you drift ahead, stop, listen for two bars, come back in.
 
 *Got it when:* after two minutes you are still landing with the click.
@@ -123,6 +138,11 @@ If `agreement` is low (under about 0.4) no single offset is reported: the string
 
 **Picture:** a convoy travels at the speed of its slowest truck. Speed that truck up, or set off at its pace.
 
+
+**Watch:**
+- [How To Use A Metronome with Guitar & Get FASTER Chord Changes](https://www.youtube.com/watch?v=TrsmVeOi2HA) — Lauren Bateman. Using a metronome to work chord changes slowly up to tempo
+- [How To Use A Metronome - Guitar Lesson](https://www.youtube.com/watch?v=cxLFgaNvdSY) — GuitarLessons365. How to use a metronome: start slow and build up the tempo
+
 **Drill — Raise the slowest bar (4 min):** loop the hardest bar with a metronome at a tempo where it is easy. Four clean repeats, then +5 bpm. Repeat until song tempo. Then play the bars either side to join it back in.
 
 *Got it when:* the hard bar plays cleanly four times running at the tempo of the rest.
@@ -143,6 +163,11 @@ If `agreement` is low (under about 0.4) no single offset is reported: the string
 3. Hold the pick lightly; a clenched grip makes each stroke catch differently.
 
 **Picture:** shake your hand as if flicking water off it. That loose, constant motion is the strum; the strings just happen to be in the way.
+
+
+**Watch:**
+- [Learn ANY Strumming Patterns with this Guitar Exercise](https://www.youtube.com/watch?v=CjM5fyXoV8w) — JustinGuitar. Keep the down-up hand moving constantly so any pattern stays even
+- [5 Minute Beginner Strumming Workout & Technique Lesson! (How to Strum/Tutorial)](https://www.youtube.com/watch?v=hCLp1g8KilA) — Pow Music. A follow-along beginner strumming workout for a steady, even hand
 
 **Drill — Muted pendulum (3 min):**
 1. Rest the fretting hand lightly across all strings so they make a "chk".
@@ -168,6 +193,11 @@ If `agreement` is low (under about 0.4) no single offset is reported: the string
 3. Choose your accents (usually beats 2 and 4) and keep everything else deliberately lighter.
 
 **Picture:** brush the strings the way you would dust a table — an even sweep across the surface, not a series of jabs.
+
+
+**Watch:**
+- [Strumming Dynamics for Beginners | Transform Your Play!](https://www.youtube.com/watch?v=mP4knhljqj0) — JustinGuitar. Strumming dynamics: controlling how loud each strum is
+- [Why Pick Angle & Strumming Mechanics are CRUCIAL! Guitar for Beginners](https://www.youtube.com/watch?v=c5pipuvb-EM) — JustinGuitar. Pick angle and a loose grip so strums brush evenly through the strings
 
 **Drill — Loud to soft on purpose (2 min):** on one chord, steady down-ups for eight bars: very soft for two, medium for two, loud for two, soft for two. Then eight bars at medium where every strum matches the last, except a clear accent on 2 and 4.
 

@@ -87,6 +87,7 @@ Use this structure. Keep it tight: the singer should be able to act on it withou
 - *Think of it like:* one analogy, if it helps them feel the fix.
 - *Practise this — <exercise name>, N minutes:* numbered steps.
   *You've got it when:* a clear test.
+- *Watch:* one video from the references that shows it.
 
 **2. …**   **3. …**   (only if they earn their place; a small point is two lines without a drill. For a beginner, two full points and one line is plenty)
 
@@ -106,6 +107,7 @@ End with a **scorecard**: one line of the key numbers, e.g.
 - **Use the references as raw material.** Adapt the wording to their song and what you actually saw. Do not paste whole sections.
 - **Exercises are two to five minutes, doable now**, quiet, with exact steps and a test for success. Start with a warm-up if they are about to practise.
 - **When they ask "how do I sound?"**, answer it directly in the first two lines: you cannot hear the recording, so you cannot say whether it sounds nice, but you measured the pitch of every note, and here is the short version — what is accurate, and the one thing that would make the biggest difference.
+- **Point them to a teacher.** Each finding in the references, and each lesson or exercise in `references/exercises.md`, has a **Watch** list of YouTube lessons from widely recommended teachers. Under each priority, link the one video that best matches it, written as `[title](link) — channel`. One per priority is plenty. The videos were checked to exist when added, but not watched through, so present them as a teacher showing the idea, not as something you have seen.
 - **Encourage honestly.** Name real strengths from the numbers or frames. Do not invent praise, do not bury the main point under it, and never comment on whether they "have a good voice" — that is not measured and not the question. Everyone's voice sounds strange to them on a recording; if they say they hate theirs, say so briefly and move to what can be improved.
 
 ## Being straight about what you know

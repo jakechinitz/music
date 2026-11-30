@@ -40,6 +40,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Picture:** do not climb up to the note and grab for the ledge. Imagine you are already above it and set your voice down on top of it, like placing a glass on a shelf.
 
+
+**Watch:**
+- [Sing High Without Strain](https://www.youtube.com/watch?v=KRTNG2pwBtU) — Madeleine Harvey. Exercises for reaching high notes lightly, without squeezing, so they land in tune
+- [Effortless HIGH Singing (3 essential TIPS)](https://www.youtube.com/watch?v=6tsRZ6yce5E) — Chris Liepe. Three cues for easier high singing: less push, lighter as you go up
+
 **Drill — Slide over the top (3 min):**
 1. On a lip trill (or "ng" as in "sing"), slide from a comfortable middle note to one note above the high note and back. 6 times, easy and quiet.
 2. Sing the high phrase on "nay" (bright and a little bratty), chin level. 4 times.
@@ -58,6 +63,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 **Fix:** lift the cheeks as if about to smile and keep the inside of the mouth tall (a brighter tone sits higher) · sing a notch louder and more committed than feels necessary · turn the accompaniment up, or play the chord first, and tune to it rather than to memory · stand up.
 
 **Picture:** aim for the top half of each note, like aiming a dart at the upper half of the bullseye.
+
+
+**Watch:**
+- [Fix FLAT Singing FAST | Exercises to improve Pitch  🎤](https://www.youtube.com/watch?v=faKl9IqRPOo) — Dr Dan's Voice Essentials. Pitch exercises aimed squarely at singing under the note
+- ["How To Not Sing Flat" - Quick Singing Tips Ep. 9](https://www.youtube.com/watch?v=FeAw0sb3ZzE) — New York Vocal Coaching. Short lesson on the common causes of flat singing and how to lift the pitch
 
 **Drill — Find the centre against a drone (3 min):**
 1. Play and hold one comfortable note (an instrument, a drone app, or the Music app's Sing ▸ Pitch matching).
@@ -78,6 +88,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Picture:** sit down into the note, as if lowering yourself into a chair, instead of jumping at it.
 
+
+**Watch:**
+- [Stop Singing Sharp! | Tutorials Ep.33 | Stay On Key](https://www.youtube.com/watch?v=ooHY9PniFkQ) — Tara Simon Studios. Explains why singers go sharp (over-pushing, tension) and how to settle onto the pitch
+- [Ep. 82 "How To Not Strain Your Voice (Or Your Soul)"](https://www.youtube.com/watch?v=vFATG3E7yAo) — New York Vocal Coaching. How to stop pushing and straining, the usual cause of drifting sharp
+
 **Drill — Soft descending slides (3 min):** on a quiet "oo", slide slowly from a middle note down five notes, 6 times, relaxed as a sigh. Then the phrase quietly on "oo", quietly with words, then at normal volume with the same ease.
 
 *Got it when:* the phrase stays on pitch at full volume and feels no harder than the quiet version.
@@ -91,6 +106,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 **Fix:** slow down — sing the melody at half speed so each note settles before leaving it · play the melody on an instrument and sing along, then call and response: play a phrase, sing it back · use a pitch display a few minutes a day (seeing the line trains the ear faster) · learn the tune properly before performing it: hum along with the recording until the melody is automatic.
 
 **Picture:** learning to throw at a target. You do not get accurate by throwing harder, but by throwing slowly, seeing where each one landed, and adjusting.
+
+
+**Watch:**
+- [Sing Every Note Perfectly | Pitch Accuracy Drill 🎤](https://www.youtube.com/watch?v=tBPPOCPByTE) — Dr Dan's Voice Essentials. Follow-along pitch accuracy drill for hitting every note in tune
+- [How to Sing on Pitch - Ear Training for Singers](https://www.youtube.com/watch?v=Of_axvJQ22s) — Madeleine Harvey. Ear training for singers: hearing and matching pitches reliably
 
 **Drill — Half-speed melody with a reference (4 min):**
 1. Pick the four-bar phrase you find hardest.
@@ -119,6 +139,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Picture:** press the note like a piano key — fully there the instant you touch it. Right now it is being played like a trombone slide.
 
+
+**Watch:**
+- [Singers, stop SCOOPING! 2 Exercises for precise onsets an first notes](https://www.youtube.com/watch?v=S0C5mmOU5Cw) — The Weekly Warmup - Vocal Exercises for Singers. Two exercises for clean onsets that start right on the note
+- [Vocal Warmups & Exercises for Accurate Vocals | No Scooping | Accurate Vocals, Onsets & Transitions](https://www.youtube.com/watch?v=BQqdnz9J7so) — Vocal Warmups with Kathleen. Follow-along warm-up for accurate onsets and transitions with no scooping
+
 **Drill — Short, clean starts (3 min):**
 1. Take the first note of a phrase. Sing it five times as a short "ha", on the pitch immediately, no slide.
 2. Sing it short, then immediately again held for 4 counts, starting exactly the same way.
@@ -143,6 +168,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Picture:** carry the note like a full tray across a room: your arms stay engaged until the tray is on the table. Most spills happen in the last step.
 
+
+**Watch:**
+- [🎤Breathing for Singing💨: How to Breathe and How to Sustain Long Notes](https://www.youtube.com/watch?v=kJUSz0U2MDU) — Kurt Wolf. Breathing and support so long notes stay up to the very end
+- [Sustain Vocal Exercise](https://www.youtube.com/watch?v=339vTFR2lD0) — Jacobs Vocal Academy. Short follow-along sustain exercise for holding notes steady
+
 **Drill — Hiss, then hold (4 min):**
 1. Breathe in low for 4 counts. Hiss out on "sss" for 16 counts, perfectly even, ribs wide. 3 times.
 2. Hold a comfortable "ah" for 8 counts, growing slightly louder on counts 7 and 8, and stop cleanly. 5 times.
@@ -166,6 +196,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Picture:** pour the sound like water from a jug in one thin, steady stream, not in gulps.
 
+
+**Watch:**
+- [Stabilize Your Shaky Voice](https://www.youtube.com/watch?v=gA-RPXhP4GA) — EricArceneaux. Quick lesson on steadying a shaky held note with consistent airflow
+- [Best Singing Warmup - No Talking, Just Exercises (with the Singing / Straw)](https://www.youtube.com/watch?v=1fzQb0Ccm-U) — Singing Straw with Whitney Nichole. No-talking straw warm-up to follow along with for a steady, even tone
+
 **Drill — Straw, then vowel (3 min):**
 1. Hold one comfortable note through a straw (or on a lip trill) for 8 counts. 4 times.
 2. Same note: 4 counts through the straw, then take it away and continue on "oo" for 4 counts without anything changing.
@@ -185,6 +220,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Picture:** vibrato is a flag in a steady breeze. Nobody shakes the flag; the steady wind does it.
 
+
+**Watch:**
+- [HOW TO CONTROL YOUR VIBRATO (width and speed)](https://www.youtube.com/watch?v=U0N4PRUQ5x8) — Freya Casey - Master Your Voice. How to control vibrato width and speed, for wobbly or fluttery vibrato
+- [Ep. 64 "Vibrato 2 - Faster Freer Vibrato" - Voice Lessons To The World](https://www.youtube.com/watch?v=IhQ7g8Tnlhs) — New York Vocal Coaching. Freeing a tight vibrato so it becomes even and natural
+
 **Drill — Straight, then let go (3 min):** hold a comfortable middle note for 6 counts: the first 3 perfectly straight, then relax everything you can and let the note do what it wants for the last 3. Six times, at a medium-quiet volume. Then try it on the last note of a phrase.
 
 *Got it when:* the vibrato arrives on its own in the second half of the note and sits around 5 to 6 per second.
@@ -200,6 +240,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 **Fix:** use less air, not more — breathy singers usually push a lot of breath through a loose closure · find a clean start: say "uh-oh" and notice the tiny, gentle click before each vowel, then start sung notes with a hint of that · practise on a bright, slightly nasal "nay" or "nya" — it is hard to sing those breathily.
 
 **Picture:** a breathy note is a tyre with a slow leak. Most of the air escapes without doing any work.
+
+
+**Watch:**
+- [How to STOP singing BREATHY: close the phonatory gap  🎤](https://www.youtube.com/watch?v=FFkhKFCSvg8) — Dr Dan's Voice Essentials. Exercises to close the gap between the vocal folds for a clearer tone
+- [Strengthen a Breathy Head Voice](https://www.youtube.com/watch?v=rcAqCyEQUXQ) — Madeleine Harvey. Strengthening an airy, breathy head voice into a clear one
 
 **Drill — Bright starts (2 min):** say "uh-oh" five times. On one comfortable note sing "nay-nay-nay-nay-nay", bright and a little bratty; move up five notes. Sing one phrase on "nay", then with words, keeping that focused sound.
 
@@ -223,6 +268,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Picture:** fill up at the petrol station, not with a teaspoon every hundred metres.
 
+
+**Watch:**
+- [Ep. 62 "Running Out Of Breath" - Voice Lessons To The World](https://www.youtube.com/watch?v=Wd8tHaAruiw) — New York Vocal Coaching. Why singers run out of breath and how to pace air across a phrase
+- [Get Better Breath Control](https://www.youtube.com/watch?v=_3HTdW3GjMM) — Madeleine Harvey. Breath control exercises for singing longer phrases
+
 **Drill — One line, one breath (3 min):** speak a line of the lyric on one breath, slowly. Then sing it on one breath, quietly. Then join it to the next line with a single quick, low breath between. If you run out, sing more quietly rather than breathing sooner.
 
 *Got it when:* you can sing two lines of the song with one breath between them.
@@ -238,6 +288,11 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 **Fix:** decide where the song is quietest and where it peaks, and mark both on the lyric sheet · speak the lyric aloud as if telling it to one person, notice which words you naturally lean on, and sing those the same way · let the verses sit lower so the chorus has somewhere to go.
 
 **Picture:** volume is the camera zoom of a song. Stay at one distance and even a good scene looks dull.
+
+
+**Watch:**
+- [Messa Di Voce - Vocal Lesson + Vocal Exercise](https://www.youtube.com/watch?v=RVc4biG6-14) — Jacobs Vocal Academy. Messa di voce: swelling and fading a note, the classic dynamics exercise
+- [Vocal Development - Crescendo & Decrescendo](https://www.youtube.com/watch?v=dftvtoyMQtA) — NewVoice Studio. A short follow-along drill for growing and shrinking the volume on one note.
 
 **Drill — Three ways through one verse (3 min):** sing the verse as quietly as you can while still singing · full and strong · shaped: start soft, lean on the important words, and grow into the last line.
 

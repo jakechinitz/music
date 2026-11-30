@@ -145,7 +145,7 @@ function FindingCard(props: {
     >
       <Stack>
         <div>
-          <h3>What I heard</h3>
+          <h3>What the recording shows</h3>
           <p>{finding.evidence}</p>
           {onPlay && finding.moments.length > 0 && (
             <Row className="coach-moments">

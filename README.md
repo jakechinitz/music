@@ -7,7 +7,7 @@ A music app that runs in the browser and installs like a normal app. It has five
 | **Live** | You play and sing a song; the app follows where you are and switches effects (22 of them, listed below), so a solo performance carries the production of the record. |
 | **Studio** | Record a take (or import one), reshape its sound by hand or by describing what you want, and export a WAV. |
 | **Coach** | Record or upload yourself for a minute, with or without video. Get the specific things to fix, why they happen, how to fix them, and a 2–4 minute drill for each. Watch the video back, and let Claude look at your posture and hands. |
-| **Learn** | Acoustic guitar and piano from zero: a skill tree (nothing is locked), every lesson on one searchable page, a five-minute daily practice, and auto-built 3-hour and 10-hour sessions. Tuner and metronome included. |
+| **Learn** | Acoustic guitar and piano from zero: a skill tree (nothing is locked), every lesson on one searchable page with two or three YouTube lessons from widely recommended teachers, a five-minute daily practice, and auto-built 3-hour and 10-hour sessions. Tuner and metronome included. |
 | **Sing** | Exercises with a live pitch display that measure accuracy, steadiness, range, sustain, agility and vibrato, and tell you what to work on next. |
 
 Everything you make is saved on your device automatically and is on the Home screen when you open the app.

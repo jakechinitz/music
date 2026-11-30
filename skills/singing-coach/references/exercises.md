@@ -47,6 +47,14 @@ These are for a healthy voice that is tired today. They are not a treatment: for
 *Prescribe for:* every session; `high-notes-flat`; a cracking or flipping voice; shouted high notes; `wavering`.
 *Got it when:* the slide is one unbroken line from bottom to top and back.
 
+**Watch:**
+- [Beginner Vocal Warmup for New Singers | Start Here](https://www.youtube.com/watch?v=YiEIls-uB1o) — Madeleine Harvey. Gentle follow-along warm-up designed for brand-new singers
+- [10-Minute Singing Warm-up with Dr Dan 🎤](https://www.youtube.com/watch?v=EnP-yHiTI9Q) — Dr Dan's Voice Essentials. Ten-minute daily warm-up with lip trills, humming and slides
+- [5 MINUTE VOCAL WARM UP](https://www.youtube.com/watch?v=YCLyAmXtpfY) — Jacobs Vocal Academy. Very popular five-minute follow-along warm-up for busy days
+- [Lip Trills: Are YOU doing them RIGHT? | Lip Bubbles Singing  🎤](https://www.youtube.com/watch?v=Pt_grtSTfAg) — Dr Dan's Voice Essentials. How to do lip trills correctly and why they help
+- [Vocal Straw Exercise](https://www.youtube.com/watch?v=0xYDvwvmBIM) — NCVS456. Straw phonation demonstrated by the National Center for Voice and Speech
+- [FIX your Lip Trill: Troubleshooting, Hacks, and How-To](https://www.youtube.com/watch?v=VgenMQsAiRc) — The Weekly Warmup - Vocal Exercises for Singers. Troubleshooting lip trills that keep stopping
+
 ---
 
 ## 3. Breath
@@ -64,6 +72,13 @@ Variation — **swell:** start quietly, grow to medium-loud over 4 counts, retur
 *Trains:* breath management, steadiness, the ends of notes.
 *Prescribe for:* `sagging-ends`, `wavering`, `uneven-vibrato`, `flat-dynamics`.
 *Got it when:* a 10-second note that ends on the pitch it started on, within about ±12 cents.
+
+**Watch:**
+- [Ep. 92 Appoggio Breathing For Singing - "Breath Support’s GOLD Standard"](https://www.youtube.com/watch?v=oDrhkt8KIA4) — New York Vocal Coaching. Appoggio breathing, the classical model of breath support, explained
+- [easy way to develop great breath support](https://www.youtube.com/watch?v=G1zgE1SZ7-4) — Madeleine Harvey. Easy step-by-step exercises to develop breath support
+- [Voice Lesson: How to Breathe When Singing](https://www.youtube.com/watch?v=O4ZZjEydSYM) — Berklee Online. Short Berklee lesson on how to breathe when singing
+- [How To Hold Notes | Tutorials Ep.44 | Vocal Basics](https://www.youtube.com/watch?v=ZlBQYciZVOw) — Tara Simon Studios. How to hold notes steadily with support and a relaxed throat
+- [🎶 How to Hold a Note – Singing Lessons for Beginners | Sustain Your Notes Like a Pro! 🎤](https://www.youtube.com/watch?v=uLCcIKrPH1o) — Aussie Vocal Coach. Beginner lesson on sustaining notes
 
 ---
 
@@ -89,6 +104,16 @@ No instrument? A free piano or tuner app works. Men matching a note played in a 
 *Prescribe for:* `scooping`, flat or sharp notes that follow a leap, melodies with big jumps.
 *Got it when:* the top note of each leap starts on pitch, no slide.
 
+**Watch:**
+- [Voice Techniques: How to Match Pitch | Singing | Vocals | Voice | Berklee Online](https://www.youtube.com/watch?v=00vt7RAvG70) — Berklee Online. Berklee lesson on matching a played pitch with your voice
+- [How to Sing on Pitch - Where My Pitches At?](https://www.youtube.com/watch?v=qVE2xFjhhIE) — Madeleine Harvey. Beginner exercises for finding and matching pitches
+- [Ep. 34 "Pitch On A Pedestal" - Voice Lessons To The World](https://www.youtube.com/watch?v=n3yB3j_QhB0) — New York Vocal Coaching. How to keep pitch centred and in tune
+- [BEST beginner SINGING exercise | The 5 Note Scale  🎤](https://www.youtube.com/watch?v=lH6cZFk5iPg) — Dr Dan's Voice Essentials. The five-note scale, the first exercise most teachers use
+- [Daily Practice 1: Scales and Triads](https://www.youtube.com/watch?v=3eT2NoTYwNA) — The Singing School. Follow-along scales and triads for daily practice
+- [Ear Training for Singers: Semitone, Major 2nd, Major 3rd, Minor 3rd](https://www.youtube.com/watch?v=rwbZ_3DiNgU) — Madeleine Harvey. Ear training for singers: semitone, major 2nd, major and minor 3rd
+- [Interval Training Exercises for Singers [Miki’s Singing Tips]](https://www.youtube.com/watch?v=jU5zIOVR7m8) — Michal Towber Vocal Coaching. Interval training exercises for singers
+- [Vocal Lesson: Ear Training for SINGERS (Sing-a-long practice)](https://www.youtube.com/watch?v=LF6Zl-Uu-Ls) — Singeo. Sing-along ear training practice
+
 ---
 
 ## 5. Registers: smoothing the break
@@ -101,6 +126,11 @@ Most untrained voices have a place, somewhere in the upper-middle, where the sou
 - **"Nay" and "gee"** on five-note scales through the break area encourage the mixed sound between the two.
 
 *This cannot be measured by the check-up.* If a singer describes a crack or flip, coach from here and say so.
+
+**Watch:**
+- [Head Voice vs Chest Voice: Vocal registers explained](https://www.youtube.com/watch?v=zM2GDKDLr8s) — Singgeek. Clear explanation of head voice versus chest voice
+- [Easy Way to Get Rid of Vocal Breaks for Smooth Singing Transitions](https://www.youtube.com/watch?v=3Pke-tR36SA) — Madeleine Harvey. Exercises to smooth the vocal break between registers
+- [Ep. 40 "The Mix Voice"- Voice Lessons To The World](https://www.youtube.com/watch?v=CYEsGuldIQY) — New York Vocal Coaching. What mixed voice is and how to find it
 
 ---
 
@@ -120,6 +150,11 @@ Most untrained voices have a place, somewhere in the upper-middle, where the sou
 
 *Prescribe for:* `flat-dynamics`, singing that is accurate but lifeless.
 
+**Watch:**
+- [Ep. 117 “Singing Vowels & Formants” - Voice Lessons To The World](https://www.youtube.com/watch?v=KC6vNPLzftw) — New York Vocal Coaching. How vowels and formants shape resonance and tone
+- [Vocal Resonance: Definition and How to Exercises](https://www.youtube.com/watch?v=Gz-plqEyxik) — Singgeek. Resonance defined, with exercises
+- [How to sing with a richer fuller tone - Singing Exercises](https://www.youtube.com/watch?v=5xSkiRPNC8k) — Madeleine Harvey. Exercises for a richer, fuller tone
+
 ---
 
 ## 7. Finding the range and the right key
@@ -129,6 +164,11 @@ Most untrained voices have a place, somewhere in the upper-middle, where the sou
 Rough guides, by comfortable range: bass E2–E4, baritone A2–A4, tenor C3–C5, alto F3–F5, mezzo-soprano A3–A5, soprano C4–C6. Real classification also depends on tone and where the voice is strongest, so treat a label as a starting point only.
 
 **Choosing a key** — the check-up reports the lowest and highest notes used in a take. If the flagged problems cluster at the top (`high-notes-flat`, straining) the song probably sits too high: try it two or three semitones lower. If the low notes are flat, breathy or disappear, raise it. A song should put its highest notes a little below the top of the comfortable range, not at the edge of it. A capo, a transpose button or a karaoke track in another key makes this a one-minute change.
+
+**Watch:**
+- [What Voice Type Am I? | Find your Voice Classification | #DrDan 🎤](https://www.youtube.com/watch?v=mNppbS_p5qA) — Dr Dan's Voice Essentials. How voice types are classified and how to find yours
+- [Ep. 106 "Find Your Vocal Range!" - Voice Lessons To The World](https://www.youtube.com/watch?v=tGY1UazyiiI) — New York Vocal Coaching. Finding your vocal range step by step
+- [Explore your unique singing voice - find your singing voice type](https://www.youtube.com/watch?v=I841dq4udhU) — Madeleine Harvey. Short guide to exploring your voice and its type
 
 ---
 
@@ -153,6 +193,11 @@ Every day beats longer sessions twice a week. Before a longer practice or a perf
 - **Whispering is not rest.** It strains the voice. Resting a voice for a day means not talking; resting it over a longer spell means talking less and at an easy volume, no singing, no shouting, no whispering.
 - **Sleep, and go easy on things that dry the throat** (alcohol, smoke, very dry air).
 - **See a doctor** (ear, nose and throat specialist or a voice clinic) for hoarseness or a breathy, weak voice lasting more than two weeks; pain when singing, speaking or swallowing; regularly losing the voice after singing; or a sudden loss of range. A coach should say this plainly and should not try to diagnose it or prescribe exercises for it.
+
+**Watch:**
+- [How to PROTECT your SINGING VOICE w/Vocal Coach (8 Signs of vocal damage)](https://www.youtube.com/watch?v=i0ntsPB5Bp8) — Cheryl Porter Vocal Coach. Protecting your voice and recognising warning signs of vocal damage
+- [Voice Care (Vocal Hygiene) - ENT doctor perspective](https://www.youtube.com/watch?v=JiuW0gKExuY) — ENT Doctor - Lexington, SC. An ENT doctor on everyday voice care and when to get hoarseness checked.
+- [5 Daily Habits for a Healthy Singing Voice](https://www.youtube.com/watch?v=padkh2nifWE) — Singgeek. Five everyday habits for a healthy singing voice
 
 ---
 

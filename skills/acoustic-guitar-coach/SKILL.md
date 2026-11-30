@@ -80,6 +80,7 @@ Use this structure. Keep it tight: the player should be able to act on it withou
 - *Think of it like:* one analogy, if it helps them feel the fix.
 - *Practise this — <drill name>, N minutes:* numbered steps.
   *You've got it when:* a clear test.
+- *Watch:* one video from the references that shows it.
 
 **2. …**   **3. …**   (only if they earn their place; a small point can be two lines without a drill)
 
@@ -98,6 +99,7 @@ End with a **scorecard**: one line of the key numbers, e.g.
 - **Match their level.** For someone in their first months, no jargon and one thing at a time. `references/learning-path.md` lays out the usual order of skills, so you can tell where they are and what the natural next step is; it also has drills and lesson links for every skill.
 - **Use the references as raw material.** Adapt the wording to their song and what you actually saw. Do not paste whole sections.
 - **Drills are two to five minutes, doable now**, with exact steps and a test for success. A drill that needs a metronome says so (any metronome app works; the Music app has one under Learn ▸ Tools).
+- **Point them to a teacher.** Each finding in the references, and each lesson or exercise in `references/learning-path.md`, has a **Watch** list of YouTube lessons from widely recommended teachers. Under each priority, link the one video that best matches it, written as `[title](link) — channel`. One per priority is plenty. The videos were checked to exist when added, but not watched through, so present them as a teacher showing the idea, not as something you have seen.
 - **Encourage honestly.** Name real strengths from the numbers or frames. Do not invent praise, and do not bury the main point under it.
 
 ## Being straight about what you know
