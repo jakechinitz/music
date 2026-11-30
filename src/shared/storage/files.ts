@@ -5,7 +5,7 @@ import { createStore } from './documents'
  * The bytes live in IndexedDB; this index of what exists lives in a normal store
  * so the UI can list files without opening the database.
  */
-export type FileKind = 'reference' | 'take' | 'upload'
+export type FileKind = 'reference' | 'take' | 'checkup' | 'upload'
 
 export interface SavedFile {
   id: string

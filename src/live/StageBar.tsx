@@ -28,7 +28,9 @@ export function StageBar(props: {
   const recording = useLive(session, (live) => live.recording)
   const [savedTakeId, setSavedTakeId] = useState<string | null>(null)
 
-  useEffect(() => session?.setMonitorVolume(monitorVolume), [session, monitorVolume])
+  useEffect(() => {
+    session?.setMonitorVolume(monitorVolume)
+  }, [session, monitorVolume])
 
   const toggleRecording = async () => {
     if (!session) return

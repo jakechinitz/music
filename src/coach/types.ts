@@ -1,0 +1,67 @@
+import type { RhythmMeasures } from './analysis/rhythm'
+import type { TuningMeasures } from './analysis/tuning'
+import type { VoiceMeasures } from './analysis/voice'
+
+/** What the recording is of, which decides what gets analysed. */
+export type Focus = 'singing' | 'playing' | 'both'
+export type Instrument = 'guitar' | 'piano'
+
+export interface Measures {
+  voice: VoiceMeasures | null
+  rhythm: RhythmMeasures | null
+  tuning: TuningMeasures | null
+}
+
+/** One thing to fix, explained the way a teacher would. */
+export interface Finding {
+  id: string
+  /** 3 = fix this first, 1 = polish. */
+  severity: 1 | 2 | 3
+  title: string
+  /** What was measured, with numbers. */
+  evidence: string
+  /** Seconds into the recording where it can be heard. */
+  moments: number[]
+  /** Why this usually happens — the technique or habit behind the sound. */
+  cause: string
+  /** What to do differently, as concrete steps. */
+  fixes: string[]
+  /** A picture that makes the fix click. */
+  analogy: string
+  drill: Drill
+}
+
+/** A short, specific thing to practise until it works. */
+export interface Drill {
+  title: string
+  minutes: number
+  steps: string[]
+  /** How you know you have got it. */
+  goal: string
+}
+
+/** A teacher's personal reading of a check-up, written by the assistant. */
+export interface CoachRead {
+  summary: string
+  priorities: Omit<Finding, 'id' | 'severity' | 'moments'>[]
+}
+
+/** One recording and everything that was found in it. */
+export interface Report {
+  id: string
+  createdAt: string
+  name: string
+  focus: Focus
+  instrument: Instrument
+  /** The recording in the file store. */
+  fileId: string
+  durationSeconds: number
+  /** What the player said they were working on. */
+  note: string
+  measures: Measures
+  findings: Finding[]
+  strengths: string[]
+  /** Ids of findings whose drill has been practised. */
+  practised: string[]
+  coachRead?: CoachRead
+}

@@ -17,6 +17,8 @@ export interface DraftRequest {
   title: string
   artist: string
   instrument: 'guitar' | 'piano'
+  /** The exact recording, when it was picked from the catalogue. */
+  recording?: { album: string; year: number | null; durationSeconds: number }
   /** A chord chart the musician already has, if any. */
   chartText?: string
   /** Anything else: "the acoustic version", "capo 2", "I skip the second bridge". */
@@ -66,6 +68,14 @@ function draftInstruction(request: DraftRequest): string {
     'Recall the studio recording as precisely as you can: its key, tempo, the order and length of its sections, the chords, and how each section is produced. Then design the effects so my solo performance carries that production.',
     'If you do not know this recording well, say so plainly in the reply and keep the structure simple rather than inventing detail.',
   ]
+  if (request.recording) {
+    const { album, year, durationSeconds } = request.recording
+    const length = `${Math.floor(durationSeconds / 60)}:${String(Math.round(durationSeconds % 60)).padStart(2, '0')}`
+    lines.push(
+      `The recording I mean is the one on "${album}"${year ? ` (${year})` : ''}, which runs ${length}. ` +
+        'Your sections at your tempo should add up to about that length.',
+    )
+  }
   if (request.chartText?.trim()) {
     lines.push(`Use this chord chart as the structure and chords (it is what I actually play):\n${request.chartText.trim()}`)
   }

@@ -1,1 +1,82 @@
-# music
+# Music
+
+A music app that runs in the browser and installs like a normal app. It has five jobs:
+
+| Section | What it does |
+| --- | --- |
+| **Live** | You play and sing a song; the app follows where you are and switches reverb, delay, backing vocals, drive and more, so a solo performance carries the production of the record. |
+| **Studio** | Record a take (or import one), reshape its sound by hand or by describing what you want, and export a WAV. |
+| **Coach** | Record or upload yourself for a minute. Get the specific things to fix, why they happen, how to fix them, and a 2–4 minute drill for each. |
+| **Learn** | Acoustic guitar and piano from zero: a skill tree, a five-minute daily practice, and auto-built 3-hour and 10-hour sessions. Tuner and metronome included. |
+| **Sing** | Exercises with a live pitch display that measure accuracy, steadiness, range, sustain, agility and vibrato, and tell you what to work on next. |
+
+Everything you make is saved on your device automatically and is on the Home screen when you open the app.
+**Library** lists every saved file and backs the whole lot up to one zip.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # then open http://localhost:5173
+```
+
+Use Chrome or Edge. Wear headphones for anything that plays sound while the microphone is on.
+
+To install it as an app, open it in Chrome and use the install icon in the address bar. On a phone, use
+"Add to Home Screen". The installed app works offline.
+
+To put it online, push to `main`: the workflow in `.github/workflows/deploy.yml` builds and publishes it to
+GitHub Pages (turn Pages on once under the repository's Settings → Pages → Source: GitHub Actions).
+
+## The assistant (optional)
+
+Add a Claude API key in **Settings** and the app can:
+
+- set a song up from its name — structure, chords, key, tempo and a first pass of effects based on how the record is produced;
+- change the sound from plain requests, typed or spoken: "more reverb in the last chorus", "harmonies on the bridge";
+- give a personal read of a Coach check-up.
+
+The key stays in your browser and is sent only to Anthropic. Without a key everything else still works: paste a
+chord chart and you get a sensible first pass you can edit with sliders.
+
+## How Live works
+
+1. **The song.** Search for it by name (title, artist and the exact recording come from a public catalogue), or
+   paste a chord chart. A song is its sections, bars and chords, plus the sound each part should have.
+2. **The record.** Streaming services do not hand out audio, so to measure a recording you upload a file you
+   own. The app lines it up with the chart and measures how loud, bright and wide each section is. The
+   assistant combines those measurements with what it knows about how the record was made.
+3. **Following.** While you play, the app compares the harmony it hears with the chords it expects and keeps a
+   running estimate of your position and tempo. It follows you speeding up, slowing down and pausing; the arrow
+   keys tell it where you are if it ever loses you.
+4. **The sound.** Each section has a scene: which effects are on, and how they are set. Settings layer — whole
+   song, then section, then a range of bars — so "a delay throw on the last bar of the chorus" is one small
+   override. Scenes switch on the bar line as you reach it.
+
+### Plugging in
+
+- **One microphone** hears voice and instrument together, so every effect lands on both.
+- **A two-input audio interface** (vocal mic in input 1, instrument in input 2) or **two devices** keeps them
+  apart: harmonies only on the voice, drive only on the guitar. This is the setup to aim for.
+
+## What it can and cannot hear
+
+- The follower needs chords to hold on to. It is tested on synthesised performances from 20% slow to 25% fast,
+  with pauses and with singing on top; a real room, a real guitar and a busy arrangement will be harder. Songs
+  that sit on one chord for a long time give it less to go on.
+- Backing vocals are pitch-shifted copies of your voice, kept in the song's key. They sound like a harmony
+  effect, not like other singers.
+- The Coach judges sound, not sight. It can hear that high notes land flat or that the beat stalls at chord
+  changes, and tell you which habit usually causes that; it cannot see your hands or posture.
+- The assistant never hears audio. It works from measurements and from what it knows about the song.
+
+## For developers
+
+See [CLAUDE.md](CLAUDE.md) for the layout, the conventions and recipes for adding effects, exercises, skills,
+coaching rules and sections.
+
+```bash
+npm test           # unit tests
+npm run typecheck
+npm run build
+```

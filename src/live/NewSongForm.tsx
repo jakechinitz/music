@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { assistantSettings, isAssistantReady } from '@/assistant/providers'
 import { draftSong } from '@/assistant/songAssistant'
 import type { RackLayout } from '@/audio/rack'
+import type { CatalogSong } from '@/catalog/catalog'
+import { SongSearch } from '@/catalog/SongSearch'
 import { Button, Card, Field, Notice, Row, Select, Stack } from '@/shared/ui'
 import { parseChart } from '@/song/chart'
 import { DEMO_CHART, songFromChart } from '@/song/create'
@@ -26,6 +28,7 @@ export function NewSongForm(props: { layout: RackLayout; onCreate: (song: Song, 
   const [instrument, setInstrument] = useState<'guitar' | 'piano'>('guitar')
   const [chartText, setChartText] = useState('')
   const [notes, setNotes] = useState('')
+  const [picked, setPicked] = useState<CatalogSong | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -41,7 +44,9 @@ export function NewSongForm(props: { layout: RackLayout; onCreate: (song: Song, 
     setBusy(true)
     setError(null)
     try {
-      const { song, reply, problems } = await draftSong({ title, artist, instrument, chartText, notes }, props.layout)
+      // Details of the picked recording only apply while the title still names it.
+      const recording = picked && picked.title === title && picked.artist === artist ? picked : undefined
+      const { song, reply, problems } = await draftSong({ title, artist, instrument, chartText, notes, recording }, props.layout)
       props.onCreate(song, [reply, ...problems].join(' '))
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : String(failure))
@@ -53,6 +58,13 @@ export function NewSongForm(props: { layout: RackLayout; onCreate: (song: Song, 
   return (
     <Card title="New song" actions={props.onCancel && <Button onClick={props.onCancel}>Cancel</Button>}>
       <Stack>
+        <SongSearch
+          onPick={(song) => {
+            setPicked(song)
+            setTitle(song.title)
+            setArtist(song.artist)
+          }}
+        />
         <Row>
           <Field label="Song title">
             <input type="text" value={title} placeholder="e.g. Fast Car" onChange={(event) => setTitle(event.target.value)} />

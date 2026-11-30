@@ -24,13 +24,17 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
 | `src/shared/` | Music theory, DSP, storage, audio helpers, UI kit | nothing |
 | `src/audio/` | Effects and the rack that chains them | `shared` |
 | `src/song/` | Song model, scenes, edits, chart text, shared song UI | `audio/effects`, `shared` |
-| `src/live/` | Follow a live performance and switch effects | `audio`, `song`, `assistant`, `reference` |
-| `src/reference/` | Analyse a studio recording of a song | `song`, `shared` |
+| `src/follow/` | The score follower: where in the song is the player? | `shared` |
+| `src/live/` | Follow a live performance and switch effects | `audio`, `song`, `follow`, `assistant`, `reference`, `catalog` |
+| `src/reference/` | Analyse a studio recording of a song | `song`, `follow`, `shared` |
+| `src/catalog/` | Look songs up by name in a public catalogue | `shared` |
 | `src/assistant/` | Natural-language song drafting and editing (LLM) | `song` |
 | `src/studio/` | Edit and export recorded takes | `audio`, `song`, `assistant` |
 | `src/learn/` | Guitar and piano skill trees, practice, sessions | `shared` |
 | `src/sing/` | Singing exercises with live pitch feedback | `shared` |
-| `src/library/` | Every saved file, backup and restore | `shared` |
+| `src/coach/` | Analyse a recording of the player and give technique feedback | `assistant`, `shared` |
+| `src/library/` | Every saved file, backup and restore | `song`, `shared` |
+| `src/testing/` | Synthesised performances used by tests | `shared` |
 
 ## Conventions
 
@@ -47,6 +51,24 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
   feature (`live-…`, `learn-…`).
 - **Imports** use `@/` for anything outside the current folder.
 - No semicolons, single quotes, 2-space indent, lines up to ~120 characters.
+- **Effects never return a value from `useEffect` unless it is a cleanup function.** Write the
+  body in braces; several browser methods (`scrollTo`, `play`) return promises.
+
+## Checking audio features for real
+
+Chromium can play a WAV file as the microphone, which is how the live follower, the singing
+exercises and the coach were checked end to end:
+
+```js
+chromium.launch({ args: [
+  '--use-fake-ui-for-media-stream',
+  '--use-fake-device-for-media-stream',
+  '--use-file-for-fake-audio-capture=/abs/path/performance.wav%noloop',
+] })
+```
+
+`src/testing/synth.ts` synthesises strummed performances for unit tests; the same idea, written
+to a WAV, drives the browser.
 
 ## Recipes
 
@@ -62,6 +84,13 @@ entry to `src/app/sections.ts`.
 
 **Add a singing exercise** — add a file under `src/sing/exercises/` and list it in that
 folder's `index.ts`.
+
+**Teach the coach a new problem** — add a rule to `voiceRules` or `playingRules` in
+`src/coach/findings.ts`. A rule looks at the measurements and returns a `Finding` (evidence, cause,
+fixes, analogy, drill) or null. New measurements go in `src/coach/analysis/`.
+
+**Use a different song catalogue** — `src/catalog/catalog.ts` is the only file that knows where
+songs are looked up; keep `searchSongs` returning `CatalogSong[]`.
 
 **Use a different LLM** — implement `LlmProvider` from `src/assistant/provider.ts` and
 register it in `src/assistant/providers.ts`.

@@ -235,7 +235,9 @@ function useTakePlayer(take: Take) {
     // Reload only when a different recording is opened, not on every edit.
   }, [take.id])
 
-  useEffect(() => player?.updateTake(take), [player, take])
+  useEffect(() => {
+    player?.updateTake(take)
+  }, [player, take])
 
   return { player, error }
 }

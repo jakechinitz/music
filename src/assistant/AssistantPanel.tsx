@@ -46,8 +46,13 @@ export function AssistantPanel(props: {
   const log = useRef<HTMLDivElement>(null)
 
   // A different song is a different conversation.
-  useEffect(() => setTurns([]), [song.id])
-  useEffect(() => log.current?.scrollTo({ top: log.current.scrollHeight }), [turns, busy])
+  useEffect(() => {
+    setTurns([])
+  }, [song.id])
+  useEffect(() => {
+    // Braces matter: scrollTo returns a promise in current browsers, and an effect must not return one.
+    log.current?.scrollTo({ top: log.current.scrollHeight })
+  }, [turns, busy])
 
   if (!isAssistantReady(settings)) {
     return (

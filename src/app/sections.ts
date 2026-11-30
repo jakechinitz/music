@@ -54,6 +54,13 @@ export const sections: AppSection[] = [
     HomeCard: lazy(() => import('@/sing/SingHomeCard')),
   },
   {
+    id: 'coach',
+    label: 'Coach',
+    icon: '◎',
+    Page: lazy(() => import('@/coach/CoachPage')),
+    HomeCard: lazy(() => import('@/coach/CoachHomeCard')),
+  },
+  {
     id: 'library',
     label: 'Library',
     icon: '▤',

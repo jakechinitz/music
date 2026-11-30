@@ -10,7 +10,9 @@ import { SkillTree } from './SkillTree'
 export function InstrumentTab({ curriculum }: { curriculum: Curriculum }) {
   const { skills: statuses } = learnProgress.use()
   const { instrument } = curriculum
-  useEffect(() => chooseInstrument(instrument), [instrument])
+  useEffect(() => {
+    chooseInstrument(instrument)
+  }, [instrument])
 
   const mastered = masteredCount(curriculum, statuses)
   const [next] = upNext(curriculum, statuses)

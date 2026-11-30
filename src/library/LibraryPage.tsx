@@ -11,6 +11,7 @@ import { takeStore } from '@/song/takes'
 const KIND_LABELS: Record<SavedFile['kind'], string> = {
   reference: 'Studio recording',
   take: 'Take',
+  checkup: 'Coach recording',
   upload: 'Upload',
 }
 

@@ -10,7 +10,9 @@ export function ChartEditor(props: { song: Song; onSave: (song: Song) => void })
   const [text, setText] = useState(saved)
 
   // Show outside changes (assistant edits, undo) unless the user is mid-edit.
-  useEffect(() => setText(saved), [saved])
+  useEffect(() => {
+    setText(saved)
+  }, [saved])
 
   const chart = parseChart(text)
   const barCount = chart.sections.reduce((total, section) => total + section.bars.length, 0)
