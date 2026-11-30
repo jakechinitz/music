@@ -8,10 +8,11 @@ export interface InputDevice {
  * processing (echo cancelling, noise suppression, auto gain) is switched off
  * because it mangles music.
  */
-export function openMicrophone(deviceId?: string): Promise<MediaStream> {
+export function openMicrophone(deviceId?: string, channels: 1 | 2 = 1): Promise<MediaStream> {
   return navigator.mediaDevices.getUserMedia({
     audio: {
       deviceId: deviceId ? { exact: deviceId } : undefined,
+      channelCount: channels,
       echoCancellation: false,
       noiseSuppression: false,
       autoGainControl: false,
