@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { PitchDetector } from '@/shared/dsp/pitch'
-import { parseKey } from '@/shared/music/keys'
+import { nearestScaleNote, parseKey } from '@/shared/music/keys'
 import { centsOff, midiToHz } from '@/shared/music/notes'
 import { defaultParams, effects, findEffect, sanitizeParams } from './effects'
 import { HarmonyVoices } from './worklets/harmonyVoices'
+import { PitchCorrector } from './worklets/pitchCorrector'
 import { PitchShifter } from './worklets/pitchShifter'
 
 const SAMPLE_RATE = 48000
@@ -70,5 +71,39 @@ describe('HarmonyVoices', () => {
 
   it('sings below the lead', () => {
     expect(harmonise(64, -2, 'C')).toBe(60)
+  })
+})
+
+describe('PitchCorrector', () => {
+  /** Sings one off-pitch note through the corrector and reports where it came out, in cents from `midi`. */
+  const correct = (midi: number, offCents: number, key: string, strength: number) => {
+    const corrector = new PitchCorrector(SAMPLE_RATE)
+    const sung = sine(midiToHz(midi + offCents / 100), 1)
+    const output = new Float32Array(sung.length)
+    for (let start = 0; start < sung.length; start += 128) {
+      corrector.process(sung.subarray(start, start + 128), output.subarray(start, start + 128), { key: parseKey(key), strength, speed: 0.6 })
+    }
+    return (Math.log2(pitchOf(output) / midiToHz(midi)) * 1200)
+  }
+
+  it('pulls a flat note up onto the note', () => {
+    expect(Math.abs(correct(57, -35, 'C', 1))).toBeLessThan(8)
+  })
+
+  it('pulls a sharp note down onto the note', () => {
+    expect(Math.abs(correct(60, 30, 'C', 1))).toBeLessThan(8)
+  })
+
+  it('corrects only part of the way at half strength', () => {
+    const result = correct(57, -40, 'C', 0.5)
+    expect(result).toBeLessThan(-12)
+    expect(result).toBeGreaterThan(-28)
+  })
+
+  it('aims for notes of the key, not just any semitone', () => {
+    // A slightly flat C sharp is not in C major: the nearest notes of the key are C and D.
+    expect(nearestScaleNote(60.9, parseKey('C'))).toBe(60)
+    expect(nearestScaleNote(61.2, parseKey('C'))).toBe(62)
+    expect(nearestScaleNote(61.2, parseKey('D'))).toBe(61)
   })
 })

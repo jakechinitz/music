@@ -75,7 +75,9 @@ to a WAV, drives the browser.
 **Add an effect** — create `src/audio/effects/<name>.ts` exporting an `EffectDefinition`
 (copy `tremolo.ts`, the smallest one), then add it to the list in `src/audio/effects/index.ts`.
 Its sliders, its place in the signal chain and the assistant's knowledge of it all come from
-that definition.
+that definition. An effect that needs sample-by-sample code gets a plain DSP class plus a thin
+`*.worklet.ts` wrapper in `src/audio/worklets/` (see `pitchCorrector.ts` and
+`correction.worklet.ts`), listed in that folder's `index.ts`.
 
 **Add an app section** — create a folder with a default-exported page component and add an
 entry to `src/app/sections.ts`.

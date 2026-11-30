@@ -54,3 +54,20 @@ function nearestDegree(relative: number, scale: number[]): number {
   })
   return best
 }
+
+/** The note of the key closest to a (fractional) MIDI pitch — where pitch correction pulls a voice to. */
+export function nearestScaleNote(midi: number, key: Key): number {
+  const scale = scaleSteps(key)
+  let best = Math.round(midi)
+  let bestDistance = Infinity
+  // The nearest scale note is never more than two semitones from any pitch.
+  for (let candidate = Math.floor(midi) - 2; candidate <= Math.ceil(midi) + 2; candidate++) {
+    if (!scale.includes(mod12(candidate - key.tonic))) continue
+    const distance = Math.abs(candidate - midi)
+    if (distance < bestDistance) {
+      best = candidate
+      bestDistance = distance
+    }
+  }
+  return best
+}

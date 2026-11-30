@@ -41,7 +41,7 @@ const impulseCache = new WeakMap<BaseAudioContext, Map<number, AudioBuffer>>()
  * A synthetic room: stereo noise that fades out exponentially over `seconds`.
  * Deterministic noise keeps exports identical from one render to the next.
  */
-function impulseResponse(context: BaseAudioContext, seconds: number): AudioBuffer {
+export function impulseResponse(context: BaseAudioContext, seconds: number): AudioBuffer {
   const cache = impulseCache.get(context) ?? new Map<number, AudioBuffer>()
   impulseCache.set(context, cache)
   const cached = cache.get(seconds)

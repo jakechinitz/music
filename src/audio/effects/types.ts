@@ -53,6 +53,11 @@ export interface EffectNode {
   output: AudioNode
   /** `params` always contains a valid value for every parameter of the effect. */
   update(params: ParamValues, music: MusicContext, timing: Timing): void
+  /**
+   * Optional. Called when the effect is switched on or off, so an effect that
+   * does heavy work (such as listening for pitch) can rest while it is off.
+   */
+  setActive?(active: boolean, time: number): void
 }
 
 export interface EffectDefinition {

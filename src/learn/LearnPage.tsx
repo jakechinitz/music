@@ -23,6 +23,7 @@ type TabId = (typeof TABS)[number]['value']
 /**
  * Routes within the Learn section:
  *   #/learn/guitar | piano             the skill tree
+ *   #/learn/guitar/all                 every lesson on one page
  *   #/learn/guitar/skill/<skill id>    one skill
  *   #/learn/practice | session | tools
  */
@@ -55,5 +56,6 @@ function TabContent({ tab, path }: { tab: TabId; path: string[] }) {
 
   const curriculum = curricula[tab]
   const skill = path[1] === 'skill' ? findSkill(curriculum, path[2] ?? '') : undefined
-  return skill ? <SkillPage curriculum={curriculum} skill={skill} /> : <InstrumentTab curriculum={curriculum} />
+  if (skill) return <SkillPage curriculum={curriculum} skill={skill} />
+  return <InstrumentTab curriculum={curriculum} view={path[1] === 'all' ? 'all' : 'tree'} />
 }

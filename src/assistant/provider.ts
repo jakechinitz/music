@@ -26,6 +26,14 @@ export interface LlmRequest<T> {
 export interface ChatMessage {
   role: 'user' | 'assistant'
   text: string
+  /** Pictures for the model to look at, shown before the text. */
+  images?: ChatImage[]
+}
+
+export interface ChatImage {
+  mediaType: 'image/jpeg' | 'image/png'
+  /** The image bytes, base64-encoded (no "data:" prefix). */
+  base64: string
 }
 
 export interface LlmConnection {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject, type SyntheticEvent } from 'react'
 import { assistantSettings, isAssistantReady } from '@/assistant/providers'
 import { formatClock, formatDate } from '@/shared/format'
 import { navigate } from '@/shared/router'
@@ -8,6 +8,7 @@ import { Page } from '@/shared/ui/Page'
 import { requestCoachRead } from './coachAssistant'
 import { compareMeasures } from './compare'
 import { DrillTimer } from './DrillTimer'
+import { captureFrames, chooseFrameTimes, repairDuration } from './frames'
 import { coachStore, deleteReport, previousReport, updateReport } from './store'
 import type { Drill, Finding, Report } from './types'
 
@@ -16,7 +17,7 @@ const SEVERITY_LABELS = { 3: 'Fix this first', 2: 'Worth fixing', 1: 'Polish' } 
 /** One check-up: what is going well, what to fix, and the drills that fix it. */
 export function ReportView({ report }: { report: Report }) {
   const { reports } = coachStore.use()
-  const player = useRef<HTMLAudioElement>(null)
+  const player = useRef<HTMLMediaElement | null>(null)
   const recordingUrl = useFileUrl(report.fileId)
   const earlier = previousReport(reports, report)
 
@@ -51,7 +52,7 @@ export function ReportView({ report }: { report: Report }) {
       }
     >
       <Stack>
-        {recordingUrl && <audio ref={player} controls src={recordingUrl} className="coach-player" />}
+        {recordingUrl && <Recording url={recordingUrl} video={report.hasVideo} player={player} />}
 
         {report.strengths.length > 0 && (
           <Card title="Going well">
@@ -65,7 +66,7 @@ export function ReportView({ report }: { report: Report }) {
 
         {earlier && <Progression before={earlier} after={report} />}
 
-        <CoachRead report={report} />
+        <CoachRead report={report} onPlay={recordingUrl ? playFrom : undefined} />
 
         {report.findings.length === 0 ? (
           <Notice>
@@ -95,6 +96,20 @@ export function ReportView({ report }: { report: Report }) {
       </Stack>
     </Page>
   )
+}
+
+/** The recording itself: a video to watch when there is a picture, otherwise an audio player. */
+function Recording(props: { url: string; video: boolean; player: RefObject<HTMLMediaElement | null> }) {
+  const shared = {
+    ref: (element: HTMLMediaElement | null) => {
+      props.player.current = element
+    },
+    src: props.url,
+    controls: true,
+    // Recordings made in the browser need their length worked out before seeking works.
+    onLoadedMetadata: (event: SyntheticEvent<HTMLMediaElement>) => void repairDuration(event.currentTarget),
+  }
+  return props.video ? <video {...shared} className="coach-video" playsInline /> : <audio {...shared} className="coach-player" />
 }
 
 function FindingCard(props: { finding: Finding; practised: boolean; onPlay?: (seconds: number) => void; onPractised: () => void }) {
@@ -205,7 +220,7 @@ function Progression({ before, after }: { before: Report; after: Report }) {
 }
 
 /** The assistant's personal reading of the check-up, fetched on request and then kept. */
-function CoachRead({ report }: { report: Report }) {
+function CoachRead({ report, onPlay }: { report: Report; onPlay?: (seconds: number) => void }) {
   const ready = isAssistantReady(assistantSettings.use())
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -214,7 +229,9 @@ function CoachRead({ report }: { report: Report }) {
     setBusy(true)
     setError(null)
     try {
-      const coachRead = await requestCoachRead(report)
+      const video = report.hasVideo ? await loadFile(report.fileId) : null
+      const frames = video ? await captureFrames(video, chooseFrameTimes(report)) : []
+      const coachRead = await requestCoachRead(report, frames)
       updateReport(report.id, (current) => ({ ...current, coachRead }))
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : String(failure))
@@ -231,7 +248,11 @@ function CoachRead({ report }: { report: Report }) {
           <Button variant="primary" disabled={busy} onClick={ask}>
             {busy ? 'Thinking it through…' : '✦ Get a personal read from Claude'}
           </Button>
-          <span className="muted small">Uses the measurements and your note to prioritise and tailor the advice to you.</span>
+          <span className="muted small">
+            {report.hasVideo
+              ? 'Sends the measurements, your note and six still frames from your video to Claude, to check posture and hands.'
+              : 'Uses the measurements and your note to prioritise and tailor the advice to you.'}
+          </span>
         </Row>
         {error && <Notice tone="bad">{error}</Notice>}
       </Stack>
@@ -242,6 +263,23 @@ function CoachRead({ report }: { report: Report }) {
     <Card title="Your teacher's read" className="coach-read">
       <Stack>
         <p>{report.coachRead.summary}</p>
+        {report.coachRead.seen && (
+          <div>
+            <h3>What I saw</h3>
+            <p>{report.coachRead.seen}</p>
+            {onPlay && report.coachRead.watched && (
+              <Row className="coach-moments">
+                <span className="muted small">Frames looked at:</span>
+                {report.coachRead.watched.map((seconds) => (
+                  // Shown from the moment itself, not the run-up, so the picture matches what was seen.
+                  <Button key={seconds} size="small" onClick={() => onPlay(seconds + 1.5)}>
+                    ▶ {formatClock(seconds)}
+                  </Button>
+                ))}
+              </Row>
+            )}
+          </div>
+        )}
         {report.coachRead.priorities.map((priority, index) => (
           <div key={priority.title} className="coach-priority">
             <h3>
@@ -254,7 +292,10 @@ function CoachRead({ report }: { report: Report }) {
             </Stack>
           </div>
         ))}
-        <p className="muted small">Written from the measurements of your recording; the assistant does not hear the audio itself.</p>
+        <p className="muted small">
+          Written from the measurements of your recording{report.coachRead.watched?.length ? ' and still frames from the video' : ''}; the
+          assistant does not hear the audio itself.
+        </p>
       </Stack>
     </Card>
   )

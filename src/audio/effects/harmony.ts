@@ -1,5 +1,5 @@
 import { VOICE_DOUBLE, VOICE_OFF } from '../worklets/harmonyVoices'
-import { createSend, glide } from './nodes'
+import { createSend, createWorklet, glide } from './nodes'
 import { choice, number, type EffectDefinition } from './types'
 
 /** Each option is a number of scale steps from the sung note. */
@@ -30,20 +30,20 @@ export const harmony: EffectDefinition = {
   },
   create(context) {
     const { input, output, wet } = createSend(context)
-    const voices = new AudioWorkletNode(context, 'harmony', { numberOfInputs: 1, numberOfOutputs: 1 })
+    const voices = createWorklet(context, 'harmony')
     // Backing singers stand behind the lead: slightly darker than the original.
     const soften = new BiquadFilterNode(context, { type: 'lowpass', frequency: 5000 })
-    input.connect(voices).connect(soften).connect(wet)
+    input.connect(voices.node).connect(soften).connect(wet)
 
-    const param = (name: string) => voices.parameters.get(name)!
     return {
       input,
       output,
+      setActive: voices.setActive,
       update(params, music, timing) {
-        param('voice1').setValueAtTime(stepsOf(params.voice1), timing.time)
-        param('voice2').setValueAtTime(stepsOf(params.voice2), timing.time)
-        param('tonic').setValueAtTime(music.key.tonic, timing.time)
-        param('minor').setValueAtTime(music.key.minor ? 1 : 0, timing.time)
+        voices.set('voice1', stepsOf(params.voice1), timing.time)
+        voices.set('voice2', stepsOf(params.voice2), timing.time)
+        voices.set('tonic', music.key.tonic, timing.time)
+        voices.set('minor', music.key.minor ? 1 : 0, timing.time)
         glide(wet.gain, params.level as number, timing)
       },
     }

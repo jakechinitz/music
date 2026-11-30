@@ -185,16 +185,9 @@
   color: var(--text-muted);
 }
 
-/* Muted colours instead of transparency: the lines behind must not show through. */
-.learn-node--locked {
-  border-color: color-mix(in srgb, var(--border) 60%, var(--bg));
-  background: color-mix(in srgb, var(--surface) 55%, var(--bg));
-}
-
-.learn-node--locked .learn-node__title,
-.learn-node--locked .learn-node__icon {
+/* Skills further along the path are quieter, but just as open as the rest. */
+.learn-node--later .learn-node__icon {
   color: var(--text-muted);
-  opacity: 0.7;
 }
 
 .learn-node--available {
@@ -523,4 +516,33 @@
 .learn-metronome__beat--first.learn-metronome__beat--on {
   background: var(--accent);
   border-color: var(--accent);
+}
+
+/* ---- All lessons on one page ---- */
+
+.learn-view-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.learn-all__contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.85rem;
+}
+
+.learn-all__skill {
+  scroll-margin-top: 16px;
+}
+
+.learn-content h4 {
+  margin: 12px 0 4px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }

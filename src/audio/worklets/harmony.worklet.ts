@@ -8,8 +8,7 @@ const VOICE_COUNT = 2
 
 class HarmonyProcessor extends AudioWorkletProcessor {
   static get parameterDescriptors() {
-    const constant = (name: string, defaultValue: number) => ({ name, defaultValue, automationRate: 'k-rate' as const })
-    return [constant('voice1', 0), constant('voice2', 0), constant('tonic', 0), constant('minor', 0)]
+    return ['active', 'voice1', 'voice2', 'tonic', 'minor'].map((name) => ({ name, defaultValue: 0, automationRate: 'k-rate' as const }))
   }
 
   private readonly voices = new HarmonyVoices(sampleRate, VOICE_COUNT)
@@ -17,7 +16,7 @@ class HarmonyProcessor extends AudioWorkletProcessor {
   process(inputs: Float32Array[][], outputs: Float32Array[][], parameters: Record<string, Float32Array>): boolean {
     const input = inputs[0]?.[0]
     const output = outputs[0]?.[0]
-    if (!input || !output) return true
+    if (!input || !output || parameters.active[0] < 0.5) return true
 
     this.voices.process(
       input,

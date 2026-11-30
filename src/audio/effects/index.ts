@@ -1,29 +1,56 @@
+import { autopan } from './autopan'
 import { chorus } from './chorus'
 import { compressor } from './compressor'
 import { delay } from './delay'
 import { eq } from './eq'
+import { filter } from './filter'
+import { flanger } from './flanger'
+import { fuzz } from './fuzz'
 import { harmony } from './harmony'
 import { level } from './level'
+import { lofi } from './lofi'
+import { octaver } from './octaver'
 import { overdrive } from './overdrive'
+import { phaser } from './phaser'
+import { pingPong } from './pingPong'
+import { pitchCorrection } from './pitchCorrection'
 import { reverb } from './reverb'
+import { shimmer } from './shimmer'
 import { tremolo } from './tremolo'
 import type { EffectDefinition, ParamValue, ParamValues, Target } from './types'
+import { vibrato } from './vibrato'
+import { warmth } from './warmth'
+import { widener } from './widener'
 
 export * from './types'
 
 /**
- * Every available effect, in the order the signal flows through them.
+ * Every available effect, in the order the signal flows through them:
+ * fix the performance, shape the tone, add movement, then add space.
  * To add an effect, write its definition file and add it to this list.
  */
 export const effects: readonly EffectDefinition[] = [
   compressor,
+  pitchCorrection,
   overdrive,
+  fuzz,
+  octaver,
+  filter,
   eq,
   harmony,
+  phaser,
+  flanger,
   chorus,
+  vibrato,
   tremolo,
+  lofi,
+  warmth,
+  widener,
   delay,
+  pingPong,
   reverb,
+  shimmer,
+  autopan,
   level,
 ]
 

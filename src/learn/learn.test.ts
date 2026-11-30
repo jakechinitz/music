@@ -26,8 +26,8 @@ const skill = (id: string) => findSkill(guitar, id)!
 describe('skill unlocking', () => {
   it('unlocks a skill only when every prerequisite is mastered', () => {
     expect(skillState(skill('g-setup'), {})).toBe('available')
-    expect(skillState(skill('g-chord-changes'), {})).toBe('locked')
-    expect(skillState(skill('g-chord-changes'), { 'g-first-chords': 'mastered' })).toBe('locked')
+    expect(skillState(skill('g-chord-changes'), {})).toBe('later')
+    expect(skillState(skill('g-chord-changes'), { 'g-first-chords': 'mastered' })).toBe('later')
     expect(
       skillState(skill('g-chord-changes'), { 'g-first-chords': 'mastered', 'g-strumming-basics': 'mastered' }),
     ).toBe('available')

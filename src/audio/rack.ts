@@ -115,6 +115,8 @@ class Slot {
       const fade = Math.max(timing.ramp, 0.02) / 3
       this.processed.gain.setTargetAtTime(enable ? 1 : 0, timing.time, fade)
       this.through.gain.setTargetAtTime(enable ? 0 : 1, timing.time, fade)
+      // Wake at once; rest only after the fade-out has finished.
+      this.effect.setActive?.(enable, enable ? timing.time : timing.time + fade * 5)
       this.enabled = enable
     }
   }

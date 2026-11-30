@@ -39,6 +39,7 @@ export async function runCheckup(request: CheckupRequest, onProgress?: (fraction
     focus: request.focus,
     instrument: request.instrument,
     fileId: file.id,
+    hasVideo: request.recording.type.startsWith('video/'),
     durationSeconds,
     note: request.note.trim(),
     measures,

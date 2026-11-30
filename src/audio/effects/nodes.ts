@@ -33,3 +33,13 @@ export function createLfo(context: BaseAudioContext, hz: number) {
   oscillator.start()
   return { rate: oscillator.frequency, depth: depth.gain, output: depth }
 }
+
+/**
+ * An audio-thread processor with named parameters. `set` changes a parameter
+ * at a moment in time; `setActive` is ready to be used as an effect's own.
+ */
+export function createWorklet(context: BaseAudioContext, name: string) {
+  const node = new AudioWorkletNode(context, name, { numberOfInputs: 1, numberOfOutputs: 1 })
+  const set = (param: string, value: number, time: number) => node.parameters.get(param)!.setValueAtTime(value, time)
+  return { node, set, setActive: (active: boolean, time: number) => set('active', active ? 1 : 0, time) }
+}
