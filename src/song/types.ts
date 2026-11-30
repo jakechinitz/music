@@ -57,6 +57,8 @@ export interface ReferenceInfo {
   /** Id of the uploaded recording in the file store. */
   fileId: string
   fileName: string
+  /** 0..1 — how well the recording matched the chart. Below ~0.5 the timings are doubtful. */
+  matchQuality: number
   /** How each section of the recording sounds, relative to the whole track. */
   sections: Record<string, SectionProfile>
 }
@@ -71,6 +73,15 @@ export interface SectionProfile {
   brightness: number
   /** Stereo width, 0 (mono) to about 1 (very wide). */
   width: number
+}
+
+/** Which part of a song some effect settings belong to. */
+export interface Where {
+  /** A section id, or BASE for the sound of the whole song. */
+  section: string
+  /** Limit to these bars of the section (counting from 1, inclusive). */
+  fromBar?: number
+  toBar?: number
 }
 
 /** Where in a song something happens. */

@@ -38,10 +38,16 @@ export function deleteSong(id: string) {
   }))
 }
 
+/** Changes made in quick succession (dragging a slider) count as one step for undo. */
+const UNDO_STEP_GAP_MS = 800
+let lastSave = { songId: '', at: 0 }
+
 /** Replaces a song, remembering the previous version for undo. */
 export function saveSong(next: Song) {
   const previous = songStore.get().songs.find((song) => song.id === next.id)
-  if (previous) {
+  const continuesLastStep = lastSave.songId === next.id && Date.now() - lastSave.at < UNDO_STEP_GAP_MS
+  lastSave = { songId: next.id, at: Date.now() }
+  if (previous && !continuesLastStep) {
     const versions = history.get(next.id) ?? []
     history.set(next.id, [...versions.slice(-HISTORY_LIMIT + 1), previous])
   }

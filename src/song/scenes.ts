@@ -1,6 +1,9 @@
 import { defaultParams, findEffect, TARGETS, type ParamValues } from '@/audio/effects'
 import type { RackSettings } from '@/audio/rack'
-import type { Scene, Song, SongLocation } from './types'
+import type { Scene, Song, SongLocation, Where } from './types'
+
+/** The section name that means "the whole song" in a `Where`. */
+export const BASE = 'base'
 
 /** Layers scenes on top of each other; later scenes win. See `Scene` for the rules. */
 export function mergeScenes(...scenes: Scene[]): Scene {
@@ -25,6 +28,19 @@ export function sceneLayersAt(song: Song, location: SongLocation | null): Scene[
   if (!section) return [song.baseScene]
   const cues = section.cues.filter((cue) => location.bar >= cue.fromBar && location.bar <= cue.toBar)
   return [song.baseScene, section.scene, ...cues.map((cue) => cue.scene)]
+}
+
+/**
+ * The scene a `Where` points at and the layers beneath it, for showing in an
+ * editor. A bar range that has no cue yet is reported with an empty scene.
+ */
+export function layersFor(song: Song, where: Where): { own: Scene; beneath: Scene[] } {
+  if (where.section === BASE) return { own: song.baseScene, beneath: [] }
+  const section = song.sections.find((candidate) => candidate.id === where.section)
+  if (!section) return { own: {}, beneath: [song.baseScene] }
+  if (where.fromBar === undefined) return { own: section.scene, beneath: [song.baseScene] }
+  const cue = section.cues.find((candidate) => candidate.fromBar === where.fromBar && candidate.toBar === where.toBar)
+  return { own: cue?.scene ?? {}, beneath: [song.baseScene, section.scene] }
 }
 
 /** Turns layered scenes into concrete settings for the effect rack, with defaults filled in. */

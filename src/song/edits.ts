@@ -1,8 +1,8 @@
 import { findEffect, sanitizeParams, type ParamValues, type Target } from '@/audio/effects'
 import { slugify } from '@/shared/format'
 import { parseBars, uniqueId } from './chart'
-import { isEmptyScene, mergeScenes } from './scenes'
-import type { Scene, Section, Song } from './types'
+import { BASE, isEmptyScene, mergeScenes } from './scenes'
+import type { Scene, Section, Song, Where } from './types'
 
 /**
  * Every change to a song is one of these edits. The sliders, the chart editor,
@@ -13,21 +13,15 @@ import type { Scene, Section, Song } from './types'
 export type SongEdit =
   | { op: 'set_effect'; where: Where; target: Target; effect: string; params: ParamValues }
   | { op: 'remove_effect'; where: Where; target: Target; effect: string }
+  /** Forgets what this place says about an effect, so it follows the layer beneath again. */
+  | { op: 'reset_effect'; where: Where; target: Target; effect: string }
   | { op: 'set_song'; title?: string; artist?: string; key?: string; bpm?: number; beatsPerBar?: number; productionNotes?: string }
   | { op: 'add_section'; name: string; chart: string; after?: string; copyEffectsFrom?: string }
   | { op: 'set_section'; section: string; name?: string; chart?: string }
   | { op: 'remove_section'; section: string }
 
-/** Which part of the song an effect edit applies to. */
-export interface Where {
-  /** A section id, or BASE for the sound of the whole song. */
-  section: string
-  /** Limit the edit to these bars of the section (counting from 1, inclusive). */
-  fromBar?: number
-  toBar?: number
-}
-
-export const BASE = 'base'
+export { BASE }
+export type { Where }
 
 export interface EditResult {
   song: Song
@@ -51,6 +45,7 @@ function applyEdit(song: Song, edit: SongEdit): string | null {
   switch (edit.op) {
     case 'set_effect':
     case 'remove_effect':
+    case 'reset_effect':
       return editEffect(song, edit)
 
     case 'set_song': {
@@ -108,7 +103,7 @@ function applyEdit(song: Song, edit: SongEdit): string | null {
   }
 }
 
-function editEffect(song: Song, edit: Extract<SongEdit, { op: 'set_effect' | 'remove_effect' }>): string | null {
+function editEffect(song: Song, edit: Extract<SongEdit, { op: 'set_effect' | 'remove_effect' | 'reset_effect' }>): string | null {
   const effect = findEffect(edit.effect)
   if (!effect) return `There is no effect called "${edit.effect}".`
   if (!effect.targets.includes(edit.target)) return `${effect.label} cannot be used on the ${edit.target}.`
@@ -119,7 +114,7 @@ function editEffect(song: Song, edit: Extract<SongEdit, { op: 'set_effect' | 're
   const strip = (place.scene[edit.target] ??= {})
   if (edit.op === 'set_effect') {
     strip[effect.id] = { ...(strip[effect.id] ?? {}), ...sanitizeParams(effect, edit.params) }
-  } else if (mergeScenes(...place.beneath)[edit.target]?.[effect.id]) {
+  } else if (edit.op === 'remove_effect' && mergeScenes(...place.beneath)[edit.target]?.[effect.id]) {
     // The effect is switched on by a layer underneath, so this layer must switch it off explicitly.
     strip[effect.id] = null
   } else {
@@ -175,6 +170,8 @@ export function describeEdit(song: Song, edit: SongEdit): string {
     }
     case 'remove_effect':
       return `${place(edit.where)}: ${edit.target} ${findEffect(edit.effect)?.label ?? edit.effect} off`
+    case 'reset_effect':
+      return `${place(edit.where)}: ${edit.target} ${findEffect(edit.effect)?.label ?? edit.effect} back to inherited`
     case 'set_song':
       return `Song details: ${Object.keys(edit).filter((key) => key !== 'op').join(', ')}`
     case 'add_section':
