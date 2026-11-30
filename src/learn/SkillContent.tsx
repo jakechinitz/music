@@ -1,6 +1,8 @@
 import { Row, Stack } from '@/shared/ui'
+import { VideoList } from '@/shared/ui/VideoList'
 import { DrillCountdown } from './Countdown'
 import { resourcesFor, type Skill } from './curriculum'
+import { videosFor } from './curriculum/videos'
 import { recordPractice, startLearning } from './progress'
 import { ResourceList } from './ResourceList'
 
@@ -20,8 +22,15 @@ export function SkillContent({ skill, timers = false }: { skill: Skill; timers?:
         </ol>
       </div>
 
+      {videosFor(skill.id).length > 0 && (
+        <div>
+          <h4>Watch</h4>
+          <VideoList videos={videosFor(skill.id)} />
+        </div>
+      )}
+
       <div>
-        <h4>Lessons</h4>
+        <h4>Read and courses</h4>
         <ResourceList resources={resourcesFor(skill.id)} />
       </div>
 

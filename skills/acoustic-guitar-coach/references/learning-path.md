@@ -2,11 +2,13 @@
 
 The order most teachers and beginner communities recommend. Use it to place the player (which skills look solid, which is the next one) and to point them at the right lesson and drill. Nothing is locked: the order is a recommendation, and a player can work on any skill.
 
+Videos were found by search and confirmed to exist when they were added; other links were collected from search results. Offer them as lessons worth trying, not as something you have checked.
+
 ## Contents
 - Stage 1: First sounds — Hold it and tune it, Fret clean notes, First chords: A, D and E, Steady strumming
 - Stage 2: First songs — Fast chord changes, More open chords, Strumming patterns, First whole songs
 - Stage 3: Filling the toolbox — Read tab and chord boxes, Rhythm and timing, The F chord, Sus and seventh chords, Fingerpicking basics
-- Stage 4: The whole fretboard — Barre chords, Power chords and muting, Minor pentatonic scale, Capo and changing key, The major scale and keys
+- Stage 4: The whole fretboard — Barre chords, Power chords and muting, Minor pentatonic scale, Capo and changing key, Read standard notation, The major scale and keys
 - Stage 5: Becoming a musician — Travis picking, Hammer-ons, pull-offs and slides, Percussive strumming, Sing while you play, Play by ear, Perform whole songs
 - How to practise
 - Recommended courses
@@ -33,7 +35,7 @@ Sit comfortably, know the parts and string names, and get the guitar in tune.
 
 **Got it when:** You can pick up the guitar, tune all six strings in under two minutes and name any open string without thinking.
 
-**Lessons**
+**Read and courses**
 
 - [Before You Begin: Guitar Basics (Grade 1, Module 0)](https://www.justinguitar.com/modules/before-you-begin-guitar-basics) — JustinGuitar. Free module: tuning, holding the guitar, holding a pick, chord boxes; the standard first stop.
 - [Holding the Guitar](https://www.justinguitar.com/guitar-lessons/holding-the-guitar-b1-304) — JustinGuitar. Posture lesson; stresses never supporting the neck with the fretting hand.
@@ -59,7 +61,7 @@ Press strings so every note rings clearly, and wake up all four fingers. Builds 
 
 **Got it when:** You can play the 1-2-3-4 exercise across all six strings with every note clear and no buzzing.
 
-**Lessons**
+**Read and courses**
 
 - [Finger Gym](https://www.justinguitar.com/guitar-lessons/finger-gym-te-110) — JustinGuitar. Classic finger-strength/hammer-on drill; teaches fretting with the fingertip close to the fret.
 - [Minimum Movement Exercise](https://www.justinguitar.com/guitar-lessons/minimum-movement-exercise-te-102) — JustinGuitar. Trains small, efficient finger movement for clean fretting.
@@ -85,7 +87,7 @@ Three open chords that unlock hundreds of songs. Builds on: Fret clean notes.
 
 **Got it when:** You can form A, D and E from memory, each within about three seconds, with every string ringing.
 
-**Lessons**
+**Read and courses**
 
 - [How To Play The D Chord](https://www.justinguitar.com/guitar-lessons/how-to-play-the-d-chord-b1-105) — JustinGuitar. First chord in the Grade 1 course.
 - [How To Play The A Chord](https://www.justinguitar.com/guitar-lessons/how-to-play-the-a-chord-b1-108) — JustinGuitar. Second chord; pairs with D via an anchor finger.
@@ -111,7 +113,7 @@ Keep an even pulse with down strums while counting out loud. Builds on: Hold it 
 
 **Got it when:** You can strum four even down strums per bar for a full minute at 80 bpm without drifting off the click.
 
-**Lessons**
+**Read and courses**
 
 - [Bars & Strumming On 1](https://www.justinguitar.com/guitar-lessons/bars-strumming-on-1-b1-111) — JustinGuitar. Introduces bars, counting and one strum per bar.
 - [All Down 4 to a Bar Strumming](https://www.justinguitar.com/guitar-lessons/all-down-4-to-a-bar-strumming-bc-116) — JustinGuitar. Four even down-strums while counting aloud.
@@ -140,7 +142,7 @@ Change between chords in time — the single biggest hurdle for beginners. Build
 
 **Got it when:** You score 30 or more on one-minute changes for every pair of A, D and E, and can change between them at 60 bpm without stopping your strumming.
 
-**Lessons**
+**Read and courses**
 
 - [Stage 1: One Minute Changes](https://www.justinguitar.com/guitar-lessons/stage-1-one-minute-changes-bc-115) — JustinGuitar. The famous timed chord-change drill; aim for ~30 changes per minute before moving on.
 - [How To Use Anchor Fingers (lesson discussion thread)](https://community.justinguitar.com/t/how-to-use-anchor-fingers/1779) — JustinGuitar Community. Official lesson thread on keeping a shared finger down between chords.
@@ -168,7 +170,7 @@ Add Em, Am, Dm, G and C — with these eight chords you can play most songs. Bui
 
 **Got it when:** You can play all eight open chords (A, D, E, Em, Am, Dm, G, C) from memory with clean notes, and loop G–Em–C–D at 60 bpm.
 
-**Lessons**
+**Read and courses**
 
 - [The 8 Essential Beginner Chord Grips](https://www.justinguitar.com/guitar-lessons/the-8-essential-beginner-chord-grips-b1-701) — JustinGuitar. Review of all eight Grade 1 open chords (A, D, E, Am, Em, Dm, C, G).
 - [The C Chord](https://www.justinguitar.com/guitar-lessons/the-c-chord-b1-501) — JustinGuitar. Step-by-step C with tips on the stretch and muting string 6.
@@ -194,7 +196,7 @@ Add up-strums and learn the patterns that fit almost every song. Builds on: Stea
 
 **Got it when:** You can play Old Faithful on a single chord for a minute at 80 bpm with a hand that never stops swinging.
 
-**Lessons**
+**Read and courses**
 
 - [Metronome, Stretches & THE Pattern (Grade 1, Module 4)](https://www.justinguitar.com/modules/metronome-stretches-the-pattern) — JustinGuitar. Module containing 'THE Strumming Pattern' (Old Faithful) lesson and practice schedule.
 - [THE Strumming Pattern - Old Faithful (lesson discussion thread)](https://community.justinguitar.com/t/the-strumming-pattern-old-faithful/1762) — JustinGuitar Community. Official lesson thread: pattern, muted-string practice, common problems.
@@ -220,7 +222,7 @@ Play three- and four-chord songs from start to finish. Builds on: Fast chord cha
 
 **Got it when:** You can play two complete songs from beginning to end without stopping, at or near the original tempo.
 
-**Lessons**
+**Read and courses**
 
 - [Easy Songs for Stage 1](https://www.justinguitar.com/guitar-lessons/easy-songs-for-stage-1-bc-117) — JustinGuitar. List of songs playable with only A, D and E.
 - [Songs For Module 2](https://www.justinguitar.com/guitar-lessons/songs-for-module-2-b1-208) — JustinGuitar. Curated easy songs for the first three chords.
@@ -248,7 +250,7 @@ Read the two notations nearly all guitar music is written in. Builds on: Fret cl
 
 **Got it when:** Given the tab of a simple riff you have never seen, you can play it slowly without help.
 
-**Lessons**
+**Read and courses**
 
 - [Metronome, Stretches & THE Pattern (Grade 1, Module 4)](https://www.justinguitar.com/modules/metronome-stretches-the-pattern) — JustinGuitar. Module containing the 'How To Read Guitar TAB' lesson.
 - [How To Read Guitar TAB Lesson on JustinGuitar (lesson discussion thread)](https://community.justinguitar.com/t/how-to-read-guitar-tab-lesson-on-justinguitar/3195) — JustinGuitar Community. Official thread for the TAB lesson with Q&A on symbols.
@@ -274,7 +276,7 @@ Lock to a metronome and feel eighth and sixteenth notes. Builds on: Strumming pa
 
 **Got it when:** You can switch between quarter, eighth and sixteenth-note strumming at 70 bpm without losing the click.
 
-**Lessons**
+**Read and courses**
 
 - [Meet The Metronome](https://www.justinguitar.com/guitar-lessons/meet-the-metronome-b1-403) — JustinGuitar. How and why to practise with a metronome, accent on beat 1.
 - [Note Duration](https://www.musictheory.net/lessons/11) — musictheory.net. Clear interactive explanation of quarter, eighth and sixteenth notes.
@@ -301,7 +303,7 @@ The famous beginner wall: learn the small F first, then the full barre. Builds o
 
 **Got it when:** You can change to a small F in time in the C–Am–F–G loop at 70 bpm and all four strings ring.
 
-**Lessons**
+**Read and courses**
 
 - [The F Chord](https://www.justinguitar.com/guitar-lessons/the-f-chord-b2-901) — JustinGuitar. The community's go-to F chord lesson; builds F from the E shape.
 - [One Minute Changes (F1)](https://www.justinguitar.com/guitar-lessons/one-minute-changes-f1-im-112) — JustinGuitar. Chord-change drill applied to F.
@@ -326,7 +328,7 @@ Small changes to chords you know that add colour and movement. Builds on: More o
 
 **Got it when:** You can decorate D and A with sus chords without stopping your strumming, and play a twelve-bar blues in A from memory.
 
-**Lessons**
+**Read and courses**
 
 - [Beginner Sus Chords](https://www.justinguitar.com/guitar-lessons/beginner-sus-chords-bg-1102) — JustinGuitar. Sus2/sus4 embellishments on open chords.
 - [Open 7th Chords](https://www.justinguitar.com/guitar-lessons/open-7th-chords-bg-1301) — JustinGuitar. Open dominant 7 shapes (A7, D7, E7 etc.).
@@ -352,7 +354,7 @@ Put the pick down and play chords one string at a time. Builds on: More open cho
 
 **Got it when:** You can fingerpick p-i-m-a-m-i through G–C–D–Em at 60 bpm without looking at your picking hand.
 
-**Lessons**
+**Read and courses**
 
 - [Introduction to Fingerstyle Guitar](https://www.justinguitar.com/guitar-lessons/introduction-to-fingerstyle-guitar-bg-1105) — JustinGuitar. First fingerstyle lesson: thumb on bass, simple pattern on one chord.
 - [Basic Fingerstyle Exercise](https://www.justinguitar.com/guitar-lessons/basic-fingerstyle-exercise-bc-184) — JustinGuitar. Right-hand warm-up to get the fingers working.
@@ -380,7 +382,7 @@ Two movable shapes that give you every major and minor chord. Builds on: The F c
 
 **Got it when:** You can play F, G, A, Bm and C as barre chords with clean notes and change between open and barre chords in time at 70 bpm.
 
-**Lessons**
+**Read and courses**
 
 - [E Shape Barre Chords (module)](https://www.justinguitar.com/modules/e-shape-barre-chords) — JustinGuitar. Major, minor and 7th E-shape barres with technique tips.
 - [A Shape Barre Chords (module)](https://www.justinguitar.com/modules/a-shape-barre-chords) — JustinGuitar. Root-5 barre shapes once the E shape is solid.
@@ -406,7 +408,7 @@ Two-note chords and the palm mute — the sound of rock rhythm guitar. Builds on
 
 **Got it when:** You can play a four-power-chord progression in steady eighth notes at 100 bpm, palm-muted, with no extra strings ringing.
 
-**Lessons**
+**Read and courses**
 
 - [Power Chords](https://www.justinguitar.com/guitar-lessons/power-chords-bg-1201) — JustinGuitar. Root-6 and root-5 power chords with string muting.
 - [Rock Power Chords & Techniques for Beginners (Grade 2, Module 12)](https://www.justinguitar.com/modules/rock-power-chords-techniques-for-beginners) — JustinGuitar. Module including the palm muting lesson.
@@ -432,7 +434,7 @@ The five-note scale behind most guitar solos and riffs. Builds on: Read tab and 
 
 **Got it when:** You can play pattern 1 up and down from memory at 90 bpm with alternate picking, and improvise simple phrases over a backing track.
 
-**Lessons**
+**Read and courses**
 
 - [Minor Pentatonic Pattern 1](https://www.justinguitar.com/guitar-lessons/minor-pentatonic-pattern-1-bl-402) — JustinGuitar. The first scale pattern most guitarists learn, taught in A.
 - [Minor Pentatonic Scale (module)](https://www.justinguitar.com/modules/minor-pentatonic-scale) — JustinGuitar. Full module on the scale and its five patterns.
@@ -458,11 +460,32 @@ Move any song to a key that suits your voice. Builds on: First whole songs.
 
 **Got it when:** You can move a song you know into a comfortable key for your voice, with or without a capo.
 
-**Lessons**
+**Read and courses**
 
 - [All About Capos](https://www.justinguitar.com/guitar-lessons/all-about-capos-b1-308) — JustinGuitar. Placement, why to use one, changing key to suit your voice.
 - [Using a Capo](https://www.justinguitar.com/guitar-lessons/using-a-capo-bc-163) — JustinGuitar. Classic-course capo lesson including how chord names shift.
 - [Using a capo to stay in the same key](https://community.justinguitar.com/t/using-a-capo-to-stay-in-the-same-key/80557) — JustinGuitar Community. Approved-teacher explainer on transposing shapes with a capo.
+
+### Read standard notation
+
+Optional: read melodies from sheet music, for songbooks, classical guitar and anything not written as tab. Builds on: Read tab and chord boxes, Rhythm and timing.
+
+**What to learn**
+
+1. Most acoustic and pop guitar is written as tab and chord boxes, so this skill is optional. Learn it if you want to read songbooks, play classical or fingerstyle arrangements, or play from the same parts as other musicians.
+2. Guitar music uses the treble clef. The lines from the bottom are E G B D F ("Every Good Boy Deserves Fruit") and the spaces spell F A C E. Guitar sounds an octave lower than written, so you never need to think about bass clef.
+3. First position, string by string: high E string — E (open), F (fret 1), G (fret 3); B string — B (open), C (1), D (3); G string — G (open), A (2); D string — D (open), E (2), F (3); A string — A (open), B (2), C (3); low E string — E (open), F (1), G (3). Notes below the staff use short ledger lines.
+4. Rhythm: a whole note lasts 4 beats, a half note 2, a quarter note 1, an eighth note half a beat. A dot adds half the note's length again. Each note value has a rest of the same length. The time signature (4/4, 3/4) says how many beats are in a bar.
+5. A sharp (♯) raises a note one fret, a flat (♭) lowers it one fret. The key signature at the start of each line tells you which notes are sharp or flat throughout — in G major, every F is played as F♯ (fret 2 on the high E string).
+6. Read slowly with a metronome: name the note, find it, then play it on the beat. Speed comes from recognising shapes and steps, not from working out each note.
+
+**Drills**
+
+- **Name the notes** (2 min): Use the free note-identification trainer on musictheory.net (Exercises → Note Identification, treble clef only). Aim for 20 correct in a row, then for speed.
+- **Find them on the neck** (2 min): Same trainer, but play each note on the guitar in first position before answering. Say the name out loud as you play it.
+- **Read a simple melody** (3 min): Take a beginner melody in first position (Ode to Joy and Mary Had a Little Lamb are in every beginner method). Metronome at 60: clap the rhythm once, then play it one note per beat, never stopping for a wrong note.
+
+**Got it when:** You can play an unfamiliar eight-bar melody in first position from sheet music at a slow, steady tempo.
 
 ### The major scale and keys
 
@@ -484,7 +507,7 @@ Why certain chords belong together, and how to find them in any key. Builds on: 
 
 **Got it when:** You can play a major scale in one position, and name and play the I, IV, V and vi chords in the keys of G, C and D.
 
-**Lessons**
+**Read and courses**
 
 - [Practical Music Theory Course](https://www.justinguitar.com/classes/practical-music-theory-course-fast-hands-on) — JustinGuitar. Guitar-focused theory path; early grades free, covers major scale and keys.
 - [Chords In Keys - For Jamming](https://www.justinguitar.com/guitar-lessons/chords-in-keys-for-jamming-mm-002) — JustinGuitar. Which chords belong together in a key.
@@ -512,7 +535,7 @@ A steady alternating thumb with a melody on top — the classic fingerstyle soun
 
 **Got it when:** You can Travis-pick through C–G–Am–F at 80 bpm with an unbroken alternating thumb.
 
-**Lessons**
+**Read and courses**
 
 - [Folk Fingerstyle Patterns Part 1](https://www.justinguitar.com/guitar-lessons/folk-fingerstyle-patterns-part-1-fo-101) — JustinGuitar. Four basic patterns; recommended starting point before Travis picking.
 - [Basic Travis Picking](https://www.justinguitar.com/guitar-lessons/basic-travis-picking-fo-108) — JustinGuitar. Alternating-bass Travis picking (intermediate level).
@@ -537,7 +560,7 @@ Join notes smoothly and decorate chords the way records do. Builds on: Minor pen
 
 **Got it when:** You can play the pentatonic scale using hammer-ons going up and pull-offs coming down, and add hammer-ons to open chords while strumming.
 
-**Lessons**
+**Read and courses**
 
 - [Alternate Picking, Hammer-Ons, and Improvisation! (Grade 2, Module 10)](https://www.justinguitar.com/modules/alternate-picking-hammer-ons-and-improvisation) — JustinGuitar. Module where hammer-ons are introduced for beginners.
 - [Legato 1: Hammer-Ons](https://www.justinguitar.com/guitar-lessons/legato-1-hammer-ons-lp-001) — JustinGuitar. Dedicated hammer-on technique lesson.
@@ -563,7 +586,7 @@ Add a snare-like slap on beats two and four for groove. Builds on: Rhythm and ti
 
 **Got it when:** You can play a slap groove through a four-chord song at 90 bpm without the rhythm wobbling.
 
-**Lessons**
+**Read and courses**
 
 - [The Backbeat Hit](https://www.justinguitar.com/guitar-lessons/the-backbeat-hit-bg-1405) — JustinGuitar. Percussive mute-hit on beats 2 and 4 within a strumming pattern.
 
@@ -587,7 +610,7 @@ Make the guitar automatic so your attention is free for your voice. Builds on: F
 
 **Got it when:** You can sing and play one complete song with a strumming pattern without the guitar stopping.
 
-**Lessons**
+**Read and courses**
 
 - [Singing & Playing At The Same Time](https://www.justinguitar.com/guitar-lessons/singing-playing-at-the-same-time-bg-2003) — JustinGuitar. Step-by-step method for combining strumming and singing.
 - [Singing Lessons (module)](https://www.justinguitar.com/modules/singing-lessons) — JustinGuitar. Basic singing lessons for guitarists, incl. singing in tune.
@@ -613,7 +636,7 @@ Hear a song and find its key, chords and melody on your own. Builds on: The majo
 
 **Got it when:** You can work out the chords of a simple three- or four-chord song from the recording alone.
 
-**Lessons**
+**Read and courses**
 
 - [Ear Training Grade 1 (module)](https://www.justinguitar.com/modules/ear-training-grade-1) — JustinGuitar. Free ear course to start after Grade 1: hear, sing and play 4ths, 5ths, octaves.
 - [Why do Ear Training?](https://www.justinguitar.com/guitar-lessons/why-do-ear-training-b1-708) — JustinGuitar. Short motivation/intro lesson from the beginner course.
@@ -639,7 +662,7 @@ Memorise songs and play them start to finish for other people. Builds on: Sing w
 
 **Got it when:** You can play and sing three complete songs from memory, and have performed at least one for another person or a camera.
 
-**Lessons**
+**Read and courses**
 
 - [Beginner Guitar Course - Grade 2](https://www.justinguitar.com/classes/beginner-guitar-course-grade-two) — JustinGuitar. Later modules focus on consolidating and practising whole songs.
 - [Country Roads [Play Along]](https://www.justinguitar.com/guitar-lessons/country-roads-play-along-bx-137) — JustinGuitar. Full-song play-along to practise playing start to finish.

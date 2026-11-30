@@ -617,6 +617,22 @@ export const skillResources: Record<string, Resource[]> = {
       why: 'Rests matching each note value.',
     },
   ],
+  'g-reading-notation': [
+    {
+      title: 'The Staff, Clefs, and Ledger Lines',
+      url: 'https://www.musictheory.net/lessons/10',
+      source: 'musictheory.net',
+      kind: 'article',
+      why: 'Free, clear first lesson in reading the staff; treble clef is all guitar needs.',
+    },
+    {
+      title: 'Note Identification exercise',
+      url: 'https://www.musictheory.net/exercises/note',
+      source: 'musictheory.net',
+      kind: 'tool',
+      why: 'Flashcard drill for note names; set it to treble clef only.',
+    },
+  ],
   'p-reading-notes': [
     {
       title: 'The Staff, Clefs, and Ledger Lines',

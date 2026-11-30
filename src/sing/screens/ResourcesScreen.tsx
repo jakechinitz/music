@@ -1,5 +1,7 @@
 import { Card, Chip, Stack } from '@/shared/ui'
+import { VideoList } from '@/shared/ui/VideoList'
 import { consensus, startingPoints, topics, type Resource } from '../resources'
+import { videosForTopic } from '../videos'
 
 /** Recommended reading and watching, grouped by what the singer is working on. */
 export function ResourcesScreen() {
@@ -20,7 +22,10 @@ export function ResourcesScreen() {
       <div className="card-grid">
         {topics.map((topic) => (
           <Card key={topic.id} title={topic.title}>
-            <ResourceList resources={topic.resources} />
+            <Stack tight>
+              <VideoList videos={videosForTopic(topic.id)} compact />
+              <ResourceList resources={topic.resources} />
+            </Stack>
           </Card>
         ))}
       </div>

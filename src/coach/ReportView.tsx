@@ -6,9 +6,12 @@ import { downloadBlob } from '@/shared/storage/backup'
 import { loadFile } from '@/shared/storage/files'
 import { Button, Card, Chip, Notice, Row, Stack } from '@/shared/ui'
 import { Page } from '@/shared/ui/Page'
+import { VideoList, type Video } from '@/shared/ui/VideoList'
 import { requestCoachRead } from './coachAssistant'
 import { compareMeasures } from './compare'
 import { DrillTimer } from './DrillTimer'
+import { VOICE_FINDINGS } from './findings'
+import { videosForFinding } from './videos'
 import { exportPack } from './exportPack'
 import { captureFrames, chooseFrameTimes, repairDuration } from './frames'
 import { coachStore, deleteReport, previousReport, updateReport } from './store'
@@ -88,6 +91,7 @@ export function ReportView({ report }: { report: Report }) {
               <FindingCard
                 key={finding.id}
                 finding={finding}
+                videos={videosForFinding(finding.id, report.instrument, VOICE_FINDINGS.has(finding.id))}
                 practised={report.practised.includes(finding.id)}
                 onPlay={recordingUrl ? playFrom : undefined}
                 onPractised={() => markPractised(finding.id)}
@@ -120,7 +124,13 @@ function Recording(props: { url: string; video: boolean; player: RefObject<HTMLM
   return props.video ? <video {...shared} className="coach-video" playsInline /> : <audio {...shared} className="coach-player" />
 }
 
-function FindingCard(props: { finding: Finding; practised: boolean; onPlay?: (seconds: number) => void; onPractised: () => void }) {
+function FindingCard(props: {
+  finding: Finding
+  videos: Video[]
+  practised: boolean
+  onPlay?: (seconds: number) => void
+  onPractised: () => void
+}) {
   const { finding, practised, onPlay } = props
   return (
     <Card
@@ -150,6 +160,12 @@ function FindingCard(props: { finding: Finding; practised: boolean; onPlay?: (se
         </div>
         <Advice cause={finding.cause} fixes={finding.fixes} analogy={finding.analogy} />
         <DrillBox drill={finding.drill} onDone={props.onPractised} />
+        {props.videos.length > 0 && (
+          <div>
+            <h3>Watch a teacher show it</h3>
+            <VideoList videos={props.videos} compact />
+          </div>
+        )}
       </Stack>
     </Card>
   )

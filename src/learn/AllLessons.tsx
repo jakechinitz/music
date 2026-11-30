@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react'
 import { Button, Card, Chip, Empty, Stack } from '@/shared/ui'
 import type { Curriculum, Skill } from './curriculum'
+import { videosFor } from './curriculum/videos'
 import { markSkill, skillState, type SkillStatuses } from './progress'
 import { SkillContent } from './SkillContent'
 import { STATE_CHIP } from './SkillPage'
@@ -81,7 +82,8 @@ export function AllLessons(props: { curriculum: Curriculum; statuses: SkillStatu
 
 function searchableText(skill: Skill): string {
   const drills = skill.drills.flatMap((drill) => [drill.title, drill.how])
-  return [skill.title, skill.summary, ...skill.steps, ...drills, skill.checkpoint].join(' ').toLowerCase()
+  const videos = videosFor(skill.id).flatMap((video) => [video.title, video.channel])
+  return [skill.title, skill.summary, ...skill.steps, ...drills, skill.checkpoint, ...videos].join(' ').toLowerCase()
 }
 
 /** Scrolls to a lesson without changing the URL, which the app uses for navigation. */

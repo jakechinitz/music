@@ -659,6 +659,44 @@ export const guitar: Curriculum = {
       checkpoint: 'You can move a song you know into a comfortable key for your voice, with or without a capo.',
     },
     {
+      id: 'g-reading-notation',
+      title: 'Read standard notation',
+      summary:
+        'Optional: read melodies from sheet music, for songbooks, classical guitar and anything not written as tab.',
+      stage: 4,
+      requires: ['g-reading-tab', 'g-rhythm-timing'],
+      learnMinutes: 20,
+      steps: [
+        'Most acoustic and pop guitar is written as tab and chord boxes, so this skill is optional. Learn it if you want to read songbooks, play classical or fingerstyle arrangements, or play from the same parts as other musicians.',
+        'Guitar music uses the treble clef. The lines from the bottom are E G B D F ("Every Good Boy Deserves Fruit") and the spaces spell F A C E. Guitar sounds an octave lower than written, so you never need to think about bass clef.',
+        'First position, string by string: high E string — E (open), F (fret 1), G (fret 3); B string — B (open), C (1), D (3); G string — G (open), A (2); D string — D (open), E (2), F (3); A string — A (open), B (2), C (3); low E string — E (open), F (1), G (3). Notes below the staff use short ledger lines.',
+        'Rhythm: a whole note lasts 4 beats, a half note 2, a quarter note 1, an eighth note half a beat. A dot adds half the note\'s length again. Each note value has a rest of the same length. The time signature (4/4, 3/4) says how many beats are in a bar.',
+        'A sharp (♯) raises a note one fret, a flat (♭) lowers it one fret. The key signature at the start of each line tells you which notes are sharp or flat throughout — in G major, every F is played as F♯ (fret 2 on the high E string).',
+        'Read slowly with a metronome: name the note, find it, then play it on the beat. Speed comes from recognising shapes and steps, not from working out each note.',
+      ],
+      drills: [
+        {
+          id: 'g-notation-names',
+          title: 'Name the notes',
+          minutes: 2,
+          how: 'Use the free note-identification trainer on musictheory.net (Exercises → Note Identification, treble clef only). Aim for 20 correct in a row, then for speed.',
+        },
+        {
+          id: 'g-notation-find',
+          title: 'Find them on the neck',
+          minutes: 2,
+          how: 'Same trainer, but play each note on the guitar in first position before answering. Say the name out loud as you play it.',
+        },
+        {
+          id: 'g-notation-melody',
+          title: 'Read a simple melody',
+          minutes: 3,
+          how: 'Take a beginner melody in first position (Ode to Joy and Mary Had a Little Lamb are in every beginner method). Metronome at 60: clap the rhythm once, then play it one note per beat, never stopping for a wrong note.',
+        },
+      ],
+      checkpoint: 'You can play an unfamiliar eight-bar melody in first position from sheet music at a slow, steady tempo.',
+    },
+    {
       id: 'g-major-scale-theory',
       title: 'The major scale and keys',
       summary: 'Why certain chords belong together, and how to find them in any key.',
