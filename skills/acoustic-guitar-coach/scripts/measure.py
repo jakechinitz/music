@@ -359,9 +359,12 @@ def measure_voice(samples: np.ndarray) -> dict | None:
     levels = sorted(to_db(float(np.mean([p[2] for p in note["points"]]))) for note in notes)
     pick = lambda fraction: levels[min(len(levels) - 1, int(fraction * len(levels)))]  # noqa: E731
     wavers = [float(np.std([p[1] * 100 for p in middle(note["points"])])) for note in long]
-    flattest = [note for note in sorted(notes, key=lambda note: note["off"])[:3] if note["off"] < -20]
+    # Among equally flat notes, prefer the higher ones: that is where the cause is most likely to show.
+    flattest = [note for note in sorted(notes, key=lambda note: (round(note["off"] / 5), -note["centre"]))[:3] if note["off"] < -20]
 
     phrases = find_phrases(notes)
+    first_notes = [next(note for note in notes if note["start"] >= start - 1e-6) for start, _ in phrases]
+    by_note = pitch_by_note(notes)
     phrase_lengths = [end - start for start, end in phrases]
     longest_note = max(notes, key=lambda note: note["seconds"])
 
@@ -376,6 +379,10 @@ def measure_voice(samples: np.ndarray) -> dict | None:
         "longestPhraseSeconds": round(max(phrase_lengths), 1),
         "typicalPhraseSeconds": round(float(np.median(phrase_lengths)), 1),
         "vibrato": measure_vibrato(longest_note),
+        # Where each pitch landed, lowest first: shows where in the range the tuning goes off.
+        "pitchByNote": by_note,
+        "flatFrom": flat_from(by_note),
+        "phraseStartsScoopedPercent": percent(sum(starts_low(note) for note in first_notes), len(first_notes)),
         "biasCents": round(float(np.median(offs))),
         "spreadCents": round(float(np.std(offs))),
         "inTunePercent": percent(sum(abs(off) <= 20 for off in offs), len(offs)),
@@ -395,6 +402,29 @@ def measure_voice(samples: np.ndarray) -> dict | None:
             "longestNote": round(longest_note["start"], 1),
         },
     }
+
+
+def pitch_by_note(notes: list[dict]) -> list[dict]:
+    """For each pitch that was sung: how many times, and how far off it typically landed."""
+    groups: dict[int, list[float]] = {}
+    for note in notes:
+        groups.setdefault(int(round(note["centre"])), []).append(note["off"])
+    return [{"note": note_name(midi), "count": len(offs), "offCents": round(float(np.median(offs)))} for midi, offs in sorted(groups.items())]
+
+
+def flat_from(by_note: list[dict]) -> dict | None:
+    """The pitch from which every higher note ran flat, if the flatness has a clear starting point."""
+    start = None
+    for index in range(len(by_note) - 1, -1, -1):
+        if by_note[index]["offCents"] > -15:
+            break
+        start = index
+    # A starting point only means something if notes below it were sung and were fine.
+    if start is None or start == 0:
+        return None
+    total = sum(entry["count"] for entry in by_note)
+    affected = sum(entry["count"] for entry in by_note[start:])
+    return {"note": by_note[start]["note"], "notes": affected, "ofNotes": total}
 
 
 BREATH_GAP_SECONDS = 0.35

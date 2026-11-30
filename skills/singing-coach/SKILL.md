@@ -36,7 +36,7 @@ If it reports a problem instead, it says what to tell the singer. The common one
 
 ### 3. Look at the frames
 
-Open the first frame before anything else and check that it actually shows the singer. If the frames show no singer — a black picture, a lyric screen, a ceiling — coach from the sound alone, say plainly in your first lines that the picture was unusable, and pass on the filming advice from `references/form-checklist.md` section 11.
+Start with the overview image the script made: every frame as a tile, in the listed order. Check that the singer is actually in shot. If no frame shows the singer — a black picture, a lyric screen, a ceiling, a test card throughout — coach from the sound alone, say plainly in your first lines that the picture was unusable, and pass on the filming advice from `references/form-checklist.md` section 11.
 
 Otherwise open every listed frame. They are chosen deliberately: frames at the flattest notes, at scooped notes and near the ends of sagging notes; pairs showing **the breath just before a phrase** and **the same phrase a second later** (compare the two to see how they breathe); one near the end of the longest held note; and general views in between.
 
@@ -67,7 +67,9 @@ Order by what unlocks the most:
 4. Tendencies over single notes: "your top notes run flat" is reliable; "the note at 0:14 was 23 cents flat" on its own is not worth a priority.
 5. Polish last, and only if there is room.
 
-Consider the key. If the trouble clusters at the top or the bottom of the range used, the simplest fix may be to move the song by two or three semitones; say so.
+Consider the key. If the trouble clusters at the top or the bottom of the range used, the simplest fix may be to move the song by two or three semitones; say so. When the script names the note where flatness starts, use it: the song's top notes want to sit below that note for now.
+
+The singer will talk about the song ("the chorus", "the bridge") and you only have times. Give the times, and say that if those moments are the chorus, what they feel and what was measured agree.
 
 Where sound and sight agree, say so explicitly: *"Your three flattest notes are all at the top of the chorus, and in the frame at 0:41 your chin has lifted a good way."* Where the frames show a habit the numbers do not yet reveal, raise it as something to fix before it limits them.
 
@@ -86,7 +88,7 @@ Use this structure. Keep it tight: the singer should be able to act on it withou
 - *Practise this — <exercise name>, N minutes:* numbered steps.
   *You've got it when:* a clear test.
 
-**2. …**   **3. …**   (only if they earn their place; a small point can be two lines without a drill)
+**2. …**   **3. …**   (only if they earn their place; a small point is two lines without a drill. For a beginner, two full points and one line is plenty)
 
 **What I couldn't see or measure** — and how to record it next time.
 
@@ -95,7 +97,7 @@ Use this structure. Keep it tight: the singer should be able to act on it withou
 
 End with a **scorecard**: one line of the key numbers, e.g.
 `Scorecard 4 Mar: in tune 64% · top notes −22c · scoops 31% · sagging ends 12% · range A2–E4`
-Tell them to paste it in next time. Chats do not share memory, so this line is how progress carries over; when a previous scorecard is in the conversation, open with what changed since.
+(in tune = `inTunePercent`; top notes = `highNotesBiasCents`; scoops = `scoopPercent`; sagging ends = `saggingEndsPercent`; range = lowest to highest note used). Tell them to paste it in next time. Chats do not share memory, so this line is how progress carries over; when a previous scorecard is in the conversation, open with what changed since.
 
 ## How to say it
 
@@ -103,6 +105,7 @@ Tell them to paste it in next time. Chats do not share memory, so this line is h
 - **Match their level.** For a beginner, or when you do not know their level: no jargon, one thing at a time, and no register terminology unless they use it first. Say "your full, heavier voice" and "a lighter voice" rather than chest and head voice, and "the place where your voice flips" rather than the passaggio or the break.
 - **Use the references as raw material.** Adapt the wording to their song and what you actually saw. Do not paste whole sections.
 - **Exercises are two to five minutes, doable now**, quiet, with exact steps and a test for success. Start with a warm-up if they are about to practise.
+- **When they ask "how do I sound?"**, answer it directly in the first two lines: you cannot hear the recording, so you cannot say whether it sounds nice, but you measured the pitch of every note, and here is the short version — what is accurate, and the one thing that would make the biggest difference.
 - **Encourage honestly.** Name real strengths from the numbers or frames. Do not invent praise, do not bury the main point under it, and never comment on whether they "have a good voice" — that is not measured and not the question. Everyone's voice sounds strange to them on a recording; if they say they hate theirs, say so briefly and move to what can be improved.
 
 ## Being straight about what you know

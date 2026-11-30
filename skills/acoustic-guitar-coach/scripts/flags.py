@@ -13,7 +13,7 @@ def clock(seconds: float) -> str:
     return f"{whole // 60}:{whole % 60:02d}"
 
 
-def _at(moments: list[float], limit: int = 6) -> str:
+def _at(moments: list[float], limit: int = 10) -> str:
     shown = ", ".join(clock(moment) for moment in moments[:limit])
     return shown + (f" and {len(moments) - limit} more" if len(moments) > limit else "")
 
@@ -26,7 +26,7 @@ def flag_voice(voice: dict) -> tuple[list[dict], list[str]]:
     if voice["highNotesBiasCents"] <= -18 and gap >= 12:
         flags.append({
             "id": "high-notes-flat", "severity": 3, "moments": moments["flattestNotes"],
-            "evidence": f"Highest notes (around {voice['highestNote']}) sat about {-voice['highNotesBiasCents']} cents under pitch; lower notes were within {abs(voice['lowNotesBiasCents'])} cents.",
+            "evidence": f"Highest notes (up to {voice['highestNote']}) sat about {-voice['highNotesBiasCents']} cents under pitch; lower notes were within {abs(voice['lowNotesBiasCents'])} cents.{_flat_from(voice)}",
         })
     elif voice["biasCents"] <= -15:
         flags.append({
@@ -47,6 +47,11 @@ def flag_voice(voice: dict) -> tuple[list[dict], list[str]]:
         flags.append({
             "id": "scooping", "severity": 2, "moments": moments["scoops"],
             "evidence": f"{voice['scoopPercent']}% of longer notes started 40 cents or more below pitch and slid up ({_at(moments['scoops'])}).",
+        })
+    elif voice.get("phraseCount", 0) >= 4 and voice.get("phraseStartsScoopedPercent", 0) >= 60:
+        flags.append({
+            "id": "scooping", "severity": 1, "moments": moments["scoops"],
+            "evidence": f"The first note of {voice['phraseStartsScoopedPercent']}% of phrases started 40 cents or more below pitch and slid up ({_at(moments['scoops'])}); notes inside phrases started cleanly.",
         })
     vibrato = voice.get("vibrato") or {}
     # An even vibrato is meant to move the pitch; it is not unsteadiness.
@@ -93,10 +98,17 @@ def flag_voice(voice: dict) -> tuple[list[dict], list[str]]:
     if voice["saggingEndsPercent"] <= 10 and voice["singingSeconds"] > 10:
         strengths.append("Pitch holds right to the end of long notes.")
     if 0 < voice["waverCents"] <= 12:
-        strengths.append("Held notes are steady.")
+        strengths.append("Held notes do not wobble (how they end is judged separately).")
     if voice["dynamicRangeDb"] >= 10:
         strengths.append("The song is shaped with real changes in volume.")
     return flags, strengths
+
+
+def _flat_from(voice: dict) -> str:
+    start = voice.get("flatFrom")
+    if not start:
+        return ""
+    return f" The flatness starts at {start['note']}: every pitch from there up ran flat ({start['notes']} of {start['ofNotes']} notes)."
 
 
 def flag_rhythm(rhythm: dict) -> tuple[list[dict], list[str]]:
@@ -141,7 +153,8 @@ def _describe_stalls(rhythm: dict) -> str:
     late = sorted(stall["lateByPulses"] * pulse for stall in details)
     parts = [f"Each stall delayed the next strum by about {late[len(late) // 2]:.2f} s (longest {late[-1]:.2f} s)."]
 
-    spacing = [(later["at"] - earlier["at"]) / pulse for earlier, later in zip(details, details[1:])]
+    # Pulses played between one stall and the next, not counting the lateness itself.
+    spacing = [(later["at"] - earlier["at"]) / pulse - earlier["lateByPulses"] for earlier, later in zip(details, details[1:])]
     if len(spacing) >= 2:
         middle = sorted(spacing)[len(spacing) // 2]
         regular = all(abs(gap / middle - 1) < 0.3 for gap in spacing)
@@ -169,6 +182,8 @@ def flag_tuning(tuning: dict) -> tuple[list[dict], list[str]]:
     direction = "flat" if tuning["offsetCents"] < 0 else "sharp"
     return [{
         "id": "instrument-tuning", "severity": 3, "moments": [],
+        # A quick fix to do before practising, rather than a technique problem to work on.
+        "housekeeping": abs(tuning["offsetCents"]) < 30,
         "evidence": f"The guitar as a whole measured about {abs(tuning['offsetCents'])} cents {direction} of standard pitch; over 10 cents makes every chord sound slightly sour.",
     }], []
 

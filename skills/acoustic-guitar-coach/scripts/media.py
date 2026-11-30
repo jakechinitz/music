@@ -118,3 +118,20 @@ def save_frame(video: Path, seconds: float, target: Path, crop: tuple[float, flo
     command = [ffmpeg, "-v", "error", "-y", "-ss", f"{max(0, seconds):.2f}", "-i", str(video), "-frames:v", "1", "-vf", ",".join(filters), "-q:v", "3", str(target)]
     subprocess.run(command, capture_output=True)
     return target.exists() and target.stat().st_size > 0
+
+
+def save_overview(frames: list[Path], target: Path, columns: int = 4) -> bool:
+    """One image with every frame as a small tile, in order, left to right then top to bottom."""
+    ffmpeg = find_ffmpeg()
+    if not ffmpeg or len(frames) < 2:
+        return False
+    rows = -(-len(frames) // columns)
+    command = [ffmpeg, "-v", "error", "-y"]
+    for frame in frames:
+        command += ["-i", str(frame)]
+    scaled = "".join(f"[{index}:v]scale=480:-2,setsar=1[t{index}];" for index in range(len(frames)))
+    tiles = "".join(f"[t{index}]" for index in range(len(frames)))
+    layout = "|".join(f"{(index % columns) * 480}_{index // columns}*h0" for index in range(len(frames)))
+    command += ["-filter_complex", f"{scaled}{tiles}xstack=inputs={len(frames)}:layout={layout}:fill=black", "-frames:v", "1", "-q:v", "4", str(target)]
+    subprocess.run(command, capture_output=True)
+    return rows > 0 and target.exists() and target.stat().st_size > 0

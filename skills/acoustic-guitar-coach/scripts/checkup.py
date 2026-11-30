@@ -21,6 +21,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+# The skill's own folder may be read-only; do not try to write compiled copies into it.
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
 
 import media  # noqa: E402
@@ -50,6 +52,8 @@ def main() -> int:
     if not args.file.exists():
         print(f"No such file: {args.file}")
         return 1
+    # Absolute, so the printed paths work whatever the current folder is later.
+    args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
 
     try:
@@ -96,8 +100,12 @@ def analyse(recording: Path, focus: str, out: Path) -> dict:
             if media.save_frame(recording, time, target):
                 frames.append({"file": str(target), "seconds": round(time, 1), "why": why})
 
+    overview = out / "overview.jpg"
+    has_overview = media.save_overview([Path(frame["file"]) for frame in frames], overview)
+
     return {
         "source": "recording",
+        "overview": str(overview) if has_overview else None,
         "file": recording.name,
         "seconds": round(seconds, 1),
         "video": info["video"],
@@ -201,15 +209,25 @@ def print_report(report: dict, out: Path) -> None:
     for name, values in report["measures"].items():
         if values:
             measured = True
-            shown = {key: value for key, value in values.items() if key not in ("moments", "stalls")}
+            shown = {key: value for key, value in values.items() if key not in ("moments", "stalls", "pitchByNote")}
             print(f"  {name}: {json.dumps(shown)}")
+            if values.get("pitchByNote"):
+                landed = ", ".join(f"{entry['note']} {entry['offCents']:+d}c (x{entry['count']})" for entry in values["pitchByNote"])
+                print(f"  where each pitch landed, lowest first: {landed}")
     if not measured:
         print("  Nothing could be measured: too few clear strums or notes. Coach from the picture, and ask for a closer, quieter recording.")
 
+    housekeeping = [flag for flag in report["flags"] if flag.get("housekeeping")]
+    problems = [flag for flag in report["flags"] if not flag.get("housekeeping")]
+    if housekeeping:
+        print("\nDO BEFORE PRACTISING (a quick fix, not one of the priorities)")
+        for flag in housekeeping:
+            print(f"  {flag['id']}: {flag['evidence']}")
+
     print(f"\nFLAGGED, most important first (advice for each id is in {profile.FINDINGS})")
-    for flag in report["flags"]:
+    for flag in problems:
         print(f"  [{flag['severity']}] {flag['id']}: {flag['evidence']}")
-    if not report["flags"]:
+    if not problems:
         print("  nothing")
 
     print("\nGOING WELL")
@@ -217,7 +235,10 @@ def print_report(report: dict, out: Path) -> None:
         print(f"  - {strength}")
 
     if report["frames"]:
-        print(f"\nFRAMES TO LOOK AT (open the first one to check the {profile.WHO} is in shot, then the rest)")
+        if report.get("overview"):
+            print(f"\nALL FRAMES IN ONE IMAGE (look at this first, to check the {profile.WHO} is in shot): {report['overview']}")
+            print("  Tiles are in the order listed below, left to right, then top to bottom.")
+        print("\nFRAMES TO LOOK AT (open each one at full size)")
         for frame in report["frames"]:
             print(f"  {frame['file']}  — {clock(frame['seconds'])}, {frame['why']}")
     else:

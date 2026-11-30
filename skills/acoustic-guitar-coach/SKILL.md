@@ -25,7 +25,7 @@ python <this skill's folder>/scripts/checkup.py "<file>" --focus playing --out g
 
 `--focus`: `playing` for guitar alone (the default), `both` when they sing while playing, `singing` for voice alone. With `both`, timing is judged well and the voice roughly; tuning of the guitar is only measured with `playing`.
 
-It prints measurements, flagged problems in order of importance, what is going well, and a list of frames it saved. A minute of video takes a few seconds. For stalls it also gives how late each one was, whether they come at every change or only some, and a best guess at the chords involved.
+It prints measurements, flagged problems in order of importance, what is going well, and a list of frames it saved. A minute of video takes a few seconds. For stalls it also gives how late each one was, whether they come at every change or only some, and a best guess at the chords involved. An out-of-tune guitar is printed under its own "do before practising" heading.
 
 If it reports a problem instead, it says what to tell the player. The common ones:
 - **No code execution available:** you cannot measure. Coach from any photos plus what they describe, using `references/form-checklist.md`, and say that turning on code execution in the Claude app's settings lets you measure their timing and tuning.
@@ -34,7 +34,7 @@ If it reports a problem instead, it says what to tell the player. The common one
 
 ### 3. Look at every frame
 
-Open the first frame before anything else and check that it actually shows the player. If the frames show no player — a black picture, a ceiling, a screen recording, a test card — coach from the sound alone, say plainly in your first lines that the picture was unusable, and pass on the filming advice from `references/form-checklist.md` section 13. Do not read the rest of the checklist for a picture with nobody in it.
+Start with the overview image the script made: every frame as a tile, in the listed order. Check that the player is actually in shot. If no frame shows the player — a black picture, a ceiling, a screen recording, a test card throughout — coach from the sound alone, say plainly in your first lines that the picture was unusable, and pass on the filming advice from `references/form-checklist.md` section 13. Do not read the rest of the checklist for a picture with nobody in it.
 
 Otherwise open every listed frame. They are chosen deliberately: three frames across each of up to three stalls spread through the take (the last strum before, the hands mid-change, the new chord landing), one at other flagged moments, and general views in between.
 
@@ -74,7 +74,7 @@ Use this structure. Keep it tight: the player should be able to act on it withou
 **Going well** — one or two specific things, with the number or the frame that shows it.
 
 **1. <The problem in plain words>** (fix this first)
-- *What I heard / saw:* the measurement and the frame time(s).
+- *What I measured / saw:* the measurement and the frame time(s).
 - *Why it happens:* the habit or position behind it.
 - *How to fix it:* two to four concrete, physical instructions.
 - *Think of it like:* one analogy, if it helps them feel the fix.
@@ -90,7 +90,7 @@ Use this structure. Keep it tight: the player should be able to act on it withou
 
 End with a **scorecard**: one line of the key numbers, e.g.
 `Scorecard 4 Mar: stalls 3 · timing ±6.2% · tempo −4% · tuning +8c`
-Tell them to paste it in next time. Chats do not share memory, so this line is how progress carries over; when a previous scorecard is in the conversation, open with what changed since.
+(stalls = the number of `hesitations`; timing = `unevennessPercent`; tempo = `tempoChangePercent`, plus meaning faster; tuning = `offsetCents`; add the voice numbers if they sing). Tell them to paste it in next time. Chats do not share memory, so this line is how progress carries over; when a previous scorecard is in the conversation, open with what changed since.
 
 ## How to say it
 

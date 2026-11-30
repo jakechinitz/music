@@ -24,7 +24,7 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 ### high-notes-flat — the top notes land flat
 
-**Means:** the highest third of notes averaged 18 or more cents flat while the lower notes were close. The listed moments are the flattest notes.
+**Means:** the highest third of notes averaged 18 or more cents flat while the lower notes were close. The listed moments are the flattest notes. When the flatness has a clear starting point the script says so ("starts at G4: 13 of 28 notes") and prints where each pitch landed. That starting note is the most useful single fact in the check-up: it marks where the singer's easy range ends for now, and how far a lower key would need to go.
 
 **Why:** when a note feels high the body reaches for it: the chin lifts, the throat tightens and the breath stays the same. A tight throat cannot stretch the vocal folds enough, so the note stops just short. It also happens when chest voice is being dragged up past where it wants to go instead of letting the voice thin out and mix.
 
@@ -137,7 +137,7 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 **Fix:**
 1. Stand or sit tall, so there is room for the ribs to stay open.
 2. Keep the ribs wide for the whole note. Put the hands on the lower ribs and do not let them fall until after the sound stops.
-3. Grow slightly louder through the last part of a held note instead of fading. It is impossible to sag while you crescendo.
+3. Grow slightly louder through the last part of a held note instead of fading. It is impossible to sag while you crescendo. Practise this on notes in the middle of the range. On top notes, where the advice is to stay light, think of keeping the energy level to the very end rather than of getting louder.
 4. Plan the breaths: mark where to breathe so long notes start on a full tank, not the end of one.
 5. End notes on purpose, with a small clean stop, rather than letting them trail off.
 
@@ -247,7 +247,9 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 ## Reading the raw numbers
 
-- `biasCents` near zero with a large `spreadCents` means "sometimes high, sometimes low", not "in tune". Read them together with `inTunePercent`.
+- `biasCents` near zero with a large `spreadCents` means "sometimes high, sometimes low", not "in tune". Read them together with `inTunePercent`. A small bias and spread with a low `inTunePercent` usually means two groups: most notes fine and one part of the range off. The "where each pitch landed" line shows which.
+- `phraseStartsScoopedPercent` is the share of phrases whose first note slid up from below. High with a low `scoopPercent` means the singer starts each phrase under the pitch but is clean after that — a breath-and-onset habit worth one line.
+- "Held notes do not wobble" and `sagging-ends` can both be true: one is about shaking, the other about sinking.
 - `inTunePercent` above about 75 is good for an untrained singer on a real song; trained singers on slow material reach 85 to 95. Fast, wordy songs score lower for everyone because notes are too short to settle.
 - `highNotesBiasCents` / `lowNotesBiasCents` compare the top and bottom third of the notes sung. A low-notes bias well below zero (flat and unsupported at the bottom) usually means the song sits too low: raise the key.
 - `lowestNote`, `highestNote`, `rangeSemitones` are the range *used in this take*, not the singer's range.

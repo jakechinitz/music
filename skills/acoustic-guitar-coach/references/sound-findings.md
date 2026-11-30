@@ -18,7 +18,20 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 **Means:** the pulse was steady, then the next strum arrived clearly late, three or more times. This is the single most common beginner problem and the one that most makes a song sound "not like a song yet".
 
-The script also says how late the strum was, whether the stalls come regularly (every change) or irregularly (particular changes), and its best guess at the chords either side of each stall. The chord names are worked out from the sound, limited to plain major and minor chords, and are the *sounding* chords: with a capo the shapes are different. Treat them as a strong hint — confirm from the frames or by asking before building a drill on them. If the same change keeps appearing (say, every stall is "C to G"), that pair is the drill.
+The script also says how late the strum was, whether the stalls come regularly (every change) or irregularly (particular changes), and its best guess at the chords either side of each stall. The chord names are worked out from the sound, limited to plain major and minor chords, and are the *sounding* chords: with a capo the shapes are different. Treat them as a strong hint. Confirm them from the frames when the hands are visible. When they are not, build the drill on the guess, say that it is a guess from the sound, and use your one question at the end to check the chords and whether there is a capo.
+
+**Which pair to drill:** if the same change keeps appearing (every stall is "C to G"), that pair. If the stalls fall on every change about equally, let the player choose the one that feels worst, and otherwise start with a pair that shares no finger, since that is the hardest kind.
+
+**Fingers that can stay or slide** (standard open-chord fingerings; say that it depends on which fingers they use unless you can see them):
+- G ↔ Em: the finger on the A string, 2nd fret stays.
+- Em ↔ C: the finger on the D string, 2nd fret stays.
+- C ↔ Am: the fingers on the B string 1st fret and D string 2nd fret both stay; only the third finger moves.
+- A ↔ D and A ↔ E: with the first finger on the G string for A, it stays for D and slides back one fret for E.
+- D ↔ A: the third finger slides along the B string between frets 3 and 2.
+- E ↔ Am: the same shape, moved across by one string.
+- Em ↔ Am: the two fingers move over one string together; the first finger is added.
+- G ↔ D ↔ Cadd9 ↔ Em7 with the four-finger G (B string fretted at 3): the third finger stays on the B string, 3rd fret, for all of them.
+- C ↔ G, C ↔ D, G ↔ D with a three-finger G: no shared finger. Move the shape as one block and land the lowest finger first.
 
 **Why:** the fretting hand arrives late, and the strumming hand politely waits for it. The song stops every time a chord does not land in time.
 
@@ -87,9 +100,11 @@ If `agreement` is low (under about 0.4) no single offset is reported: the string
 
 **Picture:** walking downhill. Unless you deliberately take small, even steps, you break into a run.
 
-**Drill — Click on two and four (3 min):** set a metronome to half the song tempo and hear each click as beats 2 and 4. Play for a minute; you have to supply beats 1 and 3 yourself, which is what stops rushing. If you drift, stop, listen for two bars, come back in.
+**Drill — Stay with the click (3 min):** metronome at the tempo the take *started* at, one click per beat. Play the progression round for two minutes, counting out loud. If you drift ahead, stop, listen for two bars, come back in.
 
-*Got it when:* after a full minute the clicks still land on 2 and 4.
+*Got it when:* after two minutes you are still landing with the click.
+
+**Step up — Click on two and four:** when that is easy, halve the metronome and hear each click as beats 2 and 4. You have to supply beats 1 and 3 yourself, which is what really cures rushing. For players in their first months, give only the first version.
 
 ---
 
@@ -162,7 +177,8 @@ If `agreement` is low (under about 0.4) no single offset is reported: the string
 
 ## Reading the raw numbers
 
-- `pulsesPerMinute` is the fastest regular unit, usually eighth notes. 136 pulses per minute is a song at about 68 bpm strummed in eighths. Do not quote it as "the tempo" without thinking.
+- `pulsesPerMinute` is the fastest regular unit, usually eighth notes. 152 pulses per minute is a song at about 76 bpm strummed in eighths, or 152 bpm strummed once a beat. Do not quote it as "the tempo" without saying which you are assuming.
+- `loudnessSpreadDb` is how much strum loudness varies. Under about 2 is very even and worth praising; 2 to 5 is ordinary, and includes normal accents; 5 or more is flagged.
 - `onsetCount` under about 20 means a short or sparse take: treat every rhythm number as rough.
 - `hesitations` under 3 are not flagged, but one or two are still worth a look in the frames if they sit on the same chord change.
 - A stall's `gapSeconds` is the whole wait from the strum before it to the late strum; the evidence line gives how much of that was lateness. Under about 0.15 s late is a slight hitch; over 0.4 s is a full stop.

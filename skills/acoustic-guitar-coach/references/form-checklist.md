@@ -165,7 +165,7 @@ This is where `hesitations` comes from. The frames spanning a stall show the cha
 | Head down, eyes on the fretting hand the whole time | Fine at first. Next step: look at the target *before* the change, then try the change with eyes closed | |
 | Whole hand rotating or the thumb re-gripping for each chord | Keep the thumb roughly in one place; let the fingers do the travelling | |
 
-**Useful anchors and guides for common pairs:** C ↔ Am (first and second fingers stay) · G ↔ Em (first finger stays with some fingerings) · D ↔ Dsus4 / D ↔ A (third finger on the B string slides or stays) · Em ↔ Am (same shape, move across a string) · C ↔ G with the 2-3-4 G fingering (shape moves as a block) · A ↔ D (first finger slides or pivots on the G string) · E ↔ Am (same shape, one string set over).
+**Fingers that can stay or slide for common pairs** are listed under `hesitations` in `sound-findings.md`. When the hands are visible, check which fingers the player actually uses before naming an anchor.
 
 **Drill — One-minute changes:** see `hesitations` in `sound-findings.md`. For a pair with an anchor, first do 20 slow changes watching only the anchor finger to make sure it never lifts.
 
