@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""One command that turns an uploaded video or recording into everything needed to coach from.
+
+    python checkup.py <file> [--focus playing|singing|both] [--out DIR]
+
+<file> can be a video, an audio recording, a zip containing either, or a
+check-up pack exported from the Music app's Coach (a zip with checkup.json).
+
+It prints the measurements, the flagged problems (most important first), what
+is going well, and the still frames to look at, and saves it all in DIR.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+import media  # noqa: E402
+from flags import clock, diagnose  # noqa: E402
+from measure import measure_rhythm, measure_tuning, measure_voice  # noqa: E402
+
+MIN_SECONDS = 5
+OVERVIEW_FRAMES = 4
+MAX_FRAMES = 12
+
+PROBLEMS = {
+    "no-ffmpeg": "This machine has no ffmpeg and it could not be installed, so video and compressed audio cannot be opened here. "
+    "Ask the player for a .wav recording plus a few screenshots or photos of them playing, or for a check-up pack exported from the Music app.",
+    "no-audio": "The file has no sound track, so nothing can be measured. Coach from the picture only, and ask for a recording with sound.",
+    "unreadable": "The file could not be decoded. Ask the player to export it again as MP4 or WAV.",
+}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("file", type=Path)
+    parser.add_argument("--focus", choices=["playing", "singing", "both"], default="playing", help="what is in the recording (default: guitar only)")
+    parser.add_argument("--out", type=Path, default=Path("guitar-checkup"))
+    args = parser.parse_args()
+
+    if not args.file.exists():
+        print(f"No such file: {args.file}")
+        return 1
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    try:
+        with tempfile.TemporaryDirectory() as work:
+            source = media.unpack(args.file, Path(work))
+            if source.is_dir() and (pack := next(source.rglob("checkup.json"), None)):
+                report = read_pack(pack, args.out)
+            else:
+                recording = media.find_media(source) if source.is_dir() else source
+                if recording is None:
+                    print("The zip contains no video or audio file.")
+                    return 1
+                report = analyse(recording, args.focus, args.out)
+    except media.MediaError as problem:
+        print(PROBLEMS.get(str(problem), str(problem)))
+        return 1
+
+    (args.out / "report.json").write_text(json.dumps(report, indent=1))
+    print_report(report, args.out)
+    return 0
+
+
+def analyse(recording: Path, focus: str, out: Path) -> dict:
+    info = media.probe(recording)
+    samples = media.load_audio(recording)
+    seconds = len(samples) / media.RATE
+    if seconds < MIN_SECONDS:
+        raise media.MediaError(f"The recording is only {seconds:.0f} seconds long. At least {MIN_SECONDS} are needed; 30 to 90 work best.")
+
+    measures = {
+        "voice": measure_voice(samples) if focus != "playing" else None,
+        "rhythm": measure_rhythm(samples) if focus != "singing" else None,
+        # A voice on top would pull the tuning estimate around, so only judge the guitar alone.
+        "tuning": measure_tuning(samples) if focus == "playing" else None,
+    }
+    flags, strengths = diagnose(measures, focus)
+
+    frames = []
+    if info["video"]:
+        frame_dir = out / "frames"
+        frame_dir.mkdir(exist_ok=True)
+        for index, (time, why) in enumerate(plan_frames(flags, seconds), start=1):
+            target = frame_dir / f"{index:02d}_{int(time // 60)}m{time % 60:04.1f}s.jpg"
+            if media.save_frame(recording, time, target):
+                frames.append({"file": str(target), "seconds": round(time, 1), "why": why})
+
+    return {
+        "source": "recording",
+        "file": recording.name,
+        "seconds": round(seconds, 1),
+        "video": info["video"],
+        "focus": focus,
+        "measures": measures,
+        "flags": flags,
+        "strengths": strengths,
+        "frames": frames,
+    }
+
+
+def plan_frames(flags: list[dict], seconds: float) -> list[tuple[float, str]]:
+    """Moments worth looking at: around what was heard going wrong, then spread across the rest."""
+    latest = max(0.5, seconds - 0.5)
+    chosen: list[tuple[float, str]] = []
+
+    def gap_to(time: float) -> float:
+        return min((abs(time - other) for other, _ in chosen), default=float("inf"))
+
+    def add(time: float, why: str, spacing: float) -> None:
+        time = min(latest, max(0.3, time))
+        if len(chosen) < MAX_FRAMES and gap_to(time) >= spacing:
+            chosen.append((time, why))
+
+    for flag in flags:
+        moments = flag["moments"][:2]
+        for moment in moments:
+            if len(chosen) > MAX_FRAMES - OVERVIEW_FRAMES - 1:
+                break
+            if flag["id"] == "hesitations":
+                # A stall is a chord change that arrived late: three frames across it show the fretting hand moving.
+                add(moment + 0.1, f"start of the stall flagged at {clock(moment)}", 0.2)
+                add(moment + 0.4, "middle of that stall (fretting hand mid-change)", 0.2)
+                add(moment + 0.75, "end of that stall (new chord landing)", 0.2)
+            else:
+                add(moment + 0.2, f"{flag['id']} flagged at {clock(moment)}", 0.5)
+
+    # Then keep adding whichever moment is furthest from everything already chosen.
+    candidates = [min(latest, max(0.3, (i + 0.5) / 48 * seconds)) for i in range(48)]
+    target = min(MAX_FRAMES, max(len(chosen) + OVERVIEW_FRAMES, 8))
+    while len(chosen) < target:
+        time = max(candidates, key=gap_to)
+        if gap_to(time) < 1.0:
+            break
+        chosen.append((time, "general view"))
+    return sorted(chosen)
+
+
+def read_pack(pack: Path, out: Path) -> dict:
+    """A check-up already measured by the Music app: its numbers and frames are used as they are."""
+    data = json.loads(pack.read_text())
+    frame_dir = out / "frames"
+    frame_dir.mkdir(exist_ok=True)
+    frames = []
+    for frame in data.get("frames", []):
+        source = pack.parent / frame["file"]
+        if source.exists():
+            target = frame_dir / source.name
+            target.write_bytes(source.read_bytes())
+            frames.append({"file": str(target), "seconds": frame["seconds"], "why": frame.get("why", "from the app")})
+    return {
+        "source": "Music app check-up pack",
+        "file": data.get("name", pack.parent.name),
+        "seconds": data["durationSeconds"],
+        "video": "yes" if frames else None,
+        "focus": data["focus"],
+        "note": data.get("note", ""),
+        "measures": data["measures"],
+        "flags": [{"id": f["id"], "severity": f["severity"], "evidence": f["evidence"], "moments": f.get("moments", [])} for f in data.get("findings", [])],
+        "strengths": data.get("strengths", []),
+        "frames": frames,
+    }
+
+
+def print_report(report: dict, out: Path) -> None:
+    picture = f"video {report['video']}" if report["video"] else "audio only (no picture)"
+    print("GUITAR CHECK-UP")
+    print(f"file: {report['file']} · {clock(report['seconds'])} · {picture} · source: {report['source']}")
+    print(f"analysed as: {report['focus']}")
+    if report.get("note"):
+        print(f"the player says: {report['note']}")
+
+    print("\nMEASUREMENTS")
+    measured = False
+    for name, values in report["measures"].items():
+        if values:
+            measured = True
+            shown = {key: value for key, value in values.items() if key != "moments"}
+            print(f"  {name}: {json.dumps(shown)}")
+    if not measured:
+        print("  Nothing could be measured: too few clear strums or notes. Coach from the picture, and ask for a closer, quieter recording.")
+
+    print("\nFLAGGED, most important first (advice for each id is in references/sound-findings.md)")
+    for flag in report["flags"]:
+        print(f"  [{flag['severity']}] {flag['id']}: {flag['evidence']}")
+    if not report["flags"]:
+        print("  nothing")
+
+    print("\nGOING WELL")
+    for strength in report["strengths"] or ["(nothing measured as a clear strength)"]:
+        print(f"  - {strength}")
+
+    if report["frames"]:
+        print("\nFRAMES TO LOOK AT (open every one)")
+        for frame in report["frames"]:
+            print(f"  {frame['file']}  — {clock(frame['seconds'])}, {frame['why']}")
+    else:
+        print("\nNo frames: there is no picture to look at, so posture and hands cannot be checked.")
+    print(f"\nSaved to {out / 'report.json'}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

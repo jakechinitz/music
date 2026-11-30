@@ -2,12 +2,14 @@ import { useEffect, useRef, useState, type RefObject, type SyntheticEvent } from
 import { assistantSettings, isAssistantReady } from '@/assistant/providers'
 import { formatClock, formatDate } from '@/shared/format'
 import { navigate } from '@/shared/router'
+import { downloadBlob } from '@/shared/storage/backup'
 import { loadFile } from '@/shared/storage/files'
 import { Button, Card, Chip, Notice, Row, Stack } from '@/shared/ui'
 import { Page } from '@/shared/ui/Page'
 import { requestCoachRead } from './coachAssistant'
 import { compareMeasures } from './compare'
 import { DrillTimer } from './DrillTimer'
+import { exportPack } from './exportPack'
 import { captureFrames, chooseFrameTimes, repairDuration } from './frames'
 import { coachStore, deleteReport, previousReport, updateReport } from './store'
 import type { Drill, Finding, Report } from './types'
@@ -45,6 +47,12 @@ export function ReportView({ report }: { report: Report }) {
       actions={
         <>
           <Button onClick={() => navigate('coach')}>New check-up</Button>
+          <Button
+            title="A zip of the measurements and video frames. Upload it to the Claude app with the acoustic-guitar-coach skill for coaching without an API key."
+            onClick={async () => downloadBlob(await exportPack(report), `${report.name}.zip`)}
+          >
+            Export for the Claude app
+          </Button>
           <Button variant="danger" onClick={remove}>
             Delete
           </Button>

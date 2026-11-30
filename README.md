@@ -39,6 +39,18 @@ Add a Claude API key in **Settings** and the app can:
 The key stays in your browser and is sent only to Anthropic. Without a key everything else still works: paste a
 chord chart and you get a sensible first pass you can edit with sliders.
 
+## Coaching in the Claude app, without an API key
+
+`skills/acoustic-guitar-coach.skill` is a skill for the Claude app. Install it (Settings → Capabilities →
+Skills → upload, with code execution switched on), then drop a video of yourself playing into any chat. It
+measures the same things as the Coach here, looks at still frames of your posture and hands, and gives the
+same style of feedback: what to fix, why, how, an analogy, and a short drill.
+
+If the Claude app will not take a video file, zip it first, or use **Export for the Claude app** on any Coach
+check-up here: that downloads a small zip of the measurements and frames, which the skill reads directly.
+
+The skill's source is in `skills/acoustic-guitar-coach/`.
+
 ## How Live works
 
 1. **The song.** Search for it by name (title, artist and the exact recording come from a public catalogue), or

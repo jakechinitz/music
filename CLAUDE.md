@@ -54,6 +54,23 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
 - **Effects never return a value from `useEffect` unless it is a cleanup function.** Write the
   body in braces; several browser methods (`scrollTo`, `play`) return promises.
 
+## The Claude app skill
+
+`skills/acoustic-guitar-coach/` is a standalone skill for the Claude app that coaches from an
+uploaded video. Its Python scripts are a port of `src/coach/analysis/` and `src/coach/findings.ts`,
+so the two must be changed together:
+
+| In the app | In the skill |
+| --- | --- |
+| `src/coach/analysis/*.ts` | `scripts/measure.py` |
+| thresholds in `src/coach/findings.ts` | `scripts/flags.py` |
+| advice text in `src/coach/findings.ts` | `references/sound-findings.md` |
+| `src/coach/exportPack.ts` (the pack format) | `read_pack` in `scripts/checkup.py` |
+| `src/learn/curriculum/guitar.ts` | `references/learning-path.md` |
+
+After changing the skill, rebuild `skills/acoustic-guitar-coach.skill` with the skill-creator's
+`package_skill.py`. Its test cases are in `skills/acoustic-guitar-coach/evals/`.
+
 ## Checking audio features for real
 
 Chromium can play a WAV file as the microphone, which is how the live follower, the singing
