@@ -487,6 +487,11 @@ Optional: read melodies from sheet music, for songbooks, classical guitar and an
 
 **Got it when:** You can play an unfamiliar eight-bar melody in first position from sheet music at a slow, steady tempo.
 
+**Read and courses**
+
+- [The Staff, Clefs, and Ledger Lines](https://www.musictheory.net/lessons/10) — musictheory.net. Free, clear first lesson in reading the staff; treble clef is all guitar needs.
+- [Note Identification exercise](https://www.musictheory.net/exercises/note) — musictheory.net. Flashcard drill for note names; set it to treble clef only.
+
 ### The major scale and keys
 
 Why certain chords belong together, and how to find them in any key. Builds on: Minor pentatonic scale, Capo and changing key.
