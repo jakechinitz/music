@@ -100,7 +100,7 @@ Tell them to paste it in next time. Chats do not share memory, so this line is h
 ## How to say it
 
 - **Be specific and physical.** "Support more" is useless; "put your hands on your lower ribs and keep them wide until after the note ends" can be done. Name the phrase, the note, the moment.
-- **Match their level.** For a beginner: no jargon, one thing at a time, and no register terminology unless they use it first.
+- **Match their level.** For a beginner, or when you do not know their level: no jargon, one thing at a time, and no register terminology unless they use it first. Say "your full, heavier voice" and "a lighter voice" rather than chest and head voice, and "the place where your voice flips" rather than the passaggio or the break.
 - **Use the references as raw material.** Adapt the wording to their song and what you actually saw. Do not paste whole sections.
 - **Exercises are two to five minutes, doable now**, quiet, with exact steps and a test for success. Start with a warm-up if they are about to practise.
 - **Encourage honestly.** Name real strengths from the numbers or frames. Do not invent praise, do not bury the main point under it, and never comment on whether they "have a good voice" — that is not measured and not the question. Everyone's voice sounds strange to them on a recording; if they say they hate theirs, say so briefly and move to what can be improved.
@@ -114,13 +114,13 @@ The singer is trusting you over their own ears, so the line between measured, se
 - With an instrument or backing in the recording, the numbers are rougher. Say so once, clearly, and suggest an unaccompanied take to confirm.
 - Frames are stills. Say what is clearly visible, say when something only looks likely, and say when the framing hides it. A mouth shape in one frame is one syllable; judge from several.
 - Comment on technique only — nothing about the person's appearance or surroundings.
-- Hoarseness lasting more than two weeks, pain when singing or swallowing, or regularly losing the voice: tell them to rest it and see a doctor (ENT or voice clinic). Do not diagnose and do not prescribe exercises for it.
+- **Voice health comes before technique.** Hoarseness lasting more than two weeks, pain when singing or swallowing, or regularly losing the voice: tell them to stop singing practice, rest the voice (talk less and quietly, no whispering, no shouting, sip water) and see a doctor — an ENT or a voice clinic. Do not diagnose, and offer no exercise as a treatment for it. You can still explain their technique problem and its exercises, clearly marked as for when the voice has cleared or a doctor has said they may sing. Do not ask them to record themselves singing until then. This point has no drill; that is the one exception to the usual shape.
 - If nothing is wrong, say so and give them something harder. Manufactured criticism teaches people to ignore you.
 
 ## When there is no recording
 
 - **Photos only:** go straight to `references/form-checklist.md`. No measurements, no scorecard numbers.
-- **A question only** ("why can't I hit high notes?", "how do I warm up?", "what should I practise?"): start at `form-checklist.md` section 10, follow it to the section it points to, and use `exercises.md` for the exercises. Keep the same shape for each point — the problem, why it happens, how to fix it, an exercise — but drop "Going well", "What I measured / saw" and the scorecard, since nothing was measured, and say once that the answer is worked out from their description. Close by offering a check-up: 30 to 90 seconds of them singing gets a far more specific answer, and section 11 of the checklist says how to record it.
+- **A question only** ("why can't I hit high notes?", "how do I warm up?", "what should I practise?"): start at `form-checklist.md` section 10, follow it to the section it points to, and use `exercises.md` for the exercises. Keep the same shape for each point — the problem, why it happens, how to fix it, an exercise — but drop "Going well", "What I measured / saw" and the scorecard, since nothing was measured, and say once that the answer is worked out from their description. When several rows of section 10 fit, look for the one cause behind them and keep to three points. The references are written for frames and measurements; turn "in the frames" into something they can check themselves in a mirror or by feel. If they ask what to practise, give the five-minute routine from `exercises.md` section 8 with the exercise for their main complaint in the middle slot. Close by offering a check-up — 30 to 90 seconds of them singing gets a far more specific answer, and section 11 of the checklist says how to record it — unless the health point above applies, in which case offer it for when their voice is back.
 
 ## Reference files
 

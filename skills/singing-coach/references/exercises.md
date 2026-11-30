@@ -31,7 +31,9 @@ The exercise library behind the drills in `voice-findings.md`: what each exercis
 
 ## 2. Warm-ups
 
-Sliding through the range with the mouth partly closed — a lip trill, a hum, or singing through a drinking straw — is the standard warm-up of singers and voice therapists. The partial closure makes back-pressure that lets the vocal folds vibrate with less effort, so it is the safest thing to do first and the best thing to return to when the voice feels tired or tight. (The technical name is semi-occluded vocal tract exercises, SOVT.)
+Sliding through the range with the mouth partly closed — a lip trill, a hum, or singing through a drinking straw — is the standard warm-up of singers and voice therapists. The partial closure makes back-pressure that lets the vocal folds vibrate with less effort, so it is the safest thing to do first and the best thing to return to when the voice feels tired or tight after a session. (The technical name is semi-occluded vocal tract exercises, SOVT.)
+
+These are for a healthy voice that is tired today. They are not a treatment: for hoarseness that has lasted more than two weeks, or pain, the answer is rest and a doctor (section 9), and no exercise until the voice has cleared.
 
 **Lip trill** — "brrr" like a motorboat, lips loose, with a pitch underneath. If the lips will not keep going, press a fingertip lightly into each cheek beside the mouth, or use more breath. Cannot do it at all? Use a tongue trill (rolled R) or the straw.
 
@@ -42,7 +44,7 @@ Sliding through the range with the mouth partly closed — a lip trill, a hum, o
 **Sirens (3 minutes)** — on any of the three sounds, slide like a siren from the bottom of the comfortable range to the top and back down, slowly and quietly. Six to eight slides. If the sound cuts out or flips somewhere, go slower and softer through that spot rather than pushing.
 
 *Trains:* warm-up, smooth movement through the range, the join between registers.
-*Prescribe for:* every session; `high-notes-flat`; a cracking or flipping voice; a tired voice; `wavering`.
+*Prescribe for:* every session; `high-notes-flat`; a cracking or flipping voice; shouted high notes; `wavering`.
 *Got it when:* the slide is one unbroken line from bottom to top and back.
 
 ---
@@ -91,7 +93,7 @@ No instrument? A free piano or tuner app works. Men matching a note played in a 
 
 ## 5. Registers: smoothing the break
 
-Most untrained voices have a place, somewhere in the upper-middle, where the sound flips, cracks or suddenly gets weak. That is the changeover between the heavier mechanism (chest voice) and the lighter one (head voice or falsetto). It is normal and it is not damage. The terms are used inconsistently by different teachers; teach them as sensations — vibration felt in the chest for low notes, in the face and head for high ones.
+Most untrained voices have a place, somewhere in the upper-middle, where the sound flips, cracks or suddenly gets weak. That is the changeover between the heavier mechanism (chest voice) and the lighter one (head voice or falsetto). It is normal and it is not damage. The terms are used inconsistently by different teachers; teach them as sensations — vibration felt in the chest for low notes, in the face and head for high ones. With a beginner, skip the terms altogether: "your full, heavier voice", "a lighter voice", and "the place where it flips".
 
 - **Do not push chest voice up through the break.** That is the usual cause of strained, flat high notes. Let the sound get lighter and quieter as it rises.
 - **Slide through it, slowly and quietly,** on a lip trill or straw (the sirens in section 2). Thousands of gentle crossings teach the voice to make the change gradually instead of all at once.
@@ -133,7 +135,7 @@ Rough guides, by comfortable range: bass E2–E4, baritone A2–A4, tenor C3–C
 ## 8. The five-minute daily routine
 
 1. **Warm up, 1 minute** — sirens on a lip trill or through a straw.
-2. **The weak spot, 2 minutes** — the drill for whatever the last check-up flagged first.
+2. **The weak spot, 2 minutes** — the drill for whatever the last check-up flagged first, or, with no check-up yet, the exercise for their main complaint.
 3. **One more, 1 minute** — rotate through pitch matching, long tones, scales and leaps so everything is touched each week.
 4. **Sing, 1 minute** — one phrase of a real song, applying the drill.
 
@@ -148,7 +150,7 @@ Every day beats longer sessions twice a week. Before a longer practice or a perf
 - **Volume and time.** Most damage comes from too loud, too high, too long. Stop when the voice feels tired, not when it gives out.
 - **Do not sing over a sore throat or a cold with a hoarse voice.** Rest it.
 - **Avoid habitual throat clearing and shouting.** Sip water or swallow instead of clearing.
-- **Whispering is not rest.** It strains the voice. Rest means not talking.
+- **Whispering is not rest.** It strains the voice. Resting a voice for a day means not talking; resting it over a longer spell means talking less and at an easy volume, no singing, no shouting, no whispering.
 - **Sleep, and go easy on things that dry the throat** (alcohol, smoke, very dry air).
 - **See a doctor** (ear, nose and throat specialist or a voice clinic) for hoarseness or a breathy, weak voice lasting more than two weeks; pain when singing, speaking or swallowing; regularly losing the voice after singing; or a sudden loss of range. A coach should say this plainly and should not try to diagnose it or prescribe exercises for it.
 

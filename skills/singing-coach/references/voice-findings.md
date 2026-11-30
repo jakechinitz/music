@@ -269,7 +269,7 @@ The script hears pitch, timing of notes and loudness. It does **not** hear, and 
 
 If the singer asks about one of these, say plainly that it is outside what was measured, use what the frames show (mouth shape, jaw, tension) where relevant, and give the general teaching on it from `exercises.md` and `form-checklist.md`.
 
-**Voice health is not a technique problem.** Hoarseness or a breathy, weak voice lasting more than two weeks, pain when singing or swallowing, losing the voice regularly after singing, or a sudden loss of range: tell them to rest the voice and see a doctor (an ear, nose and throat specialist or a voice clinic). Do not diagnose and do not prescribe exercises for it.
+**Voice health is not a technique problem.** Hoarseness or a breathy, weak voice lasting more than two weeks, pain when singing or swallowing, losing the voice regularly after singing, or a sudden loss of range: tell them to stop singing practice, rest the voice and see a doctor (an ear, nose and throat specialist or a voice clinic). Do not diagnose, and offer no exercise as a treatment for it. Technique advice can still be given, marked as for when the voice has cleared.
 
 ## When nothing is flagged
 
