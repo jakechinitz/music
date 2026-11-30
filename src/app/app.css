@@ -71,6 +71,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--gap);
+  align-items: start;
 }
 
 /* On phones the navigation becomes a bar along the bottom. */
