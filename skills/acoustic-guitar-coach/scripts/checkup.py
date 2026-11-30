@@ -3,6 +3,9 @@
 
     python checkup.py <file> [--focus playing|singing|both] [--out DIR]
 
+--focus says what is in the recording: guitar alone (playing), voice alone
+(singing), or someone singing while they play (both).
+
 <file> can be a video, an audio recording, a zip containing either, or a
 check-up pack exported from the Music app's Coach (a zip with checkup.json).
 
@@ -21,11 +24,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import media  # noqa: E402
+import skill_profile as profile  # noqa: E402
 from flags import clock, diagnose  # noqa: E402
 from measure import measure_rhythm, measure_tuning, measure_voice  # noqa: E402
 
 MIN_SECONDS = 5
-OVERVIEW_FRAMES = 4
+MIN_FRAMES = 8
 MAX_FRAMES = 12
 
 PROBLEMS = {
@@ -39,8 +43,8 @@ PROBLEMS = {
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("file", type=Path)
-    parser.add_argument("--focus", choices=["playing", "singing", "both"], default="playing", help="what is in the recording (default: guitar only)")
-    parser.add_argument("--out", type=Path, default=Path("guitar-checkup"))
+    parser.add_argument("--focus", choices=["playing", "singing", "both"], default=profile.DEFAULT_FOCUS, help=f"what is in the recording (default: {profile.DEFAULT_FOCUS})")
+    parser.add_argument("--out", type=Path, default=Path(profile.OUT))
     args = parser.parse_args()
 
     if not args.file.exists():
@@ -87,7 +91,7 @@ def analyse(recording: Path, focus: str, out: Path) -> dict:
     if info["video"]:
         frame_dir = out / "frames"
         frame_dir.mkdir(exist_ok=True)
-        for index, (time, why) in enumerate(plan_frames(flags, seconds), start=1):
+        for index, (time, why) in enumerate(plan_frames(measures, flags, seconds), start=1):
             target = frame_dir / f"{index:02d}_{int(time // 60)}m{time % 60:04.1f}s.jpg"
             if media.save_frame(recording, time, target):
                 frames.append({"file": str(target), "seconds": round(time, 1), "why": why})
@@ -105,7 +109,7 @@ def analyse(recording: Path, focus: str, out: Path) -> dict:
     }
 
 
-def plan_frames(flags: list[dict], seconds: float) -> list[tuple[float, str]]:
+def plan_frames(measures: dict, flags: list[dict], seconds: float) -> list[tuple[float, str]]:
     """Moments worth looking at: around what was heard going wrong, then spread across the rest."""
     latest = max(0.5, seconds - 0.5)
     chosen: list[tuple[float, str]] = []
@@ -113,33 +117,49 @@ def plan_frames(flags: list[dict], seconds: float) -> list[tuple[float, str]]:
     def gap_to(time: float) -> float:
         return min((abs(time - other) for other, _ in chosen), default=float("inf"))
 
-    def add(time: float, why: str, spacing: float) -> None:
+    def add(time: float, why: str, spacing: float = 0.5) -> None:
         time = min(latest, max(0.3, time))
-        if len(chosen) < MAX_FRAMES and gap_to(time) >= spacing:
+        if len(chosen) < MAX_FRAMES - 2 and gap_to(time) >= spacing:
             chosen.append((time, why))
 
+    # A stall is a chord change that arrived late: three frames across it show the fretting hand moving.
+    for stall in spread((measures.get("rhythm") or {}).get("stalls", []), 3):
+        change = f" ({stall['chordBefore']} to {stall['chordAfter']}, best guess)" if stall.get("chordBefore") and stall.get("chordAfter") else ""
+        at, gap = stall["at"], stall["gapSeconds"]
+        add(at + 0.1, f"start of the stall at {clock(at)}{change}: last strum before the change", 0.15)
+        add(at + gap / 2, "middle of that stall: hands mid-change", 0.15)
+        add(at + gap + 0.05, "end of that stall: the new chord landing", 0.15)
+
     for flag in flags:
-        moments = flag["moments"][:2]
-        for moment in moments:
-            if len(chosen) > MAX_FRAMES - OVERVIEW_FRAMES - 1:
-                break
-            if flag["id"] == "hesitations":
-                # A stall is a chord change that arrived late: three frames across it show the fretting hand moving.
-                add(moment + 0.1, f"start of the stall flagged at {clock(moment)}", 0.2)
-                add(moment + 0.4, "middle of that stall (fretting hand mid-change)", 0.2)
-                add(moment + 0.75, "end of that stall (new chord landing)", 0.2)
-            else:
-                add(moment + 0.2, f"{flag['id']} flagged at {clock(moment)}", 0.5)
+        if flag["id"] == "hesitations" and (measures.get("rhythm") or {}).get("stalls"):
+            continue
+        for moment in spread(flag["moments"], 2):
+            add(moment + 0.2, f"{flag['id']} at {clock(moment)}")
+
+    # The breath before a phrase, and the same phrase a second in, show how the singer breathes.
+    voice = measures.get("voice") or {}
+    for start in spread([start for start in voice.get("moments", {}).get("phraseStarts", []) if start > 1], 2):
+        add(start - 0.25, f"the breath just before the phrase at {clock(start)}")
+        add(start + 1.0, "a second into that phrase, to compare with the breath")
+    if voice.get("moments", {}).get("longestNote") is not None and voice.get("longestNoteSeconds", 0) >= 1:
+        add(voice["moments"]["longestNote"] + voice["longestNoteSeconds"] * 0.8, f"near the end of the longest held note ({voice['longestNoteSeconds']} s)")
 
     # Then keep adding whichever moment is furthest from everything already chosen.
     candidates = [min(latest, max(0.3, (i + 0.5) / 48 * seconds)) for i in range(48)]
-    target = min(MAX_FRAMES, max(len(chosen) + OVERVIEW_FRAMES, 8))
+    target = min(MAX_FRAMES, max(len(chosen) + 2, MIN_FRAMES))
     while len(chosen) < target:
         time = max(candidates, key=gap_to)
         if gap_to(time) < 1.0:
             break
         chosen.append((time, "general view"))
     return sorted(chosen)
+
+
+def spread(items: list, count: int) -> list:
+    """Up to `count` items taken evenly from across a list: first, last and between."""
+    if len(items) <= count:
+        return list(items)
+    return [items[round(i * (len(items) - 1) / (count - 1))] for i in range(count)]
 
 
 def read_pack(pack: Path, out: Path) -> dict:
@@ -170,7 +190,7 @@ def read_pack(pack: Path, out: Path) -> dict:
 
 def print_report(report: dict, out: Path) -> None:
     picture = f"video {report['video']}" if report["video"] else "audio only (no picture)"
-    print("GUITAR CHECK-UP")
+    print(profile.TITLE)
     print(f"file: {report['file']} · {clock(report['seconds'])} · {picture} · source: {report['source']}")
     print(f"analysed as: {report['focus']}")
     if report.get("note"):
@@ -181,12 +201,12 @@ def print_report(report: dict, out: Path) -> None:
     for name, values in report["measures"].items():
         if values:
             measured = True
-            shown = {key: value for key, value in values.items() if key != "moments"}
+            shown = {key: value for key, value in values.items() if key not in ("moments", "stalls")}
             print(f"  {name}: {json.dumps(shown)}")
     if not measured:
         print("  Nothing could be measured: too few clear strums or notes. Coach from the picture, and ask for a closer, quieter recording.")
 
-    print("\nFLAGGED, most important first (advice for each id is in references/sound-findings.md)")
+    print(f"\nFLAGGED, most important first (advice for each id is in {profile.FINDINGS})")
     for flag in report["flags"]:
         print(f"  [{flag['severity']}] {flag['id']}: {flag['evidence']}")
     if not report["flags"]:
@@ -197,7 +217,7 @@ def print_report(report: dict, out: Path) -> None:
         print(f"  - {strength}")
 
     if report["frames"]:
-        print("\nFRAMES TO LOOK AT (open every one)")
+        print(f"\nFRAMES TO LOOK AT (open the first one to check the {profile.WHO} is in shot, then the rest)")
         for frame in report["frames"]:
             print(f"  {frame['file']}  — {clock(frame['seconds'])}, {frame['why']}")
     else:
@@ -206,4 +226,8 @@ def print_report(report: dict, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        # The reader stopped listening (e.g. output piped to `head`); nothing is wrong.
+        sys.exit(0)

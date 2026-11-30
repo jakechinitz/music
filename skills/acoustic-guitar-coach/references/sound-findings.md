@@ -4,9 +4,9 @@
 
 ## Contents
 
-Guitar: `hesitations` · `instrument-tuning` · `rushing` · `dragging` · `uneven-rhythm` · `uneven-volume`
-Voice (when the player sings): `high-notes-flat` · `flat-overall` · `sharp-overall` · `sagging-ends` · `scooping` · `wavering` · `inconsistent-pitch` · `breathy-tone` · `flat-dynamics`
-Then: reading the raw numbers · when nothing is flagged
+`hesitations` · `instrument-tuning` · `rushing` · `dragging` · `uneven-rhythm` · `uneven-volume` · reading the raw numbers · when nothing is flagged
+
+Flags about the voice (`high-notes-flat`, `scooping`, `sagging-ends` and so on) are in `voice-findings.md`.
 
 Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
@@ -16,7 +16,9 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 ### hesitations — the beat stalls at chord changes
 
-**Means:** the pulse was steady, then the next strum arrived clearly late, three or more times. The moments listed are where each stall began. This is the single most common beginner problem and the one that most makes a song sound "not like a song yet".
+**Means:** the pulse was steady, then the next strum arrived clearly late, three or more times. This is the single most common beginner problem and the one that most makes a song sound "not like a song yet".
+
+The script also says how late the strum was, whether the stalls come regularly (every change) or irregularly (particular changes), and its best guess at the chords either side of each stall. The chord names are worked out from the sound, limited to plain major and minor chords, and are the *sounding* chords: with a capo the shapes are different. Treat them as a strong hint — confirm from the frames or by asking before building a drill on them. If the same change keeps appearing (say, every stall is "C to G"), that pair is the drill.
 
 **Why:** the fretting hand arrives late, and the strumming hand politely waits for it. The song stops every time a chord does not land in time.
 
@@ -63,7 +65,9 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 *Got it when:* every string reads within 5 cents and the chords ring without a wobble.
 
-**Note:** if `agreement` is low (under about 0.4) no single offset is reported: the strings disagree with *each other*, which sounds worse than being evenly flat. Say so and send them to the tuner. Do not make this the headline over a technique problem unless the offset is large (20+ cents) — but always mention it, because it is a two-minute fix.
+**Where it goes in the feedback:** tuning is housekeeping, not technique. Give it one short "before you practise anything else" item with the fix, and keep the top priority and the main drill for the technique problem. It takes a priority slot of its own only when nothing else is flagged or the guitar is 30 or more cents out.
+
+If `agreement` is low (under about 0.4) no single offset is reported: the strings disagree with *each other*, which sounds worse than being evenly flat. Say so and send them to the tuner.
 
 ---
 
@@ -156,133 +160,12 @@ Severity: 3 = fix first, 2 = worth fixing, 1 = polish.
 
 ---
 
-## Voice (when the player sings)
-
-With guitar in the same recording (`--focus both`) these numbers are approximate. Say so, rank them below clear guitar findings, and suggest a voice-only take to confirm.
-
-### high-notes-flat
-
-**Means:** the top third of notes averaged 18+ cents flat while lower notes were fine.
-
-**Why:** when a note feels high the body reaches for it: chin lifts, throat tightens, breath stays the same. A tight throat cannot stretch the vocal folds enough, so the note stops just short. Singing while looking down at the fretboard makes it worse by folding the throat the other way.
-
-**In the frames** (taken at the flattest notes): chin lifted or jutting forward? Neck tendons showing? Shoulders up? Or head bowed over the guitar?
-
-**Fix:** keep the chin level (watch in a mirror on the high phrase) · give the high note more breath energy from low in the body, not more squeeze in the throat · open the vowel a little on top ("ee" towards "ih", "oo" towards "uh") · hear the note slightly higher than feels natural before singing it · if it is simply too high for now, capo down or change key.
-
-**Picture:** do not climb up to the note and grab for the ledge. Imagine you are already above it and set your voice down on top, like placing a glass on a shelf.
-
-**Drill — Slide over the top (3 min):** lip trill or "ng" slides from a middle note to one note above the high note and back, 6 times, quiet. Then the phrase on a bright "nay", chin level, 4 times. Then with words, keeping the "nay" feeling, 4 times.
-
-*Got it when:* the top note sounds as easy as the note before it.
-
-### flat-overall
-
-**Means:** the whole voice sat 15+ cents under pitch. First check `instrument-tuning`: a singer matching a flat guitar is doing the right thing.
-
-**Why:** low energy more than a bad ear — not quite enough breath behind the sound, a dull dropped facial posture, or listening to yourself rather than the guitar.
-
-**Fix:** lift the cheeks as if about to smile, keep the inside of the mouth tall · sing a notch louder and more committed · play the chord first and tune to it.
-
-**Picture:** aim for the top half of each note, like aiming a dart at the upper half of the bullseye.
-
-**Drill — Find the centre against a drone (3 min):** let one string ring. Hum its note, slide a little below, a little above, then settle where voice and string stop "wobbling" against each other. Four different notes, then the first line of the song landing each first note the same way.
-
-*Got it when:* you can feel under, over and dead-centre, and land centre first try.
-
-### sharp-overall
-
-**Means:** 15+ cents above pitch throughout.
-
-**Why:** pushing — too much air pressure, a tight jaw or tongue, over-brightening. Shows up when singing loudly or nervously, or over hard strumming.
-
-**Fix:** sing the phrase at half volume; if the pitch settles, it was pushing · let the jaw hang loose · strum more quietly so there is nothing to shout over.
-
-**Picture:** sit down into the note, as if lowering yourself into a chair, instead of jumping at it.
-
-**Drill — Soft descending slides (3 min):** quiet "oo" slides from a middle note down five notes, 6 times, relaxed as a sigh. Then the phrase quietly on "oo", quietly with words, then normal volume with the same ease.
-
-### sagging-ends
-
-**Means:** 30%+ of held notes sank 25+ cents before they ended.
-
-**Why:** breath support running out. As air gets low the ribs collapse, the pressure under the note falls and the pitch falls with it. Sitting hunched over a guitar halves the available breath.
-
-**In the frames:** slumped lower back, ribs folded over the guitar body, shoulders rolled forward.
-
-**Fix:** sit tall with the guitar brought to you, not you curled to it · keep the ribs wide until after the sound stops · grow slightly louder through the end of a held note instead of fading (you cannot sag while you crescendo) · plan breaths so long notes start on a full tank.
-
-**Picture:** carry the note like a full tray across a room: arms stay engaged until the tray is on the table. Most spills happen in the last step.
-
-**Drill — Hiss, then hold (4 min):** breathe in low for 4, hiss "sss" for 16 perfectly even, 3 times. Hold "ah" for 8 counts growing slightly on 7 and 8, stop cleanly, 5 times. Then just the last note of each phrase in the song.
-
-### scooping
-
-**Means:** 35%+ of longer notes started 40+ cents low and slid up.
-
-**Why:** the voice starts before the ear has chosen the note. A slide here and there is style; on most notes it makes tuning sound vague and the rhythm late. Often worse when attention is on the chord change at the same moment.
-
-**Fix:** hear the first note of each phrase before making a sound · start notes with a clean, light onset · keep scoops as a choice on two or three notes · make the chord change automatic first, so the voice gets the attention.
-
-**Picture:** press the note like a piano key — fully there the instant you touch it. Right now it is being played like a trombone slide.
-
-**Drill — Short, clean starts (3 min):** first note of a phrase, five times as a short "ha", on pitch immediately. Then short and immediately again held for 4 counts, starting the same way. Then the whole phrase that cleanly. Three phrases.
-
-### wavering
-
-**Means:** held notes wobbled ±22 cents or more (steady is about ±12). Deliberate vibrato can read as wobble; if it sounds even and intended, say so.
-
-**Why:** unsteady airflow — small pushes instead of one even stream, often from a gripping belly or throat.
-
-**Fix:** practise the airflow alone (long even hiss) · sing through a narrow straw or on a lip trill, then copy that feeling on a vowel · medium volume is easiest to steady.
-
-**Picture:** pour the sound like water from a jug in one thin, steady stream, not in gulps.
-
-**Drill — Straw, then vowel (3 min):** one note through a straw for 8 counts, 4 times. Then 4 counts through the straw and continue on "oo" for 4 without anything changing. Up one note, repeat, for five notes.
-
-### inconsistent-pitch
-
-**Means:** under 60% of notes within 20 cents, scattering ±28+ cents in both directions.
-
-**Why:** the link between hearing a note and producing it is still being built. Normal, and the most trainable thing in singing. Divided attention (new chords under the voice) makes it worse.
-
-**Fix:** slow down · pick the melody out on the guitar and sing along with it, then call and response · get the guitar part automatic before adding the voice.
-
-**Picture:** learning to throw at a target. You do not get accurate by throwing harder, but by throwing slowly, seeing where each one landed, and adjusting.
-
-**Drill — Half-speed melody with a reference (4 min):** take the hardest four bars. Play the melody notes one at a time on the guitar; sing each on "noo" until it matches. Then the phrase at half speed on "noo", half speed with words, full speed.
-
-### breathy-tone
-
-**Means:** tone clarity under 0.82 (clean is above 0.9). Room noise and a distant phone microphone lower this too, so hold it loosely.
-
-**Why:** air escaping between the vocal folds without becoming sound. It can be a style; as a default it costs volume, tuning and stamina.
-
-**Fix:** use less air, not more · find a clean start ("uh-oh" — the tiny click before each vowel) · practise on a bright, slightly nasal "nay".
-
-**Picture:** a breathy note is a tyre with a slow leak. Most of the air escapes without doing any work.
-
-**Drill — Bright starts (2 min):** "uh-oh" five times. One note "nay-nay-nay-nay-nay", bright and bratty, up five notes. One phrase on "nay", then with words.
-
-### flat-dynamics
-
-**Means:** loudest and quietest notes under 5 dB apart.
-
-**Why:** when attention is on getting notes and chords right, volume stays on one setting. Accurate, but like reading a story in a monotone.
-
-**Fix:** decide where the song is quietest and where it peaks · speak the lyric as if telling it to one person and sing with that emphasis · drop the strumming in the verses so the chorus has somewhere to go — dynamics are a guitar job as much as a voice job.
-
-**Picture:** volume is the camera zoom of a song. Stay at one distance and even a good scene looks dull.
-
-**Drill — Three ways through one verse (3 min):** as quietly as possible while still singing and strumming · full and strong · shaped: start soft, lean on the important words, grow into the last line.
-
----
-
 ## Reading the raw numbers
 
 - `pulsesPerMinute` is the fastest regular unit, usually eighth notes. 136 pulses per minute is a song at about 68 bpm strummed in eighths. Do not quote it as "the tempo" without thinking.
 - `onsetCount` under about 20 means a short or sparse take: treat every rhythm number as rough.
 - `hesitations` under 3 are not flagged, but one or two are still worth a look in the frames if they sit on the same chord change.
+- A stall's `gapSeconds` is the whole wait from the strum before it to the late strum; the evidence line gives how much of that was lateness. Under about 0.15 s late is a slight hitch; over 0.4 s is a full stop.
 - `tempoChangePercent` between 3 and 6 either way is normal for a human; mention it only as a trend to watch.
 - `unevennessPercent` 4–9 is the ordinary range for someone a few months in. Not a fault; a thing that improves with the pendulum drill.
 - `tuning.agreement` near 1 with a small offset is a well-tuned guitar. Fingerpicked or single-note playing gives a less reliable tuning reading than strummed chords.

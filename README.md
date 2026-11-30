@@ -41,15 +41,23 @@ chord chart and you get a sensible first pass you can edit with sliders.
 
 ## Coaching in the Claude app, without an API key
 
-`skills/acoustic-guitar-coach.skill` is a skill for the Claude app. Install it (Settings → Capabilities →
-Skills → upload, with code execution switched on), then drop a video of yourself playing into any chat. It
-measures the same things as the Coach here, looks at still frames of your posture and hands, and gives the
-same style of feedback: what to fix, why, how, an analogy, and a short drill.
+Two skills for the Claude app are in `skills/`:
 
-If the Claude app will not take a video file, zip it first, or use **Export for the Claude app** on any Coach
-check-up here: that downloads a small zip of the measurements and frames, which the skill reads directly.
+| File | What it coaches |
+| --- | --- |
+| `skills/acoustic-guitar-coach.skill` | Guitar playing: timing, stalls at chord changes (with a guess at which chords), tempo drift, tuning, and posture, fretting hand, strumming hand and pick grip from the video |
+| `skills/singing-coach.skill` | Singing: pitch tendencies, scooping, sagging phrase ends, wobble and vibrato, phrase length, range used, and posture, breathing, chin, jaw and tension from the video |
 
-The skill's source is in `skills/acoustic-guitar-coach/`.
+Install each one in the Claude app (Settings → Capabilities → Skills → upload, with code execution switched
+on), then drop a video of yourself into any chat. The skill measures the same things as the Coach here, looks
+at still frames, and gives the same style of feedback: what to fix, why, how, an analogy, and a short drill.
+It ends with a one-line scorecard to paste into your next chat, so progress carries over.
+
+If the Claude app will not take a video file, zip it first, send just the audio, or use **Export for the
+Claude app** on any Coach check-up here: that downloads a small zip of the measurements and frames, which
+both skills read directly.
+
+The skills' sources are in `skills/<name>/`; `python skills/package.py` rebuilds the `.skill` files.
 
 ## How Live works
 

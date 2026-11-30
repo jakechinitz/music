@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Takes extra still frames from a video, for a closer or better-timed look.
 
-    python frames.py <video> --times 12.4,12.7,13.0 [--crop left,top,width,height] [--out DIR]
+    python frames.py <video> --times 12.4,12.7,13.0 [--crop left,top,width,height] --out DIR
 
 --times   moments in seconds. Several frames 0.2-0.3 s apart show a movement.
 --crop    the part of the picture to keep, as fractions of its width and height.
@@ -24,7 +24,7 @@ def main() -> int:
     parser.add_argument("video", type=Path)
     parser.add_argument("--times", required=True, help="comma-separated seconds")
     parser.add_argument("--crop", help="left,top,width,height as fractions (0-1)")
-    parser.add_argument("--out", type=Path, default=Path("guitar-checkup/frames"))
+    parser.add_argument("--out", type=Path, required=True, help="where to save them, e.g. the frames folder checkup.py made")
     args = parser.parse_args()
 
     crop = tuple(float(part) for part in args.crop.split(",")) if args.crop else None

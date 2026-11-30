@@ -9,12 +9,13 @@ from __future__ import annotations
 
 
 def clock(seconds: float) -> str:
-    whole = max(0, int(seconds))
+    whole = max(0, round(seconds))
     return f"{whole // 60}:{whole % 60:02d}"
 
 
-def _at(moments: list[float]) -> str:
-    return ", ".join(clock(moment) for moment in moments[:5])
+def _at(moments: list[float], limit: int = 6) -> str:
+    shown = ", ".join(clock(moment) for moment in moments[:limit])
+    return shown + (f" and {len(moments) - limit} more" if len(moments) > limit else "")
 
 
 def flag_voice(voice: dict) -> tuple[list[dict], list[str]]:
@@ -47,7 +48,9 @@ def flag_voice(voice: dict) -> tuple[list[dict], list[str]]:
             "id": "scooping", "severity": 2, "moments": moments["scoops"],
             "evidence": f"{voice['scoopPercent']}% of longer notes started 40 cents or more below pitch and slid up ({_at(moments['scoops'])}).",
         })
-    if voice["waverCents"] >= 22:
+    vibrato = voice.get("vibrato") or {}
+    # An even vibrato is meant to move the pitch; it is not unsteadiness.
+    if voice["waverCents"] >= 22 and not vibrato.get("present"):
         flags.append({
             "id": "wavering", "severity": 2, "moments": [],
             "evidence": f"Held notes moved around by about ±{voice['waverCents']} cents; a steady note stays within about ±12.",
@@ -68,7 +71,21 @@ def flag_voice(voice: dict) -> tuple[list[dict], list[str]]:
             "evidence": f"Loudest and quietest notes were only {voice['dynamicRangeDb']} dB apart; expressive singing spans 10 dB or more.",
         })
 
+    if vibrato.get("present") and (vibrato["rateHz"] < 4.5 or vibrato["rateHz"] > 7.5 or vibrato["extentCents"] > 90):
+        kind = "slow and wide (a wobble)" if vibrato["rateHz"] < 4.5 or vibrato["extentCents"] > 90 else "very fast (a flutter)"
+        flags.append({
+            "id": "uneven-vibrato", "severity": 1, "moments": [moments.get("longestNote", 0)],
+            "evidence": f"On the longest held note the vibrato was {kind}: {vibrato['rateHz']} per second, ±{vibrato['extentCents']} cents. A settled vibrato is about 5 to 7 per second and ±20 to 60 cents.",
+        })
+    if voice.get("phraseCount", 0) >= 6 and voice.get("longestPhraseSeconds", 99) < 3.5:
+        flags.append({
+            "id": "short-phrases", "severity": 1, "moments": moments.get("phraseStarts", [])[:4],
+            "evidence": f"No phrase lasted longer than {voice['longestPhraseSeconds']} seconds across {voice['phraseCount']} phrases. That may be the song, or breaths being taken more often than the music asks.",
+        })
+
     strengths = []
+    if vibrato.get("present") and 4.5 <= vibrato["rateHz"] <= 7.5 and vibrato["extentCents"] <= 90:
+        strengths.append(f"A natural, even vibrato on held notes ({vibrato['rateHz']} per second).")
     if voice["inTunePercent"] >= 75:
         strengths.append(f"{voice['inTunePercent']}% of sung notes landed in tune.")
     if voice["scoopPercent"] <= 15:
@@ -88,7 +105,7 @@ def flag_rhythm(rhythm: dict) -> tuple[list[dict], list[str]]:
     if len(stalls) >= 3:
         flags.append({
             "id": "hesitations", "severity": 3, "moments": stalls,
-            "evidence": f"The pulse paused {len(stalls)} times ({_at(stalls)}). Between those moments the timing was fine.",
+            "evidence": f"The pulse paused {len(stalls)} times ({_at(stalls)}). {_describe_stalls(rhythm)}",
         })
     if rhythm["tempoChangePercent"] >= 6:
         flags.append({"id": "rushing", "severity": 2, "moments": [], "evidence": f"Finished about {round(rhythm['tempoChangePercent'])}% faster than it started."})
@@ -113,6 +130,36 @@ def flag_rhythm(rhythm: dict) -> tuple[list[dict], list[str]]:
     if not stalls:
         strengths.append("No stalls at chord changes.")
     return flags, strengths
+
+
+def _describe_stalls(rhythm: dict) -> str:
+    """How long the stalls were, whether they come regularly, and which chord changes they sit on."""
+    details = rhythm.get("stalls")
+    if not details:
+        return "Between those moments the timing was fine."
+    pulse = 60 / rhythm["pulsesPerMinute"]
+    late = sorted(stall["lateByPulses"] * pulse for stall in details)
+    parts = [f"Each stall delayed the next strum by about {late[len(late) // 2]:.2f} s (longest {late[-1]:.2f} s)."]
+
+    spacing = [(later["at"] - earlier["at"]) / pulse for earlier, later in zip(details, details[1:])]
+    if len(spacing) >= 2:
+        middle = sorted(spacing)[len(spacing) // 2]
+        regular = all(abs(gap / middle - 1) < 0.3 for gap in spacing)
+        parts.append(
+            f"They come regularly, about every {round(middle)} pulses, which suggests every chord change rather than one awkward chord."
+            if regular
+            else "They are irregularly spaced, which suggests particular changes rather than every one."
+        )
+
+    changes: dict[str, int] = {}
+    for stall in details:
+        before, after = stall.get("chordBefore"), stall.get("chordAfter")
+        if before and after and before != after:
+            changes[f"{before} to {after}"] = changes.get(f"{before} to {after}", 0) + 1
+    if changes:
+        listed = ", ".join(f"{change} (x{count})" if count > 1 else change for change, count in sorted(changes.items(), key=lambda item: -item[1]))
+        parts.append(f"Best guess at the changes involved, from the sound: {listed}. These are sounding chords; with a capo the shapes differ.")
+    return " ".join(parts)
 
 
 def flag_tuning(tuning: dict) -> tuple[list[dict], list[str]]:

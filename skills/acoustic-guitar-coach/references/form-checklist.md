@@ -2,6 +2,8 @@
 
 How to read still frames of someone playing acoustic guitar the way a teacher watches a lesson. For each part of the body: what good form looks like, the common faults, what each fault does to the sound, the fix, a picture that makes it click, and a drill.
 
+The sections stand alone. Read section 1 whenever there are frames, then only the sections for what you are looking at or what the player asked about. Section 12 is an index from what a player says to the section that deals with it: follow it there.
+
 ## Contents
 
 1. Reading frames honestly
@@ -80,7 +82,7 @@ For open chords and folk styles a thumb that peeks over the top of the neck is n
 
 **Drill — Minimum pressure (3 min):** fret any single note with the first finger. Pick it steadily. Slowly release pressure until it buzzes, then add back the smallest amount that makes it clean. That is all the pressure the note needs. Repeat with each finger, then with a full chord: squeeze, release to buzzing, add back just enough. Notice how much less it is than usual.
 
-*Got it when:* a chord can be held for a minute without the hand tiring.
+*Got it when:* an easy open chord (Em, Am) can be held for a minute without the hand tiring. For F and barre chords the test is 20 relaxed seconds; nobody holds a barre for a minute.
 
 ---
 
@@ -125,7 +127,9 @@ Name the chord from the shape if you can read it. If unsure, describe the shape 
 **F major (the first real wall)** — small barre across the top two strings, or the full barre.
 - *Typical faults:* first finger flat on its soft pad instead of rolled slightly onto its bony edge; finger too far from the fret; wrist pushed forward and thumb high so the hand has no leverage; squeezing only with the hand.
 - *Fix:* roll the first finger a few degrees towards the headstock so the harder edge presses the strings; put it right behind the fret; thumb low behind the neck opposite it; pull back gently with the arm so the weight of the arm, not the pinch of the thumb, supplies the pressure.
-- *Step first:* Fmaj7 (no barre), then the small two-string barre, then the full barre. A capo at fret 2 or 3 makes barre practice easier because the strings sit lower.
+- *Which string tells you what:* the B and high E strings are both under the first finger in every F shape, so a buzz there is the barre finger (flat, far from the fret, or a string sitting in a joint crease), not strength. A dead B string alone is usually the middle finger leaning on it. A dead high E alone is usually the base of the first finger or the palm touching it. A dead G or D string is the middle or ring finger lying flat.
+- *Step first:* Fmaj7 (no barre: ring finger D string fret 3, middle finger G string fret 2, first finger B string fret 1, high E open), then the small two-string barre, then the full barre. A capo at fret 2 or 3 makes barre practice easier because the strings sit lower.
+- *Is it the guitar?* Two checks a beginner can do. (1) Fret any string at the 3rd fret and look at the gap between that string and the 1st fret: it should be hair-thin. If there is clear daylight, the nut is high and every first-position chord, F most of all, takes far more force than it should. (2) At the 12th fret, the gap under the low E string should be about 2.5 mm; clearly more than 3 mm (about four stacked bank cards) is high. Either one means a setup at a guitar shop will help more than any amount of practice.
 
 **Barre chords in general**
 | What you see | What it causes | Fix |
@@ -267,8 +271,8 @@ Use these when the player says what is wrong, or when frames show the cause of s
 | "A string buzzes" | Finger too far from the fret · not enough pressure · another finger brushing the string · on every fret of one string: a setup problem | String-by-string check (section 4). If one string buzzes open or everywhere, suggest a shop setup |
 | "One string sounds dead / muted" | The finger on the string above is lying flat and touching it · a fingernail too long · palm touching the high E | Arch the offending finger; thumb lower; trim nails |
 | "My fingertips hurt" | Normal for the first two to four weeks while calluses form | Short sessions (10–15 minutes) several times a day, not one long one. Stop when it is sharp rather than sore. Do not play with wet, soft fingertips. It passes |
-| "My hand cramps / gets tired fast" | Squeezing far harder than needed · thumb clamped · wrist bent | Minimum-pressure drill; thumb check; raise the neck. Rest every few minutes |
-| "My wrist / forearm hurts", "tingling or numb fingers" | Sharp wrist bend, sustained over-gripping, long sessions without breaks | **Stop for the day.** Pain, tingling or numbness is a signal, not something to push through. Fix the wrist angle (section 3) and shorten sessions. If it returns or lasts into the next day, they should see a doctor or physiotherapist before continuing; say this plainly and do not try to diagnose |
+| "My hand cramps / gets tired fast", "my hand is killing me" (a tired, achy hand or thumb muscle that eases with a minute's rest) | Squeezing far harder than needed · thumb clamped · wrist bent | Minimum-pressure drill (section 3); thumb check; raise the neck. Rest every few minutes. This is fatigue, and it is normal; treat it as a technique problem |
+| "My wrist / forearm hurts", "tingling or numb fingers" | Sharp wrist bend, sustained over-gripping, long sessions without breaks | **Stop for the day.** Sharp pain, pain in the wrist or forearm, pain that does not ease with rest, tingling or numbness is a signal, not something to push through. If you cannot tell which kind the player means, ask where it hurts and whether it stops when they stop, and give both answers meanwhile. Fix the wrist angle (section 3) and shorten sessions. If it returns or lasts into the next day, they should see a doctor or physiotherapist before continuing; say this plainly and do not try to diagnose |
 | "I can't change chords fast enough" | See section 6 | One-minute changes; anchors; keep strumming |
 | "My strumming sounds harsh / too loud" | Stiff wrist · too much pick · thick pick · strumming near the bridge | Sections 7 and 8; "soft as possible" drill |
 | "It sounds out of tune even after tuning" | Pressing too hard or bending strings sideways · capo squeezing · old strings · guitar needs a setup (intonation) | Check finger pressure and capo position first; strings older than about six months of regular play are worth changing |

@@ -54,22 +54,34 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
 - **Effects never return a value from `useEffect` unless it is a cleanup function.** Write the
   body in braces; several browser methods (`scrollTo`, `play`) return promises.
 
-## The Claude app skill
+## The Claude app skills
 
-`skills/acoustic-guitar-coach/` is a standalone skill for the Claude app that coaches from an
-uploaded video. Its Python scripts are a port of `src/coach/analysis/` and `src/coach/findings.ts`,
-so the two must be changed together:
+`skills/acoustic-guitar-coach/` and `skills/singing-coach/` are standalone skills for the Claude
+app that coach from an uploaded video. They share scripts and one reference file:
 
-| In the app | In the skill |
+```
+skills/
+  shared/scripts/        measure.py, flags.py, media.py, checkup.py, frames.py   ← edit these
+  shared/references/     voice-findings.md                                         ← and this
+  <skill>/SKILL.md, references/, scripts/skill_profile.py, evals/
+  <skill>/scripts/*.py and references/voice-findings.md   copies made by package.py — do not edit
+  package.py             copies shared files into each skill and builds <skill>.skill
+```
+
+Run `python skills/package.py` after any change under `skills/`, and commit the result.
+
+The scripts are a port of the app's Coach, so the two must be changed together:
+
+| In the app | In the skills |
 | --- | --- |
-| `src/coach/analysis/*.ts` | `scripts/measure.py` |
-| thresholds in `src/coach/findings.ts` | `scripts/flags.py` |
-| advice text in `src/coach/findings.ts` | `references/sound-findings.md` |
-| `src/coach/exportPack.ts` (the pack format) | `read_pack` in `scripts/checkup.py` |
-| `src/learn/curriculum/guitar.ts` | `references/learning-path.md` |
+| `src/coach/analysis/*.ts` | `shared/scripts/measure.py` (which also measures stall length, chords around stalls, phrases and vibrato) |
+| thresholds in `src/coach/findings.ts` | `shared/scripts/flags.py` |
+| advice text in `src/coach/findings.ts` | `acoustic-guitar-coach/references/sound-findings.md`, `shared/references/voice-findings.md` |
+| `src/coach/exportPack.ts` (the pack format) | `read_pack` in `shared/scripts/checkup.py` |
+| `src/learn/curriculum/guitar.ts` | `acoustic-guitar-coach/references/learning-path.md` |
+| `src/sing/exercises/`, `src/sing/resources.ts` | `singing-coach/references/exercises.md` |
 
-After changing the skill, rebuild `skills/acoustic-guitar-coach.skill` with the skill-creator's
-`package_skill.py`. Its test cases are in `skills/acoustic-guitar-coach/evals/`.
+Each skill's test cases are in its `evals/` folder (not included in the `.skill` file).
 
 ## Checking audio features for real
 

@@ -25,7 +25,7 @@ python <this skill's folder>/scripts/checkup.py "<file>" --focus playing --out g
 
 `--focus`: `playing` for guitar alone (the default), `both` when they sing while playing, `singing` for voice alone. With `both`, timing is judged well and the voice roughly; tuning of the guitar is only measured with `playing`.
 
-It prints measurements, flagged problems in order of importance, what is going well, and a list of frames it saved. A minute of video takes a few seconds.
+It prints measurements, flagged problems in order of importance, what is going well, and a list of frames it saved. A minute of video takes a few seconds. For stalls it also gives how late each one was, whether they come at every change or only some, and a best guess at the chords involved.
 
 If it reports a problem instead, it says what to tell the player. The common ones:
 - **No code execution available:** you cannot measure. Coach from any photos plus what they describe, using `references/form-checklist.md`, and say that turning on code execution in the Claude app's settings lets you measure their timing and tuning.
@@ -34,32 +34,35 @@ If it reports a problem instead, it says what to tell the player. The common one
 
 ### 3. Look at every frame
 
-Open each listed frame with your image viewer. They are chosen deliberately: three frames across each stall (start, middle, end of the late chord change), one at other flagged moments, and general views spread across the take.
+Open the first frame before anything else and check that it actually shows the player. If the frames show no player — a black picture, a ceiling, a screen recording, a test card — coach from the sound alone, say plainly in your first lines that the picture was unusable, and pass on the filming advice from `references/form-checklist.md` section 13. Do not read the rest of the checklist for a picture with nobody in it.
+
+Otherwise open every listed frame. They are chosen deliberately: three frames across each of up to three stalls spread through the take (the last strum before, the hands mid-change, the new chord landing), one at other flagged moments, and general views in between.
 
 Read `references/form-checklist.md` before judging what you see. It covers how to orient yourself in a frame (mirrored selfie video, camera angle, which hand is which), what good form looks like for each part of the body, and the common faults with their fixes.
 
 If the hands are too small to judge, or you want to see a movement, take more frames:
 
 ```bash
-python <this skill's folder>/scripts/frames.py "<video>" --times 12.3,12.5,12.7 --crop 0,0.3,0.6,0.6
+python <this skill's folder>/scripts/frames.py "<video>" --times 12.3,12.5,12.7 --crop 0,0.3,0.6,0.6 --out guitar-checkup/frames
 ```
 
 `--crop` is left, top, width, height as fractions of the picture. Two or three extra looks at the moments that matter are worth more than a general scan.
 
 ### 4. Read the advice for what was flagged
 
-Each flag has an id. `references/sound-findings.md` has, for each one, what it means, why it happens, what to look for in the frames, the fixes, a picture that makes it click, and a drill. It also explains how to read the raw numbers and what to do when nothing is flagged.
+Each flag has an id. `references/sound-findings.md` (guitar) and `references/voice-findings.md` (voice, when they sing) have, for each one, what it means, why it happens, what to look for in the frames, the fixes, a picture that makes it click, and a drill. The guitar file also explains how to read the raw numbers and what to do when nothing is flagged. Read only the sections for what was flagged.
 
 ### 5. Decide what matters
 
 Pick **at most three** things. A player given eight corrections fixes none of them.
 
 Order by what unlocks the most:
-1. Anything that hurts or risks injury (sharp wrist bend with reported pain) — always first.
-2. A two-minute fix that taints everything else (guitar out of tune).
-3. The root cause over its symptoms. Stalls at chord changes *cause* a song to fall apart; a stopped strumming hand *causes* stalls; fix the hand. A slumped posture causes both a bent wrist and short breath; fix the posture.
-4. What was both heard and seen beats what was only one of them.
-5. Polish last, and only if there is room.
+1. Anything that hurts or risks injury — reported pain, or a sharply bent wrist or clamped hand in the frames — always first.
+2. The root cause over its symptoms. Stalls at chord changes *cause* a song to fall apart; a stopped strumming hand *causes* stalls; fix the hand. A slumped posture causes both a bent wrist and short breath; fix the posture.
+3. What was both heard and seen beats what was only one of them.
+4. Polish last, and only if there is room.
+
+An out-of-tune guitar is housekeeping rather than one of the three: give it a short "before you practise anything else" item with the fix. It earns a priority slot of its own only when nothing else is flagged or it is 30 or more cents out.
 
 Where sound and sight agree, say so explicitly — it is the most convincing thing you can tell them: *"The beat stalled at 0:08, and in that frame your fingers are well off the strings on the way to G."* Where the frames show a fault the sound does not yet reveal, raise it as something to fix before it limits them.
 
@@ -78,7 +81,7 @@ Use this structure. Keep it tight: the player should be able to act on it withou
 - *Practise this — <drill name>, N minutes:* numbered steps.
   *You've got it when:* a clear test.
 
-**2. …**   **3. …**   (only if they earn their place)
+**2. …**   **3. …**   (only if they earn their place; a small point can be two lines without a drill)
 
 **What I couldn't see or measure** — and how to film it next time.
 
@@ -86,7 +89,7 @@ Use this structure. Keep it tight: the player should be able to act on it withou
 ```
 
 End with a **scorecard**: one line of the key numbers, e.g.
-`Scorecard 30 Nov: stalls 7 · timing ±3.1% · tempo +17% · tuning −19c`
+`Scorecard 4 Mar: stalls 3 · timing ±6.2% · tempo −4% · tuning +8c`
 Tell them to paste it in next time. Chats do not share memory, so this line is how progress carries over; when a previous scorecard is in the conversation, open with what changed since.
 
 ## How to say it
@@ -105,18 +108,21 @@ The player is trusting you over their own impression of how they sound, so the l
 - Frames are stills. Say what is clearly visible, say when something only looks likely, and say when the angle hides it. `form-checklist.md` section 1 has the wording.
 - Selfie video is often mirrored. Talk about the fretting hand and the strumming hand, not left and right.
 - Comment on technique only — nothing about the person's appearance or surroundings beyond what affects playing.
-- Pain, tingling or numbness: tell them to stop for the day, fix the likely cause, and see a doctor or physiotherapist if it returns. Do not diagnose.
+- A tired, achy hand that eases with rest is ordinary fatigue from squeezing: coach it as technique. Sharp pain, wrist or forearm pain, tingling or numbness is different: tell them to stop for the day, fix the likely cause, and see a doctor or physiotherapist if it returns. Do not diagnose, and when it is unclear which they mean, ask where it hurts.
 - If nothing is wrong, say so and give them something harder. Manufactured criticism teaches people to ignore you.
 
 ## When there is no recording
 
 - **Photos only:** go straight to `references/form-checklist.md`. No measurements, no scorecard numbers.
-- **A question only** ("why does my F chord buzz?", "what should I practise?"): answer from `form-checklist.md` section 12 and `learning-path.md`, then offer a check-up — a 30–60 second video of the problem will get them a far more specific answer. Section 13 of the checklist says how to film it.
+- **A question only** ("why does my F chord buzz?", "what should I practise?"): start at `form-checklist.md` section 12, follow it to the section it points to, and use `learning-path.md` for what to learn next. Keep the same shape for each point — the problem, why it happens, how to fix it, a drill — but drop "Going well", "What I heard / saw" and the scorecard, since nothing was measured, and say once that the answer is worked out from their description. Close by offering a check-up: a 30–60 second video of the problem gets a far more specific answer, and section 13 of the checklist says how to film it.
 
 ## Reference files
 
 | File | Read it when |
 | --- | --- |
-| `references/sound-findings.md` | Anything was flagged, or you need to interpret a number |
-| `references/form-checklist.md` | There are frames or photos, or the player describes a physical problem |
-| `references/learning-path.md` | Placing the player's level, choosing what to learn next, finding a lesson link or drill for a skill |
+| `references/sound-findings.md` | A guitar flag was raised (stalls, tuning, tempo, evenness), or you need to interpret a number |
+| `references/voice-findings.md` | They sing and a voice flag was raised. For a check-up that is mainly about the voice, the singing-coach skill goes further if it is installed |
+| `references/form-checklist.md` | There are frames or photos, or the player describes a physical problem. Sections stand alone: read section 1 plus the ones you need |
+| `references/learning-path.md` | Placing the player's level, choosing what to learn next, finding a lesson link or drill for a skill. Long: search it for the skill's heading rather than reading it all |
+
+Lesson links in `learning-path.md` were collected from search results; offer them as "a lesson worth trying", not as something you have checked.

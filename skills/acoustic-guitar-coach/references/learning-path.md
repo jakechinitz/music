@@ -287,7 +287,7 @@ The famous beginner wall: learn the small F first, then the full barre. Builds o
 **What to learn**
 
 1. Start with Fmaj7: a C chord shape with the fingers shifted — ring on 4th string fret 3, middle on 3rd string fret 2, index on 2nd string fret 1, 1st string open. It works in place of F in most songs.
-2. Small F: flatten the index finger across the 1st and 2nd strings at fret 1 (a mini barre), middle on 3rd string fret 2, ring on 4th string fret 3. Strum four strings.
+2. Small F: lay the index finger across the 1st and 2nd strings at fret 1 (a mini barre), rolled slightly onto its bony outer edge rather than flat on the soft pad, middle on 3rd string fret 2, ring on 4th string fret 3. Strum four strings.
 3. For the barre, roll the index finger slightly onto its bony outer edge and keep it close to the fret wire. Pull back gently with your arm instead of squeezing with your thumb.
 4. Full F: barre all six strings at fret 1 and add an E-major shape with the other three fingers.
 5. It takes most people weeks of short daily attempts. Thirty seconds a day beats ten minutes once a week.

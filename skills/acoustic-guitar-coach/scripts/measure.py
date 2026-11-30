@@ -31,9 +31,8 @@ def hz_to_midi(hz):
 
 
 def note_name(midi: float) -> str:
-    names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
     rounded = int(round(midi))
-    return f"{names[rounded % 12]}{rounded // 12 - 1}"
+    return f"{NOTE_NAMES[rounded % 12]}{rounded // 12 - 1}"
 
 
 def hann(size: int) -> np.ndarray:
@@ -127,7 +126,7 @@ def measure_rhythm(samples: np.ndarray) -> dict | None:
         if pulses > 4:
             continue
         error = gap / pulses / local_pulse - 1
-        errors.append((times[index], error, pulses))
+        errors.append((times[index], error, pulses, gap))
         # Follow gradual tempo changes so they count as drift, not as unevenness.
         if abs(error) < LATE_FRACTION:
             local_pulse += (gap / pulses - local_pulse) * 0.15
@@ -137,14 +136,74 @@ def measure_rhythm(samples: np.ndarray) -> dict | None:
 
     third = max(3, len(gaps) // 3)
     early, late = pulse_of(gaps[:third]), pulse_of(gaps[-third:])
+    stalls = [(time, gap, error * pulses) for time, error, pulses, gap in errors if error * pulses > LATE_FRACTION]
     return {
         "onsetCount": len(onsets),
         "pulsesPerMinute": round(60 / pulse),
-        "unevennessPercent": round(100 * float(np.median([abs(error) for _, error, _ in errors])), 1),
+        "unevennessPercent": round(100 * float(np.median([abs(error) for _, error, _, _ in errors])), 1),
         "tempoChangePercent": round(100 * (early / late - 1), 1),
-        "hesitations": [round(time, 1) for time, error, pulses in errors if error * pulses > LATE_FRACTION],
+        "hesitations": [round(time, 1) for time, _, _ in stalls],
         "loudnessSpreadDb": round(float(np.std([level for _, level in onsets])), 1),
+        # Extra detail about each stall, beyond what the Music app measures.
+        "stalls": [
+            {
+                "at": round(time, 1),
+                # Time from the strum before the stall to the late strum that ended it.
+                "gapSeconds": round(gap, 2),
+                "lateByPulses": round(late_pulses, 2),
+                "chordBefore": guess_chord(samples, time - 0.9, time + 0.1),
+                "chordAfter": guess_chord(samples, time + gap, time + gap + 1.0),
+            }
+            for time, gap, late_pulses in stalls
+        ],
     }
+
+
+# --- Chords -----------------------------------------------------------------
+
+NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+
+
+def chroma(samples: np.ndarray) -> np.ndarray | None:
+    """How much energy sits on each of the 12 pitch classes: the harmony, ignoring octave and timbre."""
+    size = 4096
+    if len(samples) < size:
+        return None
+    frames = np.lib.stride_tricks.sliding_window_view(samples, size)[:: size // 2]
+    power = (np.abs(np.fft.rfft(frames * hann(size), axis=1)) ** 2).sum(axis=0)
+    hz = np.arange(len(power)) * RATE / size
+    useful = (hz >= 65) & (hz <= 2100)
+    classes = np.round(hz_to_midi(hz[useful])).astype(int) % 12
+    result = np.sqrt(np.bincount(classes, weights=power[useful], minlength=12))
+    length = np.linalg.norm(result)
+    return result / length if length > 0 else None
+
+
+def guess_chord(samples: np.ndarray, start: float, end: float) -> str | None:
+    """Best guess at the major or minor chord sounding between two moments, or None if unclear.
+
+    Only the 24 plain major and minor chords are considered, so a G7 reads as G
+    and a sus chord may read as its neighbour. With a capo the name is the
+    sounding chord, not the shape being fingered.
+    """
+    heard = chroma(samples[max(0, int(start * RATE)) : max(0, int(end * RATE))])
+    if heard is None:
+        return None
+    best, best_score, runner_up = None, -1.0, -1.0
+    for root in range(12):
+        for name, third in (("", 4), ("m", 3)):
+            template = np.zeros(12)
+            for interval in (0, third, 7):
+                template[(root + interval) % 12] += 1
+                # Every played note also sounds its fifth as a strong overtone.
+                template[(root + interval + 7) % 12] += 0.15
+            template[root] += 0.5
+            score = float(heard @ (template / np.linalg.norm(template)))
+            if score > best_score:
+                best, best_score, runner_up = NOTE_NAMES[root] + name, score, best_score
+            elif score > runner_up:
+                runner_up = score
+    return best if best_score >= 0.6 else None
 
 
 # --- Tuning ---------------------------------------------------------------
@@ -302,11 +361,21 @@ def measure_voice(samples: np.ndarray) -> dict | None:
     wavers = [float(np.std([p[1] * 100 for p in middle(note["points"])])) for note in long]
     flattest = [note for note in sorted(notes, key=lambda note: note["off"])[:3] if note["off"] < -20]
 
+    phrases = find_phrases(notes)
+    phrase_lengths = [end - start for start, end in phrases]
+    longest_note = max(notes, key=lambda note: note["seconds"])
+
     return {
         "noteCount": len(notes),
         "singingSeconds": round(sum(note["seconds"] for note in notes), 1),
         "lowestNote": note_name(by_pitch[0]["centre"]),
         "highestNote": note_name(by_pitch[-1]["centre"]),
+        "rangeSemitones": int(round(by_pitch[-1]["centre"]) - round(by_pitch[0]["centre"])),
+        "longestNoteSeconds": round(longest_note["seconds"], 1),
+        "phraseCount": len(phrases),
+        "longestPhraseSeconds": round(max(phrase_lengths), 1),
+        "typicalPhraseSeconds": round(float(np.median(phrase_lengths)), 1),
+        "vibrato": measure_vibrato(longest_note),
         "biasCents": round(float(np.median(offs))),
         "spreadCents": round(float(np.std(offs))),
         "inTunePercent": percent(sum(abs(off) <= 20 for off in offs), len(offs)),
@@ -321,5 +390,54 @@ def measure_voice(samples: np.ndarray) -> dict | None:
             "scoops": [round(note["start"], 1) for note in scoops],
             "saggingEnds": [round(note["start"] + note["seconds"] * 0.7, 1) for note in sagging],
             "flattestNotes": [round(note["start"], 1) for note in flattest],
+            # Where each phrase begins: the breath is taken just before.
+            "phraseStarts": [round(start, 1) for start, _ in phrases],
+            "longestNote": round(longest_note["start"], 1),
         },
     }
+
+
+BREATH_GAP_SECONDS = 0.35
+
+
+def find_phrases(notes: list[dict]) -> list[tuple[float, float]]:
+    """(start, end) of each phrase: a run of notes sung without a gap long enough to breathe in."""
+    phrases: list[list[float]] = []
+    for note in notes:
+        end = note["start"] + note["seconds"]
+        if phrases and note["start"] - phrases[-1][1] < BREATH_GAP_SECONDS:
+            phrases[-1][1] = end
+        else:
+            phrases.append([note["start"], end])
+    return [(start, end) for start, end in phrases]
+
+
+def measure_vibrato(note: dict) -> dict | None:
+    """Looks for a regular pitch oscillation in a held note. None if the note is too short to tell."""
+    points = [p for p in note["points"] if 0.3 <= p[0] - note["start"] <= note["seconds"] - 0.2]
+    if len(points) < 2 or points[-1][0] - points[0][0] < 1.2:
+        return None
+
+    rate = 100
+    times = np.arange(points[0][0], points[-1][0], 1 / rate)
+    contour = np.interp(times, [p[0] for p in points], [p[1] for p in points])
+    trend_seconds = 0.4
+    width = round(trend_seconds * rate)
+    padded = np.pad(contour, width // 2, mode="edge")
+    trend = np.convolve(padded, np.ones(width) / width, mode="same")[width // 2 : width // 2 + len(contour)]
+    wobble = (contour - trend) * 100
+    energy = float(np.mean(wobble * wobble))
+    if energy == 0:
+        return {"present": False, "rateHz": 0, "extentCents": 0}
+
+    # The lag at which the wobble best repeats itself, searched over rates of 3.5 to 9 per second.
+    best_lag, best_score = 0, -np.inf
+    for lag in range(round(rate / 9), round(rate / 3.5) + 1):
+        score = float(np.mean(wobble[:-lag] * wobble[lag:])) / energy
+        if score > best_score:
+            best_lag, best_score = lag, score
+    rate_hz = rate / best_lag
+    # Removing the trend also removes a known fraction of the vibrato itself; put it back.
+    kept = 1 - np.sin(np.pi * rate_hz * trend_seconds) / (np.pi * rate_hz * trend_seconds)
+    extent = float(np.sqrt(2 * energy) / kept)
+    return {"present": bool(best_score >= 0.5 and extent >= 12), "rateHz": round(rate_hz, 1), "extentCents": round(extent)}
