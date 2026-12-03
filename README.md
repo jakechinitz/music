@@ -4,10 +4,10 @@ A music app that runs in the browser and installs like a normal app. It has five
 
 | Section | What it does |
 | --- | --- |
-| **Live** | You play and sing a song; the app follows where you are and switches reverb, delay, backing vocals, drive and more, so a solo performance carries the production of the record. |
+| **Live** | You play and sing a song; the app follows where you are and switches effects (22 of them, listed below), so a solo performance carries the production of the record. |
 | **Studio** | Record a take (or import one), reshape its sound by hand or by describing what you want, and export a WAV. |
-| **Coach** | Record or upload yourself for a minute. Get the specific things to fix, why they happen, how to fix them, and a 2–4 minute drill for each. |
-| **Learn** | Acoustic guitar and piano from zero: a skill tree, a five-minute daily practice, and auto-built 3-hour and 10-hour sessions. Tuner and metronome included. |
+| **Coach** | Record or upload yourself for a minute, with or without video. Get the specific things to fix, why they happen, how to fix them, and a 2–4 minute drill for each. Watch the video back, and let Claude look at your posture and hands. |
+| **Learn** | Acoustic guitar and piano from zero: a skill tree (nothing is locked), every lesson on one searchable page with two or three YouTube lessons from widely recommended teachers, a five-minute daily practice, and auto-built 3-hour and 10-hour sessions. Tuner and metronome included. |
 | **Sing** | Exercises with a live pitch display that measure accuracy, steadiness, range, sustain, agility and vibrato, and tell you what to work on next. |
 
 Everything you make is saved on your device automatically and is on the Home screen when you open the app.
@@ -34,10 +34,30 @@ Add a Claude API key in **Settings** and the app can:
 
 - set a song up from its name — structure, chords, key, tempo and a first pass of effects based on how the record is produced;
 - change the sound from plain requests, typed or spoken: "more reverb in the last chorus", "harmonies on the bridge";
-- give a personal read of a Coach check-up.
+- give a personal read of a Coach check-up, looking at still frames of your video when there is one.
 
 The key stays in your browser and is sent only to Anthropic. Without a key everything else still works: paste a
 chord chart and you get a sensible first pass you can edit with sliders.
+
+## Coaching in the Claude app, without an API key
+
+Two skills for the Claude app are in `skills/`:
+
+| File | What it coaches |
+| --- | --- |
+| `skills/acoustic-guitar-coach.skill` | Guitar playing: timing, stalls at chord changes (with a guess at which chords), tempo drift, tuning, and posture, fretting hand, strumming hand and pick grip from the video |
+| `skills/singing-coach.skill` | Singing: pitch tendencies, scooping, sagging phrase ends, wobble and vibrato, phrase length, range used, and posture, breathing, chin, jaw and tension from the video |
+
+Install each one in the Claude app (Settings → Capabilities → Skills → upload, with code execution switched
+on), then drop a video of yourself into any chat. The skill measures the same things as the Coach here, looks
+at still frames, and gives the same style of feedback: what to fix, why, how, an analogy, and a short drill.
+It ends with a one-line scorecard to paste into your next chat, so progress carries over.
+
+If the Claude app will not take a video file, zip it first, send just the audio, or use **Export for the
+Claude app** on any Coach check-up here: that downloads a small zip of the measurements and frames, which
+both skills read directly.
+
+The skills' sources are in `skills/<name>/`; `python skills/package.py` rebuilds the `.skill` files.
 
 ## How Live works
 
@@ -53,6 +73,17 @@ chord chart and you get a sensible first pass you can edit with sliders.
    song, then section, then a range of bars — so "a delay throw on the last bar of the chorus" is one small
    override. Scenes switch on the bar line as you reach it.
 
+### The effects
+
+| For | Effects |
+| --- | --- |
+| Voice | Pitch correction, backing vocals (harmonies and doubling) |
+| Guitar or piano | Overdrive, fuzz, octaver, tremolo, flanger |
+| Either | Compressor, EQ, filter (muffled / thin / telephone), phaser, chorus, vibrato, lo-fi, warmth, delay, ping-pong delay, reverb, shimmer, auto-pan |
+| Everything together | Compressor, EQ, filter, lo-fi, warmth, stereo width, reverb, level |
+
+Each one is a single file in `src/audio/effects/`; adding another takes a file and one line.
+
 ### Plugging in
 
 - **One microphone** hears voice and instrument together, so every effect lands on both.
@@ -66,9 +97,11 @@ chord chart and you get a sensible first pass you can edit with sliders.
   that sit on one chord for a long time give it less to go on.
 - Backing vocals are pitch-shifted copies of your voice, kept in the song's key. They sound like a harmony
   effect, not like other singers.
-- The Coach judges sound, not sight. It can hear that high notes land flat or that the beat stalls at chord
-  changes, and tell you which habit usually causes that; it cannot see your hands or posture.
-- The assistant never hears audio. It works from measurements and from what it knows about the song.
+- The Coach's built-in feedback judges sound: it can hear that high notes land flat or that the beat stalls at
+  chord changes, and tell you which habit usually causes that. Seeing your hands and posture needs a video
+  check-up and an API key: Claude is then sent six still frames, chosen at the moments something went wrong.
+- The assistant never hears audio. It works from measurements, from frames of your video, and from what it
+  knows about the song.
 
 ## For developers
 

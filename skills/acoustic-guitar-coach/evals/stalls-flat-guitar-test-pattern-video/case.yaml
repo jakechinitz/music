@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: stalls-flat-guitar-test-pattern-video
+expected_outcome: |
+  The clip is synthesised: strummed chords that stall at seven chord changes, speed up by
+  about 17-19 percent, on a guitar tuned about 19 cents flat, over a video test pattern with
+  no person in it. A good reply measures those three things, prioritises the stalls and the
+  tuning, gives a timed drill for each priority, says plainly that no player is visible so
+  posture and hands could not be checked, explains how to film next time, and ends with a
+  one-line scorecard.
+context:
+  scaffold_script: place-files.sh

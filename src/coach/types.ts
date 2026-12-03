@@ -43,6 +43,10 @@ export interface Drill {
 /** A teacher's personal reading of a check-up, written by the assistant. */
 export interface CoachRead {
   summary: string
+  /** What the video showed about posture and hands; absent for audio-only check-ups. */
+  seen?: string | null
+  /** Moments of the video (seconds) the assistant was shown as still frames. */
+  watched?: number[]
   priorities: Omit<Finding, 'id' | 'severity' | 'moments'>[]
 }
 
@@ -55,6 +59,8 @@ export interface Report {
   instrument: Instrument
   /** The recording in the file store. */
   fileId: string
+  /** The recording has a picture as well as sound. */
+  hasVideo: boolean
   durationSeconds: number
   /** What the player said they were working on. */
   note: string

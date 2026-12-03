@@ -211,3 +211,9 @@ p.sing-review--bad {
   padding: 0;
   list-style: none;
 }
+
+.sing-videos summary {
+  cursor: pointer;
+  color: var(--accent);
+  margin-bottom: 8px;
+}

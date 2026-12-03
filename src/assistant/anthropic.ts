@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod'
-import { AssistantError, type LlmConnection, type LlmProvider, type LlmRequest } from './provider'
+import { AssistantError, type ChatMessage, type LlmConnection, type LlmProvider, type LlmRequest } from './provider'
 
 /**
  * Claude, called straight from the browser with the user's own API key.
@@ -28,7 +28,7 @@ export const anthropic: LlmProvider = {
           model: connection.model,
           max_tokens: 32000,
           system: request.system,
-          messages: request.messages.map(({ role, text }) => ({ role, content: text })),
+          messages: request.messages.map(toMessageParam),
           output_config: { effort: request.effort, format: betaZodOutputFormat(request.schema) },
           // If the model declines a request, let the API retry it on another model.
           betas: ['server-side-fallback-2026-07-01'],
@@ -44,6 +44,20 @@ export const anthropic: LlmProvider = {
       throw explain(error)
     }
   },
+}
+
+function toMessageParam({ role, text, images = [] }: ChatMessage): Anthropic.Beta.BetaMessageParam {
+  if (images.length === 0) return { role, content: text }
+  return {
+    role,
+    content: [
+      ...images.map((image) => ({
+        type: 'image' as const,
+        source: { type: 'base64' as const, media_type: image.mediaType, data: image.base64 },
+      })),
+      { type: 'text' as const, text },
+    ],
+  }
 }
 
 function explain(error: unknown): Error {

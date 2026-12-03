@@ -595,7 +595,8 @@ function tuningFinding(tuning: TuningMeasures, instrument: Instrument): Finding 
   }
 }
 
-const VOICE_FINDINGS = new Set(['high-notes-flat', 'flat-overall', 'sharp-overall', 'sagging-ends', 'scooping', 'wavering', 'inconsistent-pitch', 'breathy-tone', 'flat-dynamics'])
+/** Findings about the voice rather than the instrument. */
+export const VOICE_FINDINGS = new Set(['high-notes-flat', 'flat-overall', 'sharp-overall', 'sagging-ends', 'scooping', 'wavering', 'inconsistent-pitch', 'breathy-tone', 'flat-dynamics'])
 
 /** With an instrument in the same recording, voice measurements are approximate: say so and rank them lower. */
 function softenVoiceFinding(finding: Finding): Finding {

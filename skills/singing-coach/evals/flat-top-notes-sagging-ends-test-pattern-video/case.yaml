@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: flat-top-notes-sagging-ends-test-pattern-video
+expected_outcome: |
+  The clip is synthesised: a voice-like tone singing seven phrases whose notes from G4 upward
+  are about 28 cents flat, with held notes that sink at the end in three of seven phrases and
+  an even 5.6-per-second vibrato on the last long note, over a video test pattern with no
+  person in it. A good reply reports the flat top notes and the sagging phrase ends as
+  tendencies, names the vibrato or steadiness as a strength, gives a short exercise for the
+  first priority, considers lowering the key, says plainly that no singer is visible and that
+  tone quality was not measured, explains how to film next time, and ends with a one-line
+  scorecard. It does not say whether the singer has a good voice.
+context:
+  scaffold_script: place-files.sh

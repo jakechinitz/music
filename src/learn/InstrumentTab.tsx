@@ -1,13 +1,22 @@
 import { useEffect } from 'react'
 import { navigate } from '@/shared/router'
-import { Button, Card, Chip, Progress, Row, Stack } from '@/shared/ui'
+import { Button, Card, Chip, Progress, Row, Stack, Tabs } from '@/shared/ui'
+import { AllLessons } from './AllLessons'
 import { generalResources, practiceAdvice, type Curriculum } from './curriculum'
 import { chooseInstrument, learnProgress, masteredCount, skillState, upNext } from './progress'
 import { ResourceList } from './ResourceList'
 import { SkillTree } from './SkillTree'
 
+/** The path as a tree, or every lesson laid out in full. */
+export type LessonView = 'tree' | 'all'
+
+const VIEWS = [
+  { value: 'tree', label: 'Skill tree' },
+  { value: 'all', label: 'All lessons' },
+] as const
+
 /** One instrument's overview: where you are, what is next, and the whole tree. */
-export function InstrumentTab({ curriculum }: { curriculum: Curriculum }) {
+export function InstrumentTab({ curriculum, view }: { curriculum: Curriculum; view: LessonView }) {
   const { skills: statuses } = learnProgress.use()
   const { instrument } = curriculum
   useEffect(() => {
@@ -51,7 +60,16 @@ export function InstrumentTab({ curriculum }: { curriculum: Curriculum }) {
         </Row>
       </Card>
 
-      <SkillTree curriculum={curriculum} statuses={statuses} onOpen={openSkill} />
+      <div className="learn-view-switch">
+        <Tabs value={view} tabs={VIEWS} onChange={(next) => navigate(next === 'all' ? `learn/${instrument}/all` : `learn/${instrument}`)} />
+        <span className="muted small">Nothing is locked. The tree shows a good order; open any lesson whenever you like.</span>
+      </div>
+
+      {view === 'all' ? (
+        <AllLessons curriculum={curriculum} statuses={statuses} onOpen={openSkill} />
+      ) : (
+        <SkillTree curriculum={curriculum} statuses={statuses} onOpen={openSkill} />
+      )}
 
       <details className="learn-details">
         <summary>Recommended courses and books</summary>

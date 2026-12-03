@@ -3,13 +3,13 @@ import type { Curriculum, Skill } from './curriculum'
 import { skillState, type SkillState, type SkillStatuses } from './progress'
 
 const STATE_LABEL: Record<SkillState, string> = {
-  locked: 'Locked',
+  later: 'Later on the path',
   available: 'Ready to start',
   learning: 'Learning',
   mastered: 'Mastered',
 }
 
-const STATE_ICON: Record<SkillState, string> = { locked: '🔒', available: '○', learning: '◐', mastered: '✓' }
+const STATE_ICON: Record<SkillState, string> = { later: '·', available: '○', learning: '◐', mastered: '✓' }
 
 /** A prerequisite line from one skill to a skill it unlocks. */
 interface Edge {
@@ -22,7 +22,7 @@ interface Edge {
 
 /**
  * The curriculum as a tree: one row per stage, one node per skill, and a line
- * from each skill to the skills it unlocks. Lines are drawn from the nodes'
+ * from each skill to the skills that build on it. Every node opens. Lines are drawn from the nodes'
  * measured positions, so the layout itself is ordinary wrapping CSS. Pointing
  * at a skill highlights just its own lines, which keeps a dense tree readable.
  */

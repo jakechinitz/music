@@ -6,8 +6,12 @@ import { learningOrder, type Curriculum, type Instrument, type Skill } from './c
 export type SkillStatus = 'learning' | 'mastered'
 export type SkillStatuses = Record<string, SkillStatus>
 
-/** What the skill tree shows: status plus whether the prerequisites are met. */
-export type SkillState = 'locked' | 'available' | SkillStatus
+/**
+ * What the skill tree shows. Nothing is ever locked: every skill can be opened
+ * and started at any time. 'later' only means its groundwork is not mastered
+ * yet, so it is not what the app suggests next.
+ */
+export type SkillState = 'later' | 'available' | SkillStatus
 
 export interface DayLog {
   minutes: number
@@ -35,7 +39,7 @@ export const learnProgress = createStore<LearnProgress>('learn', { instrument: '
 export function skillState(skill: Skill, statuses: SkillStatuses): SkillState {
   const status = statuses[skill.id]
   if (status) return status
-  return skill.requires.every((id) => statuses[id] === 'mastered') ? 'available' : 'locked'
+  return skill.requires.every((id) => statuses[id] === 'mastered') ? 'available' : 'later'
 }
 
 /** Skills being learned now, then those ready to start, in a sensible learning order. */

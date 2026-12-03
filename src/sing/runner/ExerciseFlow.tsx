@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { navigate } from '@/shared/router'
+import { VideoList } from '@/shared/ui/VideoList'
 import { Button, Card, Notice, Row, Stack } from '@/shared/ui'
 import type { Exercise, Outcome, Step, StepReview, Take } from '../exercises/types'
 import { FULL_VIEW, PRESET_RANGES } from '../range'
 import { recordResult, setGuideWhileSinging, setRange, singStore } from '../store'
+import { videosForExercise } from '../videos'
 import { ExerciseRunner } from './ExerciseRunner'
 import { OutcomeCard } from './OutcomeCard'
 
@@ -83,6 +85,13 @@ export function ExerciseFlow(props: {
             <li key={line}>{line}</li>
           ))}
         </ol>
+
+        {videosForExercise(exercise.id).length > 0 && (
+          <details className="sing-videos">
+            <summary>Watch a teacher show it</summary>
+            <VideoList videos={videosForExercise(exercise.id)} compact />
+          </details>
+        )}
 
         {exercise.playsReference && (
           <Notice>

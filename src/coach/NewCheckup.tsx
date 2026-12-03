@@ -19,16 +19,17 @@ const INSTRUMENTS = [
 ] as const
 
 /** The last choices made, so a daily check-up is one click. */
-const preferences = createStore<{ focus: Focus; instrument: Instrument }>('coach-preferences', {
+const preferences = createStore<{ focus: Focus; instrument: Instrument; video: boolean }>('coach-preferences', {
   focus: 'singing',
   instrument: 'guitar',
+  video: false,
 })
 
 type Stage = { kind: 'idle' } | { kind: 'recording'; startedAt: number } | { kind: 'analysing'; progress: number }
 
 /** Record or upload, say what it is, and get a report. */
 export function NewCheckup(props: { onDone: (report: Report) => void }) {
-  const { focus, instrument } = preferences.use()
+  const { focus, instrument, video } = preferences.use()
   const [note, setNote] = useState('')
   const [stage, setStage] = useState<Stage>({ kind: 'idle' })
   const [error, setError] = useState<string | null>(null)
@@ -55,7 +56,7 @@ export function NewCheckup(props: { onDone: (report: Report) => void }) {
   const record = async () => {
     setError(null)
     try {
-      recording.current = await startRecording()
+      recording.current = await startRecording({ video })
       setStage({ kind: 'recording', startedAt: Date.now() })
     } catch (failure) {
       setError(describeMicrophoneError(failure))
@@ -104,6 +105,8 @@ export function NewCheckup(props: { onDone: (report: Report) => void }) {
           </Notice>
         )}
 
+        {stage.kind === 'recording' && recording.current?.preview && <CameraPreview stream={recording.current.preview} />}
+
         {stage.kind === 'recording' && (
           <Row>
             <Button variant="danger" size="large" onClick={stop}>
@@ -122,12 +125,25 @@ export function NewCheckup(props: { onDone: (report: Report) => void }) {
         )}
 
         {stage.kind === 'idle' && (
+          <label className="row">
+            <input
+              type="checkbox"
+              checked={video}
+              onChange={(event) => preferences.update((p) => ({ ...p, video: event.target.checked }))}
+            />
+            <span>
+              Record video too <span className="muted small">— watch yourself back, and let Claude check your posture and hands. Frame your hands and upper body.</span>
+            </span>
+          </label>
+        )}
+
+        {stage.kind === 'idle' && (
           <Row>
             <Button variant="primary" size="large" onClick={record}>
-              ● Record now
+              ● Record {video ? 'video' : 'now'}
             </Button>
             <label className="button button--large">
-              Upload a recording
+              Upload audio or video
               <input
                 type="file"
                 accept="audio/*,video/*"
@@ -147,6 +163,15 @@ export function NewCheckup(props: { onDone: (report: Report) => void }) {
       </Stack>
     </Card>
   )
+}
+
+/** What the camera sees while recording, mirrored like a mirror would show it. */
+function CameraPreview({ stream }: { stream: MediaStream }) {
+  const element = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    if (element.current) element.current.srcObject = stream
+  }, [stream])
+  return <video ref={element} className="coach-preview" autoPlay muted playsInline />
 }
 
 function useElapsedSeconds(startedAt: number | null): number {

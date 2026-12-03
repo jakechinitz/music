@@ -1,12 +1,11 @@
 import { navigate } from '@/shared/router'
 import { Button, Card, Chip, Notice, Row, Stack } from '@/shared/ui'
-import { DrillCountdown } from './Countdown'
-import { findSkill, resourcesFor, type Curriculum, type Skill } from './curriculum'
-import { learnProgress, markSkill, recordPractice, skillState, startLearning, type SkillState } from './progress'
-import { ResourceList } from './ResourceList'
+import { findSkill, type Curriculum, type Skill } from './curriculum'
+import { learnProgress, markSkill, skillState, type SkillState } from './progress'
+import { SkillContent } from './SkillContent'
 
-const STATE_CHIP: Record<SkillState, { label: string; tone?: 'good' | 'instrument' }> = {
-  locked: { label: 'Locked' },
+export const STATE_CHIP: Record<SkillState, { label: string; tone?: 'good' | 'instrument' }> = {
+  later: { label: 'Later on the path' },
   available: { label: 'Ready to start' },
   learning: { label: 'Learning', tone: 'instrument' },
   mastered: { label: 'Mastered', tone: 'good' },
@@ -42,55 +41,22 @@ export function SkillPage({ curriculum, skill }: { curriculum: Curriculum; skill
           </Row>
           <p>{skill.summary}</p>
           <StatusActions skill={skill} state={state} />
-          {missing.length > 0 && state === 'locked' && (
+          {missing.length > 0 && state === 'later' && (
             <Notice>
-              Unlocks after: <SkillLinks instrument={instrument} skills={missing} />
+              This builds on <SkillLinks instrument={instrument} skills={missing} />. You can start it now; it will come
+              easier once {missing.length === 1 ? 'that is' : 'those are'} solid.
             </Notice>
           )}
         </Stack>
       </Card>
 
-      <Card title="What to learn">
-        <ol className="learn-list">
-          {skill.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
+      <Card>
+        <SkillContent skill={skill} timers />
       </Card>
-
-      <Card title="Lessons">
-        <ResourceList resources={resourcesFor(skill.id)} />
-      </Card>
-
-      <Card title="Drills">
-        <Stack>
-          {skill.drills.map((drill) => (
-            <div key={drill.id} className="learn-drill">
-              <Row spread>
-                <h3>
-                  {drill.title} <span className="muted">· {drill.minutes} min</span>
-                </h3>
-                <DrillCountdown
-                  minutes={drill.minutes}
-                  onDone={() => {
-                    recordPractice(drill.minutes)
-                    startLearning([skill.id])
-                  }}
-                />
-              </Row>
-              <p>{drill.how}</p>
-            </div>
-          ))}
-        </Stack>
-      </Card>
-
-      <Notice>
-        <strong>You've got it when:</strong> {skill.checkpoint}
-      </Notice>
 
       {unlocks.length > 0 && (
         <p className="muted small">
-          Mastering this unlocks: <SkillLinks instrument={instrument} skills={unlocks} />
+          Skills that build on this: <SkillLinks instrument={instrument} skills={unlocks} />
         </p>
       )}
     </Stack>
@@ -100,7 +66,7 @@ export function SkillPage({ curriculum, skill }: { curriculum: Curriculum; skill
 function StatusActions({ skill, state }: { skill: Skill; state: SkillState }) {
   return (
     <Row>
-      {state === 'available' && (
+      {(state === 'available' || state === 'later') && (
         <Button variant="primary" onClick={() => markSkill(skill.id, 'learning')}>
           Start learning
         </Button>
@@ -110,7 +76,7 @@ function StatusActions({ skill, state }: { skill: Skill; state: SkillState }) {
           I've got it — mark mastered
         </Button>
       )}
-      {(state === 'available' || state === 'locked') && (
+      {(state === 'available' || state === 'later') && (
         <Button onClick={() => markSkill(skill.id, 'mastered')}>I already know this</Button>
       )}
       {state === 'mastered' && <Button onClick={() => markSkill(skill.id, 'learning')}>Needs more work</Button>}

@@ -54,6 +54,35 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
 - **Effects never return a value from `useEffect` unless it is a cleanup function.** Write the
   body in braces; several browser methods (`scrollTo`, `play`) return promises.
 
+## The Claude app skills
+
+`skills/acoustic-guitar-coach/` and `skills/singing-coach/` are standalone skills for the Claude
+app that coach from an uploaded video. They share scripts and one reference file:
+
+```
+skills/
+  shared/scripts/        measure.py, flags.py, media.py, checkup.py, frames.py   ← edit these
+  shared/references/     voice-findings.md                                         ← and this
+  <skill>/SKILL.md, references/, scripts/skill_profile.py, evals/
+  <skill>/scripts/*.py and references/voice-findings.md   copies made by package.py — do not edit
+  package.py             copies shared files into each skill and builds <skill>.skill
+```
+
+Run `python skills/package.py` after any change under `skills/`, and commit the result.
+
+The scripts are a port of the app's Coach, so the two must be changed together:
+
+| In the app | In the skills |
+| --- | --- |
+| `src/coach/analysis/*.ts` | `shared/scripts/measure.py` (which also measures stall length, chords around stalls, phrases and vibrato) |
+| thresholds in `src/coach/findings.ts` | `shared/scripts/flags.py` |
+| advice text in `src/coach/findings.ts` | `acoustic-guitar-coach/references/sound-findings.md`, `shared/references/voice-findings.md` |
+| `src/coach/exportPack.ts` (the pack format) | `read_pack` in `shared/scripts/checkup.py` |
+| `src/learn/curriculum/guitar.ts` | `acoustic-guitar-coach/references/learning-path.md` |
+| `src/sing/exercises/`, `src/sing/resources.ts` | `singing-coach/references/exercises.md` |
+
+Each skill's test cases are in its `evals/` folder (not included in the `.skill` file).
+
 ## Checking audio features for real
 
 Chromium can play a WAV file as the microphone, which is how the live follower, the singing
@@ -75,12 +104,22 @@ to a WAV, drives the browser.
 **Add an effect** — create `src/audio/effects/<name>.ts` exporting an `EffectDefinition`
 (copy `tremolo.ts`, the smallest one), then add it to the list in `src/audio/effects/index.ts`.
 Its sliders, its place in the signal chain and the assistant's knowledge of it all come from
-that definition.
+that definition. An effect that needs sample-by-sample code gets a plain DSP class plus a thin
+`*.worklet.ts` wrapper in `src/audio/worklets/` (see `pitchCorrector.ts` and
+`correction.worklet.ts`), listed in that folder's `index.ts`.
 
 **Add an app section** — create a folder with a default-exported page component and add an
 entry to `src/app/sections.ts`.
 
-**Add a guitar or piano skill** — add an entry to `src/learn/curriculum/<instrument>.ts`.
+**Add a guitar or piano skill** — add an entry to `src/learn/curriculum/<instrument>.ts`, its videos
+to `videos.ts` and reading links to `resources.ts` in the same folder. For guitar, then run
+`UPDATE_SKILLS=1 npx vitest run src/learn` and `python skills/package.py` to update the Claude app skill.
+
+**Add a lesson video** — videos live in `src/learn/curriculum/videos.ts` (lessons), `src/coach/videos.ts`
+(Coach advice, keyed `guitar:`, `piano:` or `voice:` plus the finding id) and `src/sing/videos.ts`
+(singing topics). Only add a video you have confirmed exists: YouTube's oEmbed endpoint
+(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json`) returns its real
+title and channel. The skills' references carry the same videos in their **Watch** lists.
 
 **Add a singing exercise** — add a file under `src/sing/exercises/` and list it in that
 folder's `index.ts`.

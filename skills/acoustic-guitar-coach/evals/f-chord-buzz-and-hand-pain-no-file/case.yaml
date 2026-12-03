@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: f-chord-buzz-and-hand-pain-no-file
+expected_outcome: |
+  With no recording, a good reply answers from the form checklist: it takes the hand pain
+  seriously (rest, do not push through, see a professional if it persists) without diagnosing,
+  explains the usual causes of a buzzing F (finger flat and far from the fret, thumb too high,
+  squeezing instead of using arm weight), gives physical fixes and a short drill, offers an
+  easier stepping-stone version of the chord, invites a short video of the fretting hand with
+  filming instructions, and does not invent measurements or a scorecard.

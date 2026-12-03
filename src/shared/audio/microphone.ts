@@ -9,15 +9,25 @@ export interface InputDevice {
  * because it mangles music.
  */
 export function openMicrophone(deviceId?: string, channels: 1 | 2 = 1): Promise<MediaStream> {
+  return navigator.mediaDevices.getUserMedia({ audio: rawAudio(deviceId, channels) })
+}
+
+/** The same unprocessed audio together with the camera, for recording video of a performance. */
+export function openCameraAndMicrophone(): Promise<MediaStream> {
   return navigator.mediaDevices.getUserMedia({
-    audio: {
-      deviceId: deviceId ? { exact: deviceId } : undefined,
-      channelCount: channels,
-      echoCancellation: false,
-      noiseSuppression: false,
-      autoGainControl: false,
-    },
+    audio: rawAudio(),
+    video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },
   })
+}
+
+function rawAudio(deviceId?: string, channels: 1 | 2 = 1): MediaTrackConstraints {
+  return {
+    deviceId: deviceId ? { exact: deviceId } : undefined,
+    channelCount: channels,
+    echoCancellation: false,
+    noiseSuppression: false,
+    autoGainControl: false,
+  }
 }
 
 export function closeStream(stream: MediaStream | null) {
@@ -34,7 +44,7 @@ export async function listInputDevices(): Promise<InputDevice[]> {
 
 export function describeMicrophoneError(error: unknown): string {
   const name = error instanceof DOMException ? error.name : ''
-  if (name === 'NotAllowedError') return 'Microphone access was blocked. Allow it in the browser address bar and try again.'
+  if (name === 'NotAllowedError') return 'Microphone or camera access was blocked. Allow it in the browser address bar and try again.'
   if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'That audio input was not found. Is it plugged in?'
-  return `Could not open the microphone: ${error instanceof Error ? error.message : String(error)}`
+  return `Could not start audio: ${error instanceof Error ? error.message : String(error)}`
 }

@@ -1,15 +1,12 @@
-import { PitchDetector } from '@/shared/dsp/pitch'
-import { rms, SILENCE_RMS } from '@/shared/dsp/level'
 import { diatonicShift, type Key } from '@/shared/music/keys'
-import { hzToMidi, semitonesToRatio } from '@/shared/music/notes'
+import { semitonesToRatio } from '@/shared/music/notes'
+import { LeadTracker } from './leadTracker'
 import { PitchShifter } from './pitchShifter'
 
 /** Meaning of a voice's `steps` value that is not a scale interval. */
 export const VOICE_OFF = 0
 export const VOICE_DOUBLE = 100
 
-const ANALYSIS_FRAME = 2048
-const ANALYSIS_HOP = 512
 const DOUBLE_DETUNE_CENTS = 9
 
 export interface VoiceSetting {
@@ -24,18 +21,12 @@ export interface VoiceSetting {
  * same in the audio thread, in an offline export and in tests.
  */
 export class HarmonyVoices {
-  private readonly detector: PitchDetector
+  private readonly lead: LeadTracker
   private readonly shifters: PitchShifter[]
   private readonly ratios: number[]
-  private readonly history = new Float32Array(ANALYSIS_FRAME)
-  private sinceAnalysis = 0
-  private leadMidi: number | null = null
 
-  constructor(
-    private readonly sampleRate: number,
-    voiceCount: number,
-  ) {
-    this.detector = new PitchDetector(sampleRate, { frameSize: ANALYSIS_FRAME, minHz: 70, maxHz: 1000 })
+  constructor(sampleRate: number, voiceCount: number) {
+    this.lead = new LeadTracker(sampleRate)
     this.shifters = Array.from({ length: voiceCount }, () => new PitchShifter(sampleRate))
     this.ratios = new Array(voiceCount).fill(1)
   }
@@ -43,7 +34,9 @@ export class HarmonyVoices {
   /** Writes the sum of all harmony voices (without the lead) into `output`. */
   process(input: Float32Array, output: Float32Array, voices: VoiceSetting[], key: Key) {
     for (let i = 0; i < input.length; i++) {
-      this.listen(input[i])
+      if (this.lead.listen(input[i]) && this.lead.voiced) {
+        for (const shifter of this.shifters) shifter.tune(this.lead.periodSamples)
+      }
       let sum = 0
       for (let v = 0; v < this.shifters.length; v++) {
         const steps = voices[v]?.steps ?? VOICE_OFF
@@ -56,25 +49,10 @@ export class HarmonyVoices {
     }
   }
 
-  private listen(sample: number) {
-    this.history.copyWithin(0, 1)
-    this.history[ANALYSIS_FRAME - 1] = sample
-    if (++this.sinceAnalysis < ANALYSIS_HOP) return
-    this.sinceAnalysis = 0
-
-    if (rms(this.history) < SILENCE_RMS) return
-    const pitch = this.detector.detect(this.history)
-    // Between notes, keep harmonising the last clear one rather than guessing.
-    if (pitch && pitch.clarity > 0.75) {
-      this.leadMidi = hzToMidi(pitch.hz)
-      for (const shifter of this.shifters) shifter.tune(this.sampleRate / pitch.hz)
-    }
-  }
-
   private targetRatio(steps: number, key: Key): number {
     if (steps === VOICE_DOUBLE) return semitonesToRatio(DOUBLE_DETUNE_CENTS / 100)
-    if (this.leadMidi === null) return semitonesToRatio(fallbackSemitones(steps))
-    return semitonesToRatio(diatonicShift(this.leadMidi, key, steps))
+    if (this.lead.midi === null) return semitonesToRatio(fallbackSemitones(steps))
+    return semitonesToRatio(diatonicShift(this.lead.midi, key, steps))
   }
 }
 
