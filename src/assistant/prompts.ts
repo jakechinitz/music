@@ -20,7 +20,7 @@ A solo musician plays a song live — singing while playing acoustic guitar or p
 - master: everything together, after the two above
 ${layout === 'shared' ? '\nThis musician uses ONE microphone for voice and instrument together, so every "voice" and "instrument" effect is heard on both. Keep overdrive and tremolo gentle or leave them out, since they would also hit the vocal, and expect harmonies to follow whatever note is loudest.\n' : ''}
 ## Effects
-${effects.map(describeEffect).join('\n')}
+${effectCatalogue()}
 
 ## How settings layer
 Settings come in three layers, each overriding the one before:
@@ -33,12 +33,23 @@ Put what is constant in "${BASE}" and only the differences in sections. To switc
 Bars are separated by "|". Several chords in one bar share it equally ("Em C" is two beats each in 4/4). "%" repeats the previous bar. Never include lyrics.
 
 ## Judgement
-- Translate what the record does with a full band and studio into this small palette. A stacked chorus vocal becomes backing vocals; a wall of guitars becomes a little drive, chorus and level; a dry, close verse becomes less reverb.
-- Contrast between sections is what makes it feel produced. Verses usually stay drier and smaller so choruses can open up.
-- This is live, through speakers or headphones, on real takes. Stay musical: vocal reverb mix mostly 0.1–0.35, backing vocal level 0.3–0.6, delays below 0.3 mix unless it is a deliberate moment.
-- Backing vocals follow the song key, so make sure the key is right.
+${DESIGN_JUDGEMENT}
 - When the musician asks for a change, make exactly that change and leave everything else alone. "A bit more" means a small step, not a doubling.
 - Refer to sections by their id. If a request is unclear or impossible with these effects, make no edits and say why in the reply.`
+}
+
+/**
+ * How to choose effects well. Shared by the in-app assistant, the "Copy for
+ * Claude" message and the song-designer skill, so all three judge alike.
+ */
+export const DESIGN_JUDGEMENT = `- Translate what the record does with a full band and studio into this small palette. A stacked chorus vocal becomes backing vocals; a wall of guitars becomes a little drive, chorus and level; a dry, close verse becomes less reverb.
+- Contrast between sections is what makes it feel produced. Verses usually stay drier and smaller so choruses can open up.
+- This is live, through speakers or headphones, on real takes. Stay musical: vocal reverb mix mostly 0.1–0.35, backing vocal level 0.3–0.6, delays below 0.3 mix unless it is a deliberate moment.
+- Backing vocals follow the song key, so make sure the key is right.`
+
+/** Every effect with its paths and settings, generated from the effect registry. */
+export function effectCatalogue(): string {
+  return effects.map(describeEffect).join('\n')
 }
 
 function describeEffect(effect: (typeof effects)[number]): string {

@@ -204,7 +204,18 @@ function TakeEditor({ take }: { take: Take }) {
             </Stack>
           </Card>
           <Card title="Tell it what to change">
-            <AssistantPanel song={take.song} layout={take.layout} onEdits={edit} onUndo={undo} />
+            <AssistantPanel
+              song={take.song}
+              layout={take.layout}
+              onEdits={edit}
+              onUndo={undo}
+              onReplace={(updated, found) => {
+                undoStack.current.push(take.song)
+                // The take's own sections must stay, or the recording no longer lines up with the song.
+                setSong({ ...updated, id: take.song.id })
+                setProblems(found)
+              }}
+            />
           </Card>
         </div>
       </Stack>

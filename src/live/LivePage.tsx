@@ -160,7 +160,16 @@ function SongWorkspace({ song }: { song: Song }) {
             </Stack>
           </Card>
           <Card title="Tell it what you want">
-            <AssistantPanel song={song} layout={layout} onEdits={applyEdits} onUndo={() => undo(song.id)} />
+            <AssistantPanel
+              song={song}
+              layout={layout}
+              onEdits={applyEdits}
+              onUndo={() => undo(song.id)}
+              onReplace={(updated, found) => {
+                saveSong(updated)
+                setProblems(found)
+              }}
+            />
           </Card>
         </div>
       )}

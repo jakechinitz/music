@@ -62,7 +62,8 @@ export function redesignSong(song: Song, layout: RackLayout): Promise<Proposal> 
   )
 }
 
-function draftInstruction(request: DraftRequest): string {
+/** The request to set up a new song, in the musician's words. Also used for the "Copy for Claude" message. */
+export function draftInstruction(request: DraftRequest): string {
   const lines = [
     `Set up "${request.title}"${request.artist ? ` by ${request.artist}` : ''} for me to perform solo, singing and playing ${request.instrument}.`,
     'Recall the studio recording as precisely as you can: its key, tempo, the order and length of its sections, the chords, and how each section is produced. Then design the effects so my solo performance carries that production.',

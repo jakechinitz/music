@@ -4,6 +4,7 @@ import { navigate } from '@/shared/router'
 import { Button, Notice, Row, Stack } from '@/shared/ui'
 import { describeEdit, type SongEdit } from '@/song/edits'
 import type { Song } from '@/song/types'
+import { ChatHandoff } from './ChatHandoff'
 import { useDictation } from './dictation'
 import { assistantSettings, isAssistantReady } from './providers'
 import { reviseSong } from './songAssistant'
@@ -35,6 +36,8 @@ export function AssistantPanel(props: {
   /** Applies edits and returns any that were rejected, in plain words. */
   onEdits: (edits: SongEdit[]) => string[]
   onUndo: () => void
+  /** Replaces the whole song, for a song file brought back from a Claude chat. */
+  onReplace: (song: Song, problems: string[]) => void
 }) {
   const { song, layout, onEdits, onUndo } = props
   const settings = assistantSettings.use()
@@ -54,14 +57,23 @@ export function AssistantPanel(props: {
     log.current?.scrollTo({ top: log.current.scrollHeight })
   }, [turns, busy])
 
+  const chatRoute = <ChatHandoff song={song} onImport={props.onReplace} />
+
   if (!isAssistantReady(settings)) {
     return (
-      <Notice>
-        Add an API key to describe changes in your own words — “more reverb in the last chorus”, “harmonies on the bridge”.{' '}
-        <Button size="small" onClick={() => navigate('settings')}>
-          Open Settings
-        </Button>
-      </Notice>
+      <Stack tight>
+        <p className="muted small">
+          Describe what you want in a Claude chat — the app writes the message for you, and you paste the answer back.
+        </p>
+        {chatRoute}
+        <p className="muted small">
+          Or add an API key in{' '}
+          <Button size="small" variant="ghost" onClick={() => navigate('settings')}>
+            Settings
+          </Button>{' '}
+          to chat right here.
+        </p>
+      </Stack>
     )
   }
 
@@ -124,6 +136,11 @@ export function AssistantPanel(props: {
       </div>
 
       {error && <Notice tone="bad">{error}</Notice>}
+
+      <details className="assistant__chat-route">
+        <summary>Or use a Claude chat instead (no API cost)</summary>
+        {chatRoute}
+      </details>
 
       <form
         className="assistant__form"
