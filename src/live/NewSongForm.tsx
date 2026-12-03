@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ChatHandoff } from '@/assistant/ChatHandoff'
 import { assistantSettings, isAssistantReady } from '@/assistant/providers'
 import { draftSong } from '@/assistant/songAssistant'
 import type { RackLayout } from '@/audio/rack'
@@ -110,10 +111,21 @@ export function NewSongForm(props: { layout: RackLayout; onCreate: (song: Song, 
             Load the demo song
           </Button>
         </Row>
+        <details className="new-song__chat" open={!isAssistantReady(settings)}>
+          <summary>Set it up in a Claude chat instead — free with your Claude plan</summary>
+          <p className="muted small">
+            Fill in the title (and artist) above, copy the message into a Claude chat, then paste Claude's reply here.
+          </p>
+          <ChatHandoff
+            newSong={() => ({ title: title.trim() || '(song title)', artist, instrument, chartText, notes, recording: picked && picked.title === title ? picked : undefined })}
+            onImport={(song, problems) => props.onCreate(song, problems.length ? `Imported. Not applied: ${problems.join(' ')}` : undefined)}
+          />
+        </details>
+
         {!isAssistantReady(settings) && (
           <p className="muted small">
-            With an API key in Settings, Claude can recall a song's structure, chords and studio production from its name.
-            Without one, paste a chart and you get a sensible first pass you can edit by hand.
+            “Set it up with Claude” here needs an API key in Settings. The Claude chat route above does the same for free;
+            or paste a chart and you get a sensible first pass you can edit by hand.
           </p>
         )}
       </Stack>

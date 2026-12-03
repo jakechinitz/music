@@ -57,7 +57,10 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
 ## The Claude app skills
 
 `skills/acoustic-guitar-coach/` and `skills/singing-coach/` are standalone skills for the Claude
-app that coach from an uploaded video. They share scripts and one reference file:
+app that coach from an uploaded video. `skills/song-designer/` sets up and edits songs for the live
+tool; its `references/song-file.md` is generated from `src/assistant/handoffMessage.ts` (run
+`UPDATE_SKILLS=1 npx vitest run src/assistant` after changing effects or the song file format).
+The coaching skills share scripts and one reference file:
 
 ```
 skills/

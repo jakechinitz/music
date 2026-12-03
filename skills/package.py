@@ -23,7 +23,9 @@ EXCLUDED_DIRS = {"evals", "__pycache__"}
 
 def main() -> None:
     for skill in sorted(path.parent for path in ROOT.glob("*/SKILL.md")):
-        for shared_file in (file for file in SHARED.rglob("*") if file.is_file() and "__pycache__" not in file.parts):
+        # Only the coaching skills use the shared check-up scripts; they mark this with a profile.
+        uses_shared = (skill / "scripts" / "skill_profile.py").exists()
+        for shared_file in (file for file in SHARED.rglob("*") if uses_shared and file.is_file() and "__pycache__" not in file.parts):
             copy = skill / shared_file.relative_to(SHARED)
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(shared_file, copy)

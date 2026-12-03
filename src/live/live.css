@@ -76,3 +76,9 @@
   font-weight: 500;
   font-size: 0.8rem;
 }
+
+.new-song__chat summary {
+  cursor: pointer;
+  color: var(--accent);
+  margin-bottom: 8px;
+}

@@ -41,11 +41,12 @@ chord chart and you get a sensible first pass you can edit with sliders.
 
 ## Coaching in the Claude app, without an API key
 
-Two skills for the Claude app are in `skills/`:
+Three skills for the Claude app are in `skills/`:
 
 | File | What it coaches |
 | --- | --- |
 | `skills/acoustic-guitar-coach.skill` | Guitar playing: timing, stalls at chord changes (with a guess at which chords), tempo drift, tuning, and posture, fretting hand, strumming hand and pick grip from the video |
+| `skills/song-designer.skill` | Setting up and editing songs for the live tool: say "set up Fast Car for my live tool" or upload a song file and ask for changes, and import the file it gives back |
 | `skills/singing-coach.skill` | Singing: pitch tendencies, scooping, sagging phrase ends, wobble and vibrato, phrase length, range used, and posture, breathing, chin, jaw and tension from the video |
 
 Install each one in the Claude app (Settings → Capabilities → Skills → upload, with code execution switched
@@ -58,6 +59,15 @@ Claude app** on any Coach check-up here: that downloads a small zip of the measu
 both skills read directly.
 
 The skills' sources are in `skills/<name>/`; `python skills/package.py` rebuilds the `.skill` files.
+
+### Using a Claude chat instead of an API key
+
+Anything the in-app assistant does can be done in a Claude chat at no extra cost. On the Live page (and in Studio
+and the new-song form) press **Copy for Claude**, paste the message into any Claude chat, then paste Claude's whole
+reply back into the app and press **Apply**. The message carries everything Claude needs: your song, the file
+format and the list of effects. With the song-designer skill installed you can skip the copy step and just ask.
+
+Songs travel as plain `.song.json` files, so you can also download a song, edit it anywhere, and import it again.
 
 ## How Live works
 
