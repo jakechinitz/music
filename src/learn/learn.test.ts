@@ -1,19 +1,33 @@
 import { describe, expect, it } from 'vitest'
+import { parseChord } from '@/shared/music/chords'
+import type { AssignedDrill } from '@/shared/practice/assignments'
+import { briefFor } from './checks'
+import { parseNotes } from './checks/hearing'
 import { curricula, findSkill, type Curriculum } from './curriculum'
-import { buildDailyPractice } from './practice'
+import { afterTest, rungs, startPlacement, type Experience } from './placement'
+import { buildDailyPractice, buildReviewPractice } from './practice'
 import {
+  checkKey,
   dayNumber,
   isPractised,
+  isProven,
   practiceCalendar,
   shiftDay,
   skillState,
   streak,
   upNext,
+  withCheckResult,
+  withMissingReviews,
+  withPlacement,
   withPractice,
+  withReview,
+  withSkill,
   withStatus,
+  type LearnProgress,
   type PracticeDays,
   type SkillStatuses,
 } from './progress'
+import { addDays, afterReview, dueSkills, firstReview, INTERVALS, KNOWN_STEP } from './review'
 import { buildSession, isRest, workMinutes, type SessionPlan } from './session'
 import { newTimer, pauseTimer, startTimer, timeLeft } from './timer'
 import { tempoFromTaps } from './tools/metronome'
@@ -85,41 +99,234 @@ describe('practice days', () => {
 describe('daily practice', () => {
   const day = '2026-03-12'
   const total = (items: { minutes: number }[]) => items.reduce((sum, item) => sum + item.minutes, 0)
+  const assigned: AssignedDrill = {
+    id: 'guitar:hesitations',
+    area: 'guitar',
+    title: 'Changes without stopping',
+    minutes: 3,
+    steps: ['Strum G for a bar.', 'Change to C without the hand stopping.'],
+    goal: 'Eight changes with no gap.',
+    problem: 'Your beat stalls at chord changes',
+    since: '2026-03-10',
+    recurring: false,
+    practisedOn: [],
+  }
 
   it('starts a complete beginner on the first skill for exactly five minutes', () => {
     const items = buildDailyPractice(guitar, {}, day)
     expect(total(items)).toBe(5)
-    expect(new Set(items.map((item) => item.skill.id))).toEqual(new Set(['g-setup']))
+    expect(new Set(items.map((item) => item.skillId))).toEqual(new Set(['g-setup']))
   })
 
-  it('reviews one mastered skill and drills the skills being learned', () => {
+  it('opens with the review that is most overdue, then drills the skills being learned', () => {
     const statuses: SkillStatuses = {
       'g-setup': 'mastered',
       'g-fretting': 'mastered',
       'g-first-chords': 'learning',
       'g-strumming-basics': 'learning',
     }
-    const items = buildDailyPractice(guitar, statuses, day)
+    const items = buildDailyPractice(guitar, statuses, day, { due: [skill('g-fretting'), skill('g-setup')] })
     const [review, ...drills] = items
     expect(total(items)).toBe(5)
-    expect(review).toMatchObject({ review: true, minutes: 1 })
-    expect(statuses[review.skill.id]).toBe('mastered')
-    expect(new Set(drills.map((item) => item.skill.id))).toEqual(new Set(['g-first-chords', 'g-strumming-basics']))
-    expect(new Set(items.map((item) => item.drill.id)).size).toBe(items.length)
+    expect(review).toMatchObject({ kind: 'review', skillId: 'g-fretting', minutes: 1 })
+    expect(new Set(drills.map((item) => item.skillId))).toEqual(new Set(['g-first-chords', 'g-strumming-basics']))
+    expect(new Set(items.map((item) => item.key)).size).toBe(items.length)
+  })
+
+  it('spends no time on review when nothing is due', () => {
+    const statuses: SkillStatuses = { 'g-setup': 'mastered', 'g-fretting': 'learning' }
+    const items = buildDailyPractice(guitar, statuses, day)
+    expect(items.every((item) => item.kind === 'drill')).toBe(true)
+  })
+
+  it('gives two minutes to the drill the coach set, after the review and before new material', () => {
+    const statuses: SkillStatuses = { 'g-setup': 'mastered', 'g-fretting': 'learning' }
+    const items = buildDailyPractice(guitar, statuses, day, { due: [skill('g-setup')], assigned })
+    expect(items.map((item) => item.kind).slice(0, 3)).toEqual(['review', 'coach', 'drill'])
+    expect(items[1]).toMatchObject({ minutes: 2, from: assigned.problem, assignedId: assigned.id })
+    expect(items[1].how).toContain('1. Strum G for a bar.')
+    expect(items[1].how).toContain('Eight changes with no gap.')
+    expect(total(items)).toBe(5)
   })
 
   it('is the same all day and different the next day', () => {
     const statuses: SkillStatuses = { 'g-setup': 'mastered', 'g-fretting': 'learning' }
-    const ids = (d: string) => buildDailyPractice(guitar, statuses, d).map((item) => item.drill.id)
+    const ids = (d: string) => buildDailyPractice(guitar, statuses, d).map((item) => item.key)
     expect(ids(day)).toEqual(ids(day))
     expect(ids(day)).not.toEqual(ids(shiftDay(day, 1)))
   })
 
-  it('still fills five minutes when everything is mastered', () => {
+  it('still fills five minutes when everything is mastered, with what is due first', () => {
     const everything = Object.fromEntries(piano.skills.map((s) => [s.id, 'mastered' as const]))
-    const items = buildDailyPractice(piano, everything, day)
+    const due = [findSkill(piano, 'p-pedal')!]
+    const items = buildDailyPractice(piano, everything, day, { due })
     expect(total(items)).toBe(5)
-    expect(items.every((item) => item.review)).toBe(true)
+    expect(items.every((item) => item.kind === 'review')).toBe(true)
+    expect(items[0].skillId).toBe('p-pedal')
+  })
+
+  it('can clear a backlog of reviews, a minute each', () => {
+    const due = guitar.skills.slice(0, 12)
+    const items = buildReviewPractice(due, day)
+    expect(items).toHaveLength(10)
+    expect(items.every((item) => item.kind === 'review' && item.minutes === 1)).toBe(true)
+  })
+})
+
+describe('spaced review', () => {
+  const today = '2026-03-12'
+  const fresh: LearnProgress = { instrument: 'guitar', skills: {}, days: {}, reviews: {}, checks: {} }
+
+  it('brings a newly mastered skill back the next day, then after longer and longer gaps', () => {
+    let state = firstReview(today)
+    expect(state.due).toBe('2026-03-13')
+    const gaps = [3, 7, 14, 30, 60, 120, 120].map((expected) => {
+      state = afterReview(state, 'solid', today)
+      return [state.due, addDays(today, expected)]
+    })
+    for (const [due, expected] of gaps) expect(due).toBe(expected)
+  })
+
+  it('brings a shaky skill back sooner', () => {
+    const settled = { step: 4, due: today, credit: 0 }
+    expect(afterReview(settled, 'shaky', today)).toMatchObject({ step: 2, due: addDays(today, INTERVALS[2]) })
+    expect(afterReview({ ...settled, step: 1 }, 'shaky', today).step).toBe(0)
+  })
+
+  it('lists what is due, the longest overdue first', () => {
+    const reviews = {
+      'g-setup': { step: 0, due: '2026-03-10', credit: 0 },
+      'g-fretting': { step: 0, due: '2026-03-05', credit: 0 },
+      'g-first-chords': { step: 0, due: '2026-03-20', credit: 0 },
+    }
+    expect(dueSkills(guitar, reviews, today).map((s) => s.id)).toEqual(['g-fretting', 'g-setup'])
+  })
+
+  it('schedules a review when a skill is mastered and drops it when the skill is not', () => {
+    const mastered = withSkill(fresh, 'g-setup', 'mastered', today)
+    expect(mastered.reviews['g-setup']).toMatchObject({ step: 0, due: '2026-03-13' })
+    expect(withSkill(mastered, 'g-setup', 'learning', today).reviews['g-setup']).toBeUndefined()
+    // A skill the player arrived with is not checked again so soon.
+    expect(withSkill(fresh, 'g-setup', 'mastered', today, true).reviews['g-setup'].step).toBe(KNOWN_STEP)
+  })
+
+  it('counts a solid review as part of a review of what the skill is built on', () => {
+    let progress = fresh
+    for (const id of ['g-setup', 'g-fretting', 'g-first-chords']) progress = withSkill(progress, id, 'mastered', today, true)
+    const before = progress.reviews
+
+    const once = withReview(progress, 'g-first-chords', 'solid', today)
+    expect(once.reviews['g-fretting']).toMatchObject({ credit: 0.5, step: before['g-fretting'].step })
+    expect(once.reviews['g-setup'].credit).toBe(0.25)
+
+    // A second good review makes a whole one for the direct prerequisite.
+    const twice = withReview(once, 'g-first-chords', 'solid', today)
+    expect(twice.reviews['g-fretting']).toMatchObject({ credit: 0, step: before['g-fretting'].step + 1 })
+  })
+
+  it('sends a lost skill back to being learned', () => {
+    const mastered = withSkill(fresh, 'g-setup', 'mastered', today)
+    const lost = withReview(mastered, 'g-setup', 'lost', today)
+    expect(lost.skills['g-setup']).toBe('learning')
+    expect(lost.reviews['g-setup']).toBeUndefined()
+  })
+
+  it('gives a review date to skills mastered before reviews existed', () => {
+    const old = { ...fresh, skills: { 'g-setup': 'mastered', 'g-fretting': 'learning' } as SkillStatuses }
+    const migrated = withMissingReviews(old, today)
+    expect(Object.keys(migrated.reviews)).toEqual(['g-setup'])
+    expect(migrated.reviews['g-setup'].due > today).toBe(true)
+  })
+})
+
+describe('measured tests and mastery', () => {
+  const today = '2026-03-12'
+  const fresh: LearnProgress = { instrument: 'guitar', skills: {}, days: {}, reviews: {}, checks: {} }
+  const changes = skill('g-chord-changes')
+
+  it('masters a skill only when every one of its tests has been passed', () => {
+    let progress = fresh
+    changes.checks!.slice(0, -1).forEach((_, part) => {
+      progress = withCheckResult(progress, changes, part, true, '31 changes', today)
+    })
+    expect(progress.skills[changes.id]).toBe('learning')
+    expect(isProven(changes, progress.checks)).toBe(false)
+
+    progress = withCheckResult(progress, changes, changes.checks!.length - 1, true, '8 of 8', today)
+    expect(progress.skills[changes.id]).toBe('mastered')
+    expect(isProven(changes, progress.checks)).toBe(true)
+    expect(progress.reviews[changes.id]).toBeDefined()
+  })
+
+  it('keeps an earlier pass when a later try misses', () => {
+    const passed = withCheckResult(fresh, changes, 0, true, '31 changes', '2026-03-01')
+    const missed = withCheckResult(passed, changes, 0, false, '24 changes', today)
+    expect(missed.checks[checkKey(changes.id, 0)]).toEqual({ passedOn: '2026-03-01', triedOn: today, result: '24 changes' })
+  })
+
+  it('counts passing a test as the review when the skill is due', () => {
+    const setup = skill('g-setup')
+    const due = { ...withSkill(fresh, setup.id, 'mastered', '2026-03-01'), checks: {} }
+    const after = withCheckResult(due, setup, 0, true, 'dead on', today)
+    expect(after.reviews[setup.id]).toMatchObject({ step: 1, due: addDays(today, INTERVALS[1]) })
+  })
+
+  it('every test in both curricula can be explained to the player', () => {
+    for (const curriculum of [guitar, piano]) {
+      for (const check of curriculum.skills.flatMap((s) => s.checks ?? [])) {
+        const brief = briefFor(check)
+        expect(brief.title.length).toBeGreaterThan(3)
+        expect(brief.seconds).toBeGreaterThan(5)
+        expect(brief.seconds).toBeLessThanOrEqual(75)
+        if (check.kind === 'changes' || check.kind === 'progression') {
+          for (const chord of check.chords) expect(parseChord(chord), chord).not.toBeNull()
+        }
+        if (check.kind === 'notes') expect(parseNotes(check.notes)).toHaveLength(check.notes.split(' ').length)
+      }
+    }
+  })
+})
+
+describe('placement', () => {
+  const ladder = rungs(guitar).map((s) => s.id)
+
+  /** Runs a placement for someone who can pass every rung below `level`. */
+  function place(level: number, experience: Experience) {
+    let placement = startPlacement(guitar, experience)
+    let tests = 0
+    while (placement.next) {
+      placement = afterTest(placement, guitar, ladder.indexOf(placement.next) < level)
+      tests++
+    }
+    return { placement, tests }
+  }
+
+  it('finds the level from any starting point in a handful of tests', () => {
+    for (const experience of ['new', 'some', 'comfortable'] as const) {
+      for (let level = 0; level <= ladder.length; level++) {
+        const { placement, tests } = place(level, experience)
+        const highest = Math.max(-1, ...placement.passed.map((id) => ladder.indexOf(id)))
+        // The top rung reached is the level itself, or one below when the search skipped over it.
+        expect(level - 1 - highest, `${experience} at ${level}`).toBeLessThanOrEqual(1)
+        expect(highest).toBeLessThan(level)
+        expect(tests).toBeLessThanOrEqual(9)
+      }
+    }
+  })
+
+  it('starts higher for someone who already plays', () => {
+    expect(ladder.indexOf(startPlacement(guitar, 'new').next!)).toBe(0)
+    expect(ladder.indexOf(startPlacement(guitar, 'comfortable').next!)).toBeGreaterThan(ladder.length / 2)
+  })
+
+  it('marks a passed skill and everything under it as known, with reviews spread out', () => {
+    const fresh: LearnProgress = { instrument: 'guitar', skills: {}, days: {}, reviews: {}, checks: {} }
+    const placed = withPlacement(fresh, guitar, ['g-chord-changes'], '2026-03-12')
+    const known = ['g-setup', 'g-fretting', 'g-first-chords', 'g-strumming-basics', 'g-chord-changes']
+    expect(Object.keys(placed.skills).sort()).toEqual([...known].sort())
+    expect(known.every((id) => placed.skills[id] === 'mastered')).toBe(true)
+    expect(new Set(known.map((id) => placed.reviews[id].due)).size).toBeGreaterThan(1)
+    expect(skillState(skill('g-more-open-chords'), placed.skills)).toBe('available')
   })
 })
 

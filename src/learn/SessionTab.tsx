@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { formatMinutes } from '@/shared/format'
+import { dayKey, formatMinutes } from '@/shared/format'
 import { Button, Card, Chip, Field, Row, Select, Stack } from '@/shared/ui'
 import { curricula, instruments } from './curriculum'
 import { chooseInstrument, learnProgress } from './progress'
+import { dueSkills } from './review'
 import {
   buildSession,
   isRest,
@@ -27,7 +28,8 @@ function SessionBuilder() {
   const progress = learnProgress.use()
   const [minutes, setMinutes] = useState<number>(SESSION_PRESETS[0].minutes)
   const curriculum = curricula[progress.instrument]
-  const plan = useMemo(() => buildSession(curriculum, progress.skills, minutes), [curriculum, progress.skills, minutes])
+  const due = useMemo(() => dueSkills(curriculum, progress.reviews, dayKey()), [curriculum, progress.reviews])
+  const plan = useMemo(() => buildSession(curriculum, progress.skills, minutes, due), [curriculum, progress.skills, minutes, due])
 
   const start = () => {
     const run = beginRun(plan)

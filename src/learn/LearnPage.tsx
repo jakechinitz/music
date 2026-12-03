@@ -4,6 +4,7 @@ import { Chip, Tabs } from '@/shared/ui'
 import { Page } from '@/shared/ui/Page'
 import { curricula, findSkill, instruments, isInstrument } from './curriculum'
 import { InstrumentTab } from './InstrumentTab'
+import { PlacementPage } from './PlacementPage'
 import { PracticeTab } from './PracticeTab'
 import { learnProgress, streak } from './progress'
 import { SessionTab } from './SessionTab'
@@ -25,6 +26,7 @@ type TabId = (typeof TABS)[number]['value']
  *   #/learn/guitar | piano             the skill tree
  *   #/learn/guitar/all                 every lesson on one page
  *   #/learn/guitar/skill/<skill id>    one skill
+ *   #/learn/guitar/placement           tests that find where to start
  *   #/learn/practice | session | tools
  */
 export default function LearnPage({ path }: { path: string[] }) {
@@ -35,7 +37,7 @@ export default function LearnPage({ path }: { path: string[] }) {
   return (
     <Page
       title="Learn"
-      subtitle="Guitar and piano from zero: a skill tree, five minutes a day, and long sessions when you want to push."
+      subtitle="Guitar and piano from zero: a skill tree with tests you play to pass, five minutes a day, and long sessions when you want to push."
       actions={days > 0 && <Chip tone="good">{days}-day streak</Chip>}
     >
       <div className="stack">
@@ -57,5 +59,6 @@ function TabContent({ tab, path }: { tab: TabId; path: string[] }) {
   const curriculum = curricula[tab]
   const skill = path[1] === 'skill' ? findSkill(curriculum, path[2] ?? '') : undefined
   if (skill) return <SkillPage curriculum={curriculum} skill={skill} />
+  if (path[1] === 'placement') return <PlacementPage key={tab} curriculum={curriculum} />
   return <InstrumentTab curriculum={curriculum} view={path[1] === 'all' ? 'all' : 'tree'} />
 }

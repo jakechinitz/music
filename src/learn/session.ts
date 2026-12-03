@@ -1,4 +1,4 @@
-import { learningOrder, type Curriculum, type Instrument, type Skill } from './curriculum'
+import { learningOrder, type Curriculum, type Drill, type Instrument, type Skill } from './curriculum'
 import { type SkillStatuses } from './progress'
 
 /**
@@ -57,6 +57,8 @@ const MEAL_AFTER = 210
 const HANDS_OFF_MINUTES = 10
 /** A new skill is only started if at least this much drilling can follow its lesson. */
 const MIN_DRILL_TIME = 10
+/** Reviews that are due take the start of a session, but not so many that nothing new gets learned. */
+const MOST_DUE_REVIEWS = 4
 
 /**
  * Minutes of playing before a block away from the instrument is scheduled.
@@ -65,11 +67,17 @@ const MIN_DRILL_TIME = 10
  */
 const HANDS_ON_LIMIT: Record<Instrument, number> = { guitar: 40, piano: 80 }
 
-export function buildSession(curriculum: Curriculum, statuses: SkillStatuses, requestedMinutes: number): SessionPlan {
+/** `due` are mastered skills whose review has come round; they are revisited before anything new is started. */
+export function buildSession(
+  curriculum: Curriculum,
+  statuses: SkillStatuses,
+  requestedMinutes: number,
+  due: Skill[] = [],
+): SessionPlan {
   const totalMinutes = Math.round(Math.min(MAX_SESSION_MINUTES, Math.max(MIN_SESSION_MINUTES, requestedMinutes)))
   const { instrument } = curriculum
   const blocks: SessionBlock[] = []
-  let work = workItems(curriculum, statuses)
+  let work = workItems(curriculum, statuses, due)
   const handsOff = handsOffBlocks(instrument)
 
   let wrapUpMinutes = totalMinutes >= 90 ? 10 : 5
@@ -177,7 +185,7 @@ function rest(kind: 'break' | 'meal', title: string, minutes: number, detail: st
  * consolidation pass after every second skill and time to simply play after
  * every third. When the curriculum runs out it carries on with review.
  */
-function* workItems(curriculum: Curriculum, statuses: SkillStatuses): Generator<SessionBlock, never> {
+function* workItems(curriculum: Curriculum, statuses: SkillStatuses, due: Skill[]): Generator<SessionBlock, never> {
   const { instrument } = curriculum
   const order = learningOrder(curriculum)
   const known = order.filter((skill) => statuses[skill.id] === 'mastered')
@@ -185,6 +193,9 @@ function* workItems(curriculum: Curriculum, statuses: SkillStatuses): Generator<
   const notStarted = order.filter((skill) => !statuses[skill.id])
 
   yield warmUp(instrument, known)
+
+  // Old skills that are due come first, while attention is fresh; they also make a second warm-up.
+  for (const skill of due.slice(0, MOST_DUE_REVIEWS)) yield reviewBlock(skill, skill.drills[0])
 
   const covered: Skill[] = []
   for (const skill of [...inProgress, ...notStarted]) {
@@ -212,7 +223,8 @@ function* workItems(curriculum: Curriculum, statuses: SkillStatuses): Generator<
     if (covered.length % 3 === 0) yield freePlay(12, instrument)
   }
 
-  return yield* reviewItems([...known, ...covered], instrument)
+  const notDue = known.filter((skill) => !due.includes(skill))
+  return yield* reviewItems([...due.slice(MOST_DUE_REVIEWS), ...notDue, ...covered], instrument)
 }
 
 /** An endless cycle through the drills of the given skills, with time to simply play mixed in. */
@@ -220,15 +232,19 @@ function* reviewItems(skills: Skill[], instrument: Instrument): Generator<Sessio
   for (let round = 0; ; round++) {
     const skill = skills[round % skills.length]
     const drill = skill.drills[Math.floor(round / skills.length) % skill.drills.length]
-    yield {
-      kind: 'review',
-      title: drill.title,
-      minutes: sessionDrillMinutes(drill.minutes),
-      detail: drill.how,
-      skillId: skill.id,
-      handsOn: true,
-    }
+    yield reviewBlock(skill, drill)
     if (round % 3 === 2) yield freePlay(12, instrument)
+  }
+}
+
+function reviewBlock(skill: Skill, drill: Drill): SessionBlock {
+  return {
+    kind: 'review',
+    title: drill.title,
+    minutes: sessionDrillMinutes(drill.minutes),
+    detail: drill.how,
+    skillId: skill.id,
+    handsOn: true,
   }
 }
 

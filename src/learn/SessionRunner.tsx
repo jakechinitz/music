@@ -1,8 +1,10 @@
-import { formatClock, formatMinutes } from '@/shared/format'
+import { useState } from 'react'
+import { dayKey, formatClock, formatMinutes } from '@/shared/format'
 import { Button, Card, Chip, Notice, Progress, Row, Stack } from '@/shared/ui'
 import { chime, useCountdown } from './Countdown'
 import { curricula, findSkill, resourcesFor, type Curriculum } from './curriculum'
-import { learnProgress, markSkill, recordPractice, startLearning } from './progress'
+import { learnProgress, markSkill, recordPractice, recordReview, startLearning } from './progress'
+import { RecallButtons } from './RecallButtons'
 import { ResourceList } from './ResourceList'
 import { isRest, type SessionBlock } from './session'
 import { blockKindLabel, SessionBlockList } from './SessionBlockList'
@@ -17,6 +19,11 @@ export function SessionRunner({ run }: { run: SessionRun }) {
   const curriculum = curricula[run.plan.instrument]
   const block = currentBlock(run)
   const save = (next: SessionRun | null) => sessionRun.set({ run: next })
+  const { reviews } = learnProgress.use()
+  /** Index of a review block that has been played and is waiting to be rated. */
+  const [rating, setRating] = useState<number | null>(null)
+  const review = block?.kind === 'review' && block.skillId ? reviews[block.skillId] : undefined
+  const reviewDue = Boolean(review && review.due <= dayKey())
 
   /** Moves to the next block, logging the current one only if it was actually done. */
   const advance = (completed: boolean) => {
@@ -25,11 +32,14 @@ export function SessionRunner({ run }: { run: SessionRun }) {
     save(goToBlock(run, run.index + 1, Date.now()))
   }
 
+  /** A review that was due is rated before moving on, which sets when it comes back. */
+  const complete = () => (reviewDue ? setRating(run.index) : advance(true))
+
   const left = useCountdown(run.timer, () => {
     const expiredAgo = Date.now() - (run.timer.endsAt ?? 0)
     if (expiredAgo > STALE_AFTER_MS) return save({ ...run, timer: { remainingMs: 0, endsAt: null } })
     void chime()
-    advance(true)
+    complete()
   })
 
   const running = isRunning(run.timer)
@@ -71,20 +81,29 @@ export function SessionRunner({ run }: { run: SessionRun }) {
               <h2>{block.title}</h2>
               <p className="learn-instructions">{block.detail}</p>
               <BlockLesson block={block} curriculum={curriculum} />
-              <Row>
-                <Button variant="primary" onClick={() => advance(true)}>
-                  Done — next
-                </Button>
-                {left > 0 && <Button onClick={toggle}>{running ? 'Pause' : 'Start'}</Button>}
-                <Button variant="ghost" onClick={() => advance(false)}>
-                  Skip
-                </Button>
-                {run.index > 0 && (
-                  <Button variant="ghost" onClick={() => save(goToBlock(run, run.index - 1, Date.now()))}>
-                    Back
+              {rating === run.index && block.skillId ? (
+                <RecallButtons
+                  onRate={(recall) => {
+                    recordReview(block.skillId!, recall)
+                    advance(true)
+                  }}
+                />
+              ) : (
+                <Row>
+                  <Button variant="primary" onClick={complete}>
+                    Done — next
                   </Button>
-                )}
-              </Row>
+                  {left > 0 && <Button onClick={toggle}>{running ? 'Pause' : 'Start'}</Button>}
+                  <Button variant="ghost" onClick={() => advance(false)}>
+                    Skip
+                  </Button>
+                  {run.index > 0 && (
+                    <Button variant="ghost" onClick={() => save(goToBlock(run, run.index - 1, Date.now()))}>
+                      Back
+                    </Button>
+                  )}
+                </Row>
+              )}
             </Stack>
           </Card>
         ) : (

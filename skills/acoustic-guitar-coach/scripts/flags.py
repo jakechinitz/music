@@ -189,6 +189,8 @@ def flag_tuning(tuning: dict) -> tuple[list[dict], list[str]]:
 
 
 VOICE_FLAGS = {"high-notes-flat", "flat-overall", "sharp-overall", "sagging-ends", "scooping", "wavering", "inconsistent-pitch", "breathy-tone", "flat-dynamics"}
+# Every id a flag can have. A review file names the flag each priority is about by one of these.
+FLAG_IDS = VOICE_FLAGS | {"uneven-vibrato", "short-phrases", "hesitations", "rushing", "dragging", "uneven-rhythm", "uneven-volume", "instrument-tuning"}
 
 
 def diagnose(measures: dict, focus: str) -> tuple[list[dict], list[str]]:

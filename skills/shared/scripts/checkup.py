@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """One command that turns an uploaded video or recording into everything needed to coach from.
 
-    python checkup.py <file> [--focus playing|singing|both] [--out DIR]
+    python checkup.py <file> [--focus playing|singing|both] [--instrument guitar|piano] [--out DIR]
 
---focus says what is in the recording: guitar alone (playing), voice alone
-(singing), or someone singing while they play (both).
+--focus says what is in the recording: the instrument alone (playing), voice
+alone (singing), or someone singing while they play (both).
 
 <file> can be a video, an audio recording, a zip containing either, or a
 check-up pack exported from the Music app's Coach (a zip with checkup.json).
 
 It prints the measurements, the flagged problems (most important first), what
-is going well, and the still frames to look at, and saves it all in DIR.
+is going well, and the still frames to look at, and saves it all in DIR. A
+pack also carries what the app already knows about the player, printed first.
+The last lines say how to build the review file that takes the coaching back
+into the app (see review_file.py).
 """
 
 from __future__ import annotations
@@ -19,6 +22,8 @@ import argparse
 import json
 import sys
 import tempfile
+import uuid
+from datetime import date
 from pathlib import Path
 
 # The skill's own folder may be read-only; do not try to write compiled copies into it.
@@ -46,6 +51,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("file", type=Path)
     parser.add_argument("--focus", choices=["playing", "singing", "both"], default=profile.DEFAULT_FOCUS, help=f"what is in the recording (default: {profile.DEFAULT_FOCUS})")
+    parser.add_argument("--instrument", choices=["guitar", "piano"], default="guitar", help="what they play, when it is not a pack from the app (default: guitar)")
     parser.add_argument("--out", type=Path, default=Path(profile.OUT))
     args = parser.parse_args()
 
@@ -66,7 +72,7 @@ def main() -> int:
                 if recording is None:
                     print("The zip contains no video or audio file.")
                     return 1
-                report = analyse(recording, args.focus, args.out)
+                report = analyse(recording, args.focus, args.instrument, args.out)
     except media.MediaError as problem:
         print(PROBLEMS.get(str(problem), str(problem)))
         return 1
@@ -76,7 +82,7 @@ def main() -> int:
     return 0
 
 
-def analyse(recording: Path, focus: str, out: Path) -> dict:
+def analyse(recording: Path, focus: str, instrument: str, out: Path) -> dict:
     info = media.probe(recording)
     samples = media.load_audio(recording)
     seconds = len(samples) / media.RATE
@@ -105,11 +111,16 @@ def analyse(recording: Path, focus: str, out: Path) -> dict:
 
     return {
         "source": "recording",
+        # The Music app files the review under this id, so pasting the same reply twice adds one check-up, not two.
+        "checkup": str(uuid.uuid4()),
+        "name": recording.stem,
+        "recordedAt": date.today().isoformat(),
         "overview": str(overview) if has_overview else None,
         "file": recording.name,
         "seconds": round(seconds, 1),
         "video": info["video"],
         "focus": focus,
+        "instrument": instrument,
         "measures": measures,
         "flags": flags,
         "strengths": strengths,
@@ -182,13 +193,20 @@ def read_pack(pack: Path, out: Path) -> dict:
             target = frame_dir / source.name
             target.write_bytes(source.read_bytes())
             frames.append({"file": str(target), "seconds": frame["seconds"], "why": frame.get("why", "from the app")})
+    name = data.get("name", pack.parent.name)
     return {
         "source": "Music app check-up pack",
-        "file": data.get("name", pack.parent.name),
+        # The app's own id for this check-up: the review goes back onto it. Older packs have none.
+        "checkup": data.get("id") or str(uuid.uuid4()),
+        "name": name,
+        "recordedAt": data.get("recordedAt") or date.today().isoformat(),
+        "file": name,
         "seconds": data["durationSeconds"],
         "video": "yes" if frames else None,
         "focus": data["focus"],
+        "instrument": data.get("instrument", "guitar"),
         "note": data.get("note", ""),
+        "context": data.get("context"),
         "measures": data["measures"],
         "flags": [{"id": f["id"], "severity": f["severity"], "evidence": f["evidence"], "moments": f.get("moments", [])} for f in data.get("findings", [])],
         "strengths": data.get("strengths", []),
@@ -202,7 +220,8 @@ def print_report(report: dict, out: Path) -> None:
     print(f"file: {report['file']} · {clock(report['seconds'])} · {picture} · source: {report['source']}")
     print(f"analysed as: {report['focus']}")
     if report.get("note"):
-        print(f"the player says: {report['note']}")
+        print(f"the {profile.WHO} says: {report['note']}")
+    print_context(report.get("context"))
 
     print("\nMEASUREMENTS")
     measured = False
@@ -244,6 +263,40 @@ def print_report(report: dict, out: Path) -> None:
     else:
         print("\nNo frames: there is no picture to look at, so posture and hands cannot be checked.")
     print(f"\nSaved to {out / 'report.json'}")
+
+    print(f"\nREVIEW FILE (takes your coaching back into the {profile.WHO}'s Music app; format in references/review-file.md)")
+    print(f"  After writing the feedback, save your summary and priorities as {out / 'read.json'}, then run:")
+    print(f"  python {Path(__file__).parent / 'review_file.py'} --read {out / 'read.json'} --report {out / 'report.json'}")
+    print("  It adds the measurements for you. End your reply with the file it prints, in one json code block.")
+
+
+def print_context(context: dict | None) -> None:
+    """What the app has seen of this person before. A chat has no memory; this is the history."""
+    if not context:
+        return
+    lines = []
+    level = context.get("level")
+    if level:
+        mastered, learning = level.get("mastered") or [], level.get("learning") or []
+        lines.append(f"level on the app's learning path: {len(mastered)} skills mastered" + (f" (furthest along: {mastered[-1]})" if mastered else ""))
+        if learning:
+            lines.append(f"learning now: {', '.join(learning)}")
+        if level.get("next"):
+            lines.append(f"next skill on their path: {level['next']}")
+    for pattern in context.get("patterns") or []:
+        lines.append(f"keeps coming back: {pattern['problem']} ({pattern.get('findingId', '?')}) — flagged in {pattern['seenIn']} of the last {pattern['outOf']} check-ups")
+    since = context.get("sinceLast")
+    if since:
+        lines.append(f"since the last check-up ({since.get('date', 'earlier')}):" + ("" if since.get("changes") or since.get("fixed") else " no number moved noticeably"))
+        lines += [f"  {change}" for change in since.get("changes") or []]
+        lines += [f"  fixed, no longer flagged: {title}" for title in since.get("fixed") or []]
+    for drill in context.get("practising") or []:
+        days = drill.get("daysPractised", 0)
+        lines.append(f"was set the drill \"{drill['drill']}\" for \"{drill['problem']}\" on {drill.get('setOn', '?')}: practised on {days} day{'' if days == 1 else 's'}")
+    if lines:
+        print(f"\nWHAT THE APP ALREADY KNOWS ABOUT THIS {profile.WHO.upper()}")
+        for line in lines:
+            print(f"  {line}")
 
 
 if __name__ == "__main__":

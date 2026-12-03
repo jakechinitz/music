@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Curriculum, Skill } from './curriculum'
-import { skillState, type SkillState, type SkillStatuses } from './progress'
+import { isProven, skillState, type LearnProgress, type SkillState, type SkillStatuses } from './progress'
 
 const STATE_LABEL: Record<SkillState, string> = {
   later: 'Later on the path',
@@ -26,7 +26,14 @@ interface Edge {
  * measured positions, so the layout itself is ordinary wrapping CSS. Pointing
  * at a skill highlights just its own lines, which keeps a dense tree readable.
  */
-export function SkillTree(props: { curriculum: Curriculum; statuses: SkillStatuses; onOpen: (skillId: string) => void }) {
+export function SkillTree(props: {
+  curriculum: Curriculum
+  statuses: SkillStatuses
+  /** Mastered skills whose review has come round. */
+  due: Skill[]
+  checks: LearnProgress['checks']
+  onOpen: (skillId: string) => void
+}) {
   const { curriculum, statuses, onOpen } = props
   const container = useRef<HTMLDivElement>(null)
   const nodes = useRef(new Map<string, HTMLButtonElement>())
@@ -71,6 +78,8 @@ export function SkillTree(props: { curriculum: Curriculum; statuses: SkillStatus
                   key={skill.id}
                   skill={skill}
                   state={skillState(skill, statuses)}
+                  due={props.due.includes(skill)}
+                  proven={isProven(skill, props.checks)}
                   onOpen={onOpen}
                   onFocus={setFocused}
                   register={(element) => {
@@ -89,16 +98,20 @@ export function SkillTree(props: { curriculum: Curriculum; statuses: SkillStatus
 function SkillNode(props: {
   skill: Skill
   state: SkillState
+  due: boolean
+  /** Its measured tests have all been passed. */
+  proven: boolean
   onOpen: (skillId: string) => void
   onFocus: (skillId: string | null) => void
   register: (element: HTMLButtonElement | null) => void
 }) {
   const { skill, state, onFocus } = props
+  const label = state !== 'mastered' ? STATE_LABEL[state] : props.due ? 'Review due' : props.proven ? 'Mastered · measured' : 'Mastered'
   return (
     <button
       type="button"
       ref={props.register}
-      className={`learn-node learn-node--${state}`}
+      className={`learn-node learn-node--${state} ${props.due ? 'learn-node--due' : ''}`}
       onClick={() => props.onOpen(skill.id)}
       onMouseEnter={() => onFocus(skill.id)}
       onMouseLeave={() => onFocus(null)}
@@ -111,7 +124,7 @@ function SkillNode(props: {
       </span>
       <span className="learn-node__text">
         <span className="learn-node__title">{skill.title}</span>
-        <span className="learn-node__state">{STATE_LABEL[state]}</span>
+        <span className="learn-node__state">{label}</span>
       </span>
     </button>
   )

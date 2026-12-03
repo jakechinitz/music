@@ -84,6 +84,7 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can play Ode to Joy with the right hand from memory, smoothly, without looking for keys.',
+      checks: [{ kind: 'notes', name: 'Ode to Joy, right hand', notes: 'E E F G G F E D C C D E E D D' }],
     },
     {
       id: 'p-left-hand',
@@ -120,6 +121,7 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'Your left hand can play the five-finger pattern and a simple tune as evenly as your right.',
+      checks: [{ kind: 'notes', name: 'the five-finger pattern, left hand', notes: 'C D E F G F E D C' }],
     },
     {
       id: 'p-rhythm-basics',
@@ -156,6 +158,9 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can clap and count quarter, half, whole and eighth notes at 70 bpm without losing the beat.',
+      checks: [
+        { kind: 'steady', bpm: 70, seconds: 30, play: 'Clap a bar of quarter notes, then a bar of eighth notes, and round again. Count in your head for this one, so the microphone hears only the claps.' },
+      ],
     },
     {
       id: 'p-reading-notes',
@@ -228,6 +233,12 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can play a simple melody in the right hand with a different, slower part in the left, at a steady 60 bpm.',
+      checks: [
+        {
+          kind: 'steady', bpm: 60, seconds: 30, play: 'Play your hands-together piece: a melody in the right hand over a slower left hand.',
+          honesty: 'The microphone hears a steady pulse, not that both hands played. That part is for you to check.',
+        },
+      ],
     },
     {
       id: 'p-c-major-scale',
@@ -264,6 +275,12 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can play C major one octave up and down, hands together, evenly at 70 bpm with correct fingering.',
+      checks: [
+        {
+          kind: 'notes', name: 'C major, one octave up and down, hands together', notes: 'C D E F G A B C B A G F E D C', bpm: 70,
+          honesty: 'The microphone cannot see your fingering. Thumb under on the way up, third finger over on the way down.',
+        },
+      ],
     },
     {
       id: 'p-basic-chords',
@@ -300,6 +317,7 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can play C, F, G, Am, Dm and Em in either hand without hesitating, and loop C–G–Am–F in time.',
+      checks: [{ kind: 'progression', chords: ['C', 'G', 'Am', 'F'], bpm: 70, rounds: 2 }],
     },
     {
       id: 'p-chord-inversions',
@@ -408,6 +426,12 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can play G, D and F major and A minor, one octave, hands together at 60 bpm with the right fingering and accidentals.',
+      checks: [
+        { kind: 'notes', name: 'G major, hands together', notes: 'G A B C D E F# G F# E D C B A G', bpm: 60 },
+        { kind: 'notes', name: 'D major, hands together', notes: 'D E F# G A B C# D C# B A G F# E D', bpm: 60 },
+        { kind: 'notes', name: 'F major, hands together', notes: 'F G A Bb C D E F E D C Bb A G F', bpm: 60 },
+        { kind: 'notes', name: 'A minor, hands together', notes: 'A B C D E F G A G F E D C B A', bpm: 60 },
+      ],
     },
     {
       id: 'p-dynamics-articulation',
@@ -588,6 +612,12 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can play C, G and F major and A minor arpeggios over two octaves, hands separate, evenly at 70 bpm.',
+      checks: [
+        { kind: 'notes', name: 'C major arpeggio, two octaves', notes: 'C E G C E G C G E C G E C', bpm: 70 },
+        { kind: 'notes', name: 'G major arpeggio, two octaves', notes: 'G B D G B D G D B G D B G', bpm: 70 },
+        { kind: 'notes', name: 'F major arpeggio, two octaves', notes: 'F A C F A C F C A F C A F', bpm: 70 },
+        { kind: 'notes', name: 'A minor arpeggio, two octaves', notes: 'A C E A C E A E C A E C A', bpm: 70 },
+      ],
     },
     {
       id: 'p-seventh-chords',
@@ -624,6 +654,12 @@ export const piano: Curriculum = {
         },
       ],
       checkpoint: 'You can build major 7, dominant 7 and minor 7 chords on any white key and play ii–V–I in C smoothly.',
+      checks: [
+        {
+          kind: 'progression', chords: ['Dm7', 'G7', 'Cmaj7'], rounds: 2,
+          honesty: 'This tests ii–V–I in C. Building sevenths on every white key is for you to check.',
+        },
+      ],
     },
     {
       id: 'p-sight-reading',

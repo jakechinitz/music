@@ -1,5 +1,6 @@
 import { saveFile } from '@/shared/storage/files'
-import { decodeRecording, measureRecording } from './analyze'
+import { decodeRecording } from '@/shared/audio/decode'
+import { measureRecording } from './analyze'
 import { diagnose } from './findings'
 import { addReport } from './store'
 import type { Focus, Instrument, Report } from './types'

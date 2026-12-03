@@ -4,7 +4,7 @@ import { formatClock } from '@/shared/format'
 import { createStore } from '@/shared/storage/documents'
 import { Button, Card, Field, Notice, Progress, Row, Select, Stack } from '@/shared/ui'
 import { runCheckup } from './checkup'
-import { startRecording, type ActiveRecording } from './recorder'
+import { startRecording, type ActiveRecording } from '@/shared/audio/recorder'
 import type { Focus, Instrument, Report } from './types'
 
 const FOCUSES = [

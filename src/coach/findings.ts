@@ -1,8 +1,8 @@
 import { formatClock } from '@/shared/format'
 import { midiToName } from '@/shared/music/notes'
-import type { RhythmMeasures } from './analysis/rhythm'
-import type { TuningMeasures } from './analysis/tuning'
-import type { VoiceMeasures } from './analysis/voice'
+import type { RhythmMeasures } from '@/shared/analysis/rhythm'
+import type { TuningMeasures } from '@/shared/analysis/tuning'
+import type { VoiceMeasures } from '@/shared/analysis/voice'
 import type { Finding, Focus, Instrument, Measures } from './types'
 
 /**

@@ -1,3 +1,5 @@
+import type { SkillCheck } from '../checks/types'
+
 export type Instrument = 'guitar' | 'piano'
 
 /** One short, repeatable exercise. `minutes` is its length in a 5-minute daily practice. */
@@ -22,6 +24,8 @@ export interface Skill {
   drills: Drill[]
   /** "You've got it when…" — the test for marking the skill mastered. */
   checkpoint: string
+  /** The checkpoint as tests the microphone can judge, for skills where sound can show it. */
+  checks?: SkillCheck[]
   /** Minutes a first, focused pass through the steps takes (before drilling). */
   learnMinutes: number
 }

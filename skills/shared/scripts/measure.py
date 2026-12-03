@@ -373,6 +373,9 @@ def measure_voice(samples: np.ndarray) -> dict | None:
         "singingSeconds": round(sum(note["seconds"] for note in notes), 1),
         "lowestNote": note_name(by_pitch[0]["centre"]),
         "highestNote": note_name(by_pitch[-1]["centre"]),
+        # The same two notes as numbers, which is how the Music app stores the range.
+        "lowestMidi": int(round(by_pitch[0]["centre"])),
+        "highestMidi": int(round(by_pitch[-1]["centre"])),
         "rangeSemitones": int(round(by_pitch[-1]["centre"]) - round(by_pitch[0]["centre"])),
         "longestNoteSeconds": round(longest_note["seconds"], 1),
         "phraseCount": len(phrases),

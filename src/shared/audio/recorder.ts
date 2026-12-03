@@ -1,4 +1,4 @@
-import { closeStream, openCameraAndMicrophone, openMicrophone } from '@/shared/audio/microphone'
+import { closeStream, openCameraAndMicrophone, openMicrophone } from './microphone'
 
 /** A recording in progress. */
 export interface ActiveRecording {

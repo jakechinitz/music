@@ -3,6 +3,7 @@ import { navigate } from '@/shared/router'
 import { Button, Card, Chip, Progress, Row, Stack } from '@/shared/ui'
 import { curricula, instruments } from './curriculum'
 import { isPractised, learnProgress, masteredCount, streak, upNext } from './progress'
+import { dueSkills } from './review'
 import { sessionRun } from './sessionRun'
 
 /** Home screen summary: streak, today's practice, and the next skill on each instrument. */
@@ -27,11 +28,13 @@ export default function LearnHomeCard() {
           const curriculum = curricula[instrument]
           const [next] = upNext(curriculum, progress.skills)
           const mastered = masteredCount(curriculum, progress.skills)
+          const due = dueSkills(curriculum, progress.reviews, today).length
           return (
             <div key={instrument} className="stack stack--tight">
               <Row spread>
                 <a href={`#/learn/${instrument}`}>{label}</a>
                 <span className="muted small">
+                  {due > 0 && `${due} to review · `}
                   {mastered}/{curriculum.skills.length} skills
                 </span>
               </Row>

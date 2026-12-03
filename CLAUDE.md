@@ -21,7 +21,7 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
 | --- | --- | --- |
 | `src/app/` | Shell: navigation, section registry, settings, theme | every section (lazily) |
 | `src/home/` | Start screen made of each section's `HomeCard` | `app/sections` |
-| `src/shared/` | Music theory, DSP, storage, audio helpers, UI kit | nothing |
+| `src/shared/` | Music theory, DSP, storage, audio helpers, recording analysis, assigned drills, UI kit | nothing |
 | `src/audio/` | Effects and the rack that chains them | `shared` |
 | `src/song/` | Song model, scenes, edits, chart text, shared song UI | `audio/effects`, `shared` |
 | `src/follow/` | The score follower: where in the song is the player? | `shared` |
@@ -30,9 +30,9 @@ and only reaches outside itself into `shared/` (and the folders listed as its de
 | `src/catalog/` | Look songs up by name in a public catalogue | `shared` |
 | `src/assistant/` | Natural-language song drafting and editing (LLM) | `song` |
 | `src/studio/` | Edit and export recorded takes | `audio`, `song`, `assistant` |
-| `src/learn/` | Guitar and piano skill trees, practice, sessions | `shared` |
+| `src/learn/` | Guitar and piano skill trees, measured tests, spaced review, practice, sessions | `shared` |
 | `src/sing/` | Singing exercises with live pitch feedback | `shared` |
-| `src/coach/` | Analyse a recording of the player and give technique feedback | `assistant`, `shared` |
+| `src/coach/` | Analyse a recording of the player, give technique feedback, set drills for practice | `learn`, `assistant`, `shared` |
 | `src/library/` | Every saved file, backup and restore | `song`, `shared` |
 | `src/testing/` | Synthesised performances used by tests | `shared` |
 
@@ -65,7 +65,9 @@ The coaching skills share scripts and one reference file:
 ```
 skills/
   shared/scripts/        measure.py, flags.py, media.py, checkup.py, frames.py   ← edit these
+  shared/scripts/        review_file.py builds the review file the app imports      ← and this
   shared/references/     voice-findings.md                                         ← and this
+  shared/references/     review-file.md   generated from src/coach/reviewFile.ts — do not edit
   <skill>/SKILL.md, references/, scripts/skill_profile.py, evals/
   <skill>/scripts/*.py and references/voice-findings.md   copies made by package.py — do not edit
   package.py             copies shared files into each skill and builds <skill>.skill
@@ -77,10 +79,11 @@ The scripts are a port of the app's Coach, so the two must be changed together:
 
 | In the app | In the skills |
 | --- | --- |
-| `src/coach/analysis/*.ts` | `shared/scripts/measure.py` (which also measures stall length, chords around stalls, phrases and vibrato) |
+| `src/shared/analysis/*.ts` | `shared/scripts/measure.py` (which also measures stall length, chords around stalls, phrases and vibrato) |
 | thresholds in `src/coach/findings.ts` | `shared/scripts/flags.py` |
 | advice text in `src/coach/findings.ts` | `acoustic-guitar-coach/references/sound-findings.md`, `shared/references/voice-findings.md` |
-| `src/coach/exportPack.ts` (the pack format) | `read_pack` in `shared/scripts/checkup.py` |
+| `src/coach/exportPack.ts` (the pack format, with what the app knows about the player) | `read_pack` in `shared/scripts/checkup.py` |
+| `src/coach/reviewFile.ts` (the review file Claude's coaching comes back in) | `shared/references/review-file.md` (run `UPDATE_SKILLS=1 npx vitest run src/coach`), `shared/scripts/review_file.py` |
 | `src/learn/curriculum/guitar.ts` | `acoustic-guitar-coach/references/learning-path.md` |
 | `src/sing/exercises/`, `src/sing/resources.ts` | `singing-coach/references/exercises.md` |
 
@@ -118,6 +121,15 @@ entry to `src/app/sections.ts`.
 to `videos.ts` and reading links to `resources.ts` in the same folder. For guitar, then run
 `UPDATE_SKILLS=1 npx vitest run src/learn` and `python skills/package.py` to update the Claude app skill.
 
+**Give a skill a test** — add `checks: [...]` to the skill in its curriculum file, using one of the kinds in
+`src/learn/checks/` (`tuning`, `steady`, `changes`, `progression`, `notes`). Passing every test marks the skill
+mastered and starts its spaced reviews (`src/learn/review.ts`); the last test of a skill is the one the placement
+check uses. Add `honesty` when the microphone cannot tell the whole story (which fingers, which hand).
+
+**Add a kind of test** — create `src/learn/checks/<kind>.ts` exporting a `CheckKind` (copy `steady.ts`), add its
+shape to the `SkillCheck` union in `types.ts` and list it in `index.ts`. A test is a pure function from a
+recording to a `CheckOutcome`, so it gets a unit test with a synthesised performance.
+
 **Add a lesson video** — videos live in `src/learn/curriculum/videos.ts` (lessons), `src/coach/videos.ts`
 (Coach advice, keyed `guitar:`, `piano:` or `voice:` plus the finding id) and `src/sing/videos.ts`
 (singing topics). Only add a video you have confirmed exists: YouTube's oEmbed endpoint
@@ -129,7 +141,9 @@ folder's `index.ts`.
 
 **Teach the coach a new problem** — add a rule to `voiceRules` or `playingRules` in
 `src/coach/findings.ts`. A rule looks at the measurements and returns a `Finding` (evidence, cause,
-fixes, analogy, drill) or null. New measurements go in `src/coach/analysis/`.
+fixes, analogy, drill) or null. New measurements go in `src/shared/analysis/`. The drill of whatever the
+latest check-up flags goes into daily practice by itself (`src/coach/focus.ts` writes the assigned drills in
+`src/shared/practice/assignments.ts`; Learn and Sing only read them).
 
 **Use a different song catalogue** — `src/catalog/catalog.ts` is the only file that knows where
 songs are looked up; keep `searchSongs` returning `CatalogSong[]`.

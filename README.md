@@ -6,8 +6,8 @@ A music app that runs in the browser and installs like a normal app. It has five
 | --- | --- |
 | **Live** | You play and sing a song; the app follows where you are and switches effects (22 of them, listed below), so a solo performance carries the production of the record. |
 | **Studio** | Record a take (or import one), reshape its sound by hand or by describing what you want, and export a WAV. |
-| **Coach** | Record or upload yourself for a minute, with or without video. Get the specific things to fix, why they happen, how to fix them, and a 2–4 minute drill for each. Watch the video back, and let Claude look at your posture and hands. |
-| **Learn** | Acoustic guitar and piano from zero: a skill tree (nothing is locked), every lesson on one searchable page with two or three YouTube lessons from widely recommended teachers, a five-minute daily practice, and auto-built 3-hour and 10-hour sessions. Tuner and metronome included. |
+| **Coach** | Record or upload yourself for a minute, with or without video. Get the specific things to fix, why they happen, how to fix them, and a 2–4 minute drill for each. The first drill goes into your daily practice until a later check-up shows the problem is gone, and a problem that shows up in three check-ups is called out as a habit. Watch the video back, and let Claude look at your posture and hands. |
+| **Learn** | Acoustic guitar and piano from zero: a skill tree (nothing is locked), every lesson on one searchable page with two or three YouTube lessons from widely recommended teachers, tests you play into the microphone to earn “mastered”, a placement check that finds your level in a few of those tests, reviews of old skills that come back at growing intervals so nothing fades, a five-minute daily practice, and auto-built 3-hour and 10-hour sessions. Tuner and metronome included. |
 | **Sing** | Exercises with a live pitch display that measure accuracy, steadiness, range, sustain, agility and vibrato, and tell you what to work on next. |
 
 Everything you make is saved on your device automatically and is on the Home screen when you open the app.
@@ -52,11 +52,15 @@ Three skills for the Claude app are in `skills/`:
 Install each one in the Claude app (Settings → Capabilities → Skills → upload, with code execution switched
 on), then drop a video of yourself into any chat. The skill measures the same things as the Coach here, looks
 at still frames, and gives the same style of feedback: what to fix, why, how, an analogy, and a short drill.
-It ends with a one-line scorecard to paste into your next chat, so progress carries over.
+It ends with a one-line scorecard and a review file: paste the whole reply into the Coach page here (**Paste a review from the Claude
+app**) and the check-up, its advice and its drill are saved in this app as if it had heard you itself.
 
-If the Claude app will not take a video file, zip it first, send just the audio, or use **Export for the
-Claude app** on any Coach check-up here: that downloads a small zip of the measurements and frames, which
-both skills read directly.
+It works the other way round too. Every check-up recorded here has a **Copy for Claude** button (or, with
+video, **Download the pack for Claude**: a small zip of the measurements and frames). The message carries the
+measurements and what the app already knows about you — your level, what changed since the last check-up,
+problems that keep coming back, which drills you have actually practised — so a chat with no memory can still
+coach you like a teacher who has seen you before. Paste Claude's reply back on the check-up and press **Apply**;
+no skill needs to be installed for this route, and no API key.
 
 The skills' sources are in `skills/<name>/`; `python skills/package.py` rebuilds the `.skill` files.
 
@@ -109,7 +113,12 @@ Each one is a single file in `src/audio/effects/`; adding another takes a file a
   effect, not like other singers.
 - The Coach's built-in feedback judges sound: it can hear that high notes land flat or that the beat stalls at
   chord changes, and tell you which habit usually causes that. Seeing your hands and posture needs a video
-  check-up and an API key: Claude is then sent six still frames, chosen at the moments something went wrong.
+  check-up read by Claude (through the pack in a Claude chat, or with an API key): six still frames, chosen at
+  the moments something went wrong.
+- The tests in Learn judge what a microphone can hear: tempo, evenness, stalls, which chords and notes were
+  played and in what order, tuning. They cannot see fingering or posture, and each test says so where it
+  matters. They are checked against synthesised playing; a real guitar in a real room may need the thresholds
+  in `src/learn/checks/` nudged.
 - The assistant never hears audio. It works from measurements, from frames of your video, and from what it
   knows about the song.
 

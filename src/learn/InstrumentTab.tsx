@@ -3,7 +3,9 @@ import { navigate } from '@/shared/router'
 import { Button, Card, Chip, Progress, Row, Stack, Tabs } from '@/shared/ui'
 import { AllLessons } from './AllLessons'
 import { generalResources, practiceAdvice, type Curriculum } from './curriculum'
+import { dayKey } from '@/shared/format'
 import { chooseInstrument, learnProgress, masteredCount, skillState, upNext } from './progress'
+import { dueSkills } from './review'
 import { ResourceList } from './ResourceList'
 import { SkillTree } from './SkillTree'
 
@@ -17,8 +19,9 @@ const VIEWS = [
 
 /** One instrument's overview: where you are, what is next, and the whole tree. */
 export function InstrumentTab({ curriculum, view }: { curriculum: Curriculum; view: LessonView }) {
-  const { skills: statuses } = learnProgress.use()
+  const { skills: statuses, reviews, checks } = learnProgress.use()
   const { instrument } = curriculum
+  const due = dueSkills(curriculum, reviews, dayKey())
   useEffect(() => {
     chooseInstrument(instrument)
   }, [instrument])
@@ -60,15 +63,41 @@ export function InstrumentTab({ curriculum, view }: { curriculum: Curriculum; vi
         </Row>
       </Card>
 
+      {due.length > 0 && (
+        <Card>
+          <Row spread>
+            <span>
+              <strong>{due.length === 1 ? '1 skill is' : `${due.length} skills are`} due for review:</strong>{' '}
+              <span className="muted">{due.slice(0, 4).map((skill) => skill.title).join(', ')}{due.length > 4 ? '…' : ''}</span>
+            </span>
+            <Button onClick={() => navigate('learn/practice')}>Review</Button>
+          </Row>
+        </Card>
+      )}
+
+      {Object.keys(statuses).length === 0 && (
+        <Card>
+          <Row spread>
+            <span>
+              <strong>Already play a bit?</strong> <span className="muted">A few short tests find where you should start.</span>
+            </span>
+            <Button onClick={() => navigate(`learn/${instrument}/placement`)}>Find my level</Button>
+          </Row>
+        </Card>
+      )}
+
       <div className="learn-view-switch">
         <Tabs value={view} tabs={VIEWS} onChange={(next) => navigate(next === 'all' ? `learn/${instrument}/all` : `learn/${instrument}`)} />
-        <span className="muted small">Nothing is locked. The tree shows a good order; open any lesson whenever you like.</span>
+        <span className="muted small">
+          Nothing is locked. The tree shows a good order; open any lesson whenever you like.{' '}
+          <a href={`#/learn/${instrument}/placement`}>Find my level</a>
+        </span>
       </div>
 
       {view === 'all' ? (
         <AllLessons curriculum={curriculum} statuses={statuses} onOpen={openSkill} />
       ) : (
-        <SkillTree curriculum={curriculum} statuses={statuses} onOpen={openSkill} />
+        <SkillTree curriculum={curriculum} statuses={statuses} due={due} checks={checks} onOpen={openSkill} />
       )}
 
       <details className="learn-details">

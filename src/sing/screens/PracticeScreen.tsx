@@ -1,6 +1,7 @@
 import { dayKey } from '@/shared/format'
 import { navigate } from '@/shared/router'
 import { Button, Card, Chip, Row, Stack } from '@/shared/ui'
+import { AssignedDrillCard } from '@/shared/practice/AssignedDrillCard'
 import { exercises, findExercise } from '../exercises'
 import { ASPECTS } from '../profile'
 import { closestVoiceType, formatRange, formatSpan } from '../range'
@@ -17,6 +18,7 @@ export function PracticeScreen() {
 
   return (
     <Stack>
+      <AssignedDrillCard area="voice" />
       <div className="card-grid">
         <Card title="Today's 5 minutes">
           <Stack tight>

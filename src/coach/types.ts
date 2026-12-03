@@ -1,6 +1,6 @@
-import type { RhythmMeasures } from './analysis/rhythm'
-import type { TuningMeasures } from './analysis/tuning'
-import type { VoiceMeasures } from './analysis/voice'
+import type { RhythmMeasures } from '@/shared/analysis/rhythm'
+import type { TuningMeasures } from '@/shared/analysis/tuning'
+import type { VoiceMeasures } from '@/shared/analysis/voice'
 
 /** What the recording is of, which decides what gets analysed. */
 export type Focus = 'singing' | 'playing' | 'both'
@@ -47,7 +47,17 @@ export interface CoachRead {
   seen?: string | null
   /** Moments of the video (seconds) the assistant was shown as still frames. */
   watched?: number[]
-  priorities: Omit<Finding, 'id' | 'severity' | 'moments'>[]
+  priorities: Priority[]
+  /** Written in a Claude chat and pasted back, rather than fetched through the API. */
+  fromChat?: boolean
+}
+
+/** One thing the teacher's read says to work on. */
+export interface Priority extends Omit<Finding, 'id' | 'severity' | 'moments'> {
+  /** The measured finding this is about, when it is about one. */
+  findingId?: string | null
+  /** A lesson that shows the fix. */
+  watch?: { title: string; url: string } | null
 }
 
 /** One recording and everything that was found in it. */
@@ -57,8 +67,8 @@ export interface Report {
   name: string
   focus: Focus
   instrument: Instrument
-  /** The recording in the file store. */
-  fileId: string
+  /** The recording in the file store. Absent when the check-up was done in the Claude app and only its review came back. */
+  fileId?: string
   /** The recording has a picture as well as sound. */
   hasVideo: boolean
   durationSeconds: number

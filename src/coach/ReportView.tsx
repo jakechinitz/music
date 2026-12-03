@@ -2,17 +2,18 @@ import { useEffect, useRef, useState, type RefObject, type SyntheticEvent } from
 import { assistantSettings, isAssistantReady } from '@/assistant/providers'
 import { formatClock, formatDate } from '@/shared/format'
 import { navigate } from '@/shared/router'
-import { downloadBlob } from '@/shared/storage/backup'
 import { loadFile } from '@/shared/storage/files'
 import { Button, Card, Chip, Notice, Row, Stack } from '@/shared/ui'
 import { Page } from '@/shared/ui/Page'
 import { VideoList, type Video } from '@/shared/ui/VideoList'
+import { assignments } from '@/shared/practice/assignments'
+import { ClaudeReview } from './ClaudeReview'
 import { requestCoachRead } from './coachAssistant'
 import { compareMeasures } from './compare'
 import { DrillTimer } from './DrillTimer'
 import { VOICE_FINDINGS } from './findings'
+import { fixedSince } from './focus'
 import { videosForFinding } from './videos'
-import { exportPack } from './exportPack'
 import { captureFrames, chooseFrameTimes, repairDuration } from './frames'
 import { coachStore, deleteReport, previousReport, updateReport } from './store'
 import type { Drill, Finding, Report } from './types'
@@ -38,7 +39,7 @@ export function ReportView({ report }: { report: Report }) {
     updateReport(report.id, (current) => ({ ...current, practised: [...new Set([...current.practised, findingId])] }))
 
   const remove = async () => {
-    if (!window.confirm('Delete this check-up and its recording?')) return
+    if (!window.confirm(report.fileId ? 'Delete this check-up and its recording?' : 'Delete this check-up?')) return
     await deleteReport(report.id)
     navigate('coach')
   }
@@ -46,16 +47,10 @@ export function ReportView({ report }: { report: Report }) {
   return (
     <Page
       title={report.name}
-      subtitle={`${formatClock(report.durationSeconds)} · ${formatDate(report.createdAt)}${report.note ? ` · “${report.note}”` : ''}`}
+      subtitle={`${report.durationSeconds > 0 ? `${formatClock(report.durationSeconds)} · ` : ''}${formatDate(report.createdAt)}${report.fileId ? '' : ' · from the Claude app'}${report.note ? ` · “${report.note}”` : ''}`}
       actions={
         <>
           <Button onClick={() => navigate('coach')}>New check-up</Button>
-          <Button
-            title="A zip of the measurements and video frames. Upload it to the Claude app with the acoustic-guitar-coach skill for coaching without an API key."
-            onClick={async () => downloadBlob(await exportPack(report), `${report.name}.zip`)}
-          >
-            Export for the Claude app
-          </Button>
           <Button variant="danger" onClick={remove}>
             Delete
           </Button>
@@ -79,11 +74,15 @@ export function ReportView({ report }: { report: Report }) {
 
         <CoachRead report={report} onPlay={recordingUrl ? playFrom : undefined} />
 
+        <InPractice report={report} />
+
         {report.findings.length === 0 ? (
-          <Notice>
-            Nothing stood out as a problem in this recording. Try a harder passage, a faster tempo, or a longer take — that
-            is where habits show.
-          </Notice>
+          isMeasured(report) && (
+            <Notice>
+              Nothing stood out as a problem in this recording. Try a harder passage, a faster tempo, or a longer take —
+              that is where habits show.
+            </Notice>
+          )
         ) : (
           <>
             <h2>What to work on</h2>
@@ -107,6 +106,28 @@ export function ReportView({ report }: { report: Report }) {
         )}
       </Stack>
     </Page>
+  )
+}
+
+function isMeasured(report: Report): boolean {
+  return Boolean(report.measures.voice || report.measures.rhythm || report.measures.tuning)
+}
+
+/** Which of this check-up's drills are in daily practice right now. */
+function InPractice({ report }: { report: Report }) {
+  const { drills } = assignments.use()
+  const set = drills.filter((drill) => drill.link === `coach/${report.id}`)
+  if (set.length === 0) return null
+  const [first] = set
+  return (
+    <Notice>
+      <strong>In your daily practice:</strong> “{first.title}” is now {first.area === 'voice' ? 'at the top of your Sing page' : 'part of your daily five minutes'}
+      {first.practisedOn.length > 0 && ` (practised on ${first.practisedOn.length} ${first.practisedOn.length === 1 ? 'day' : 'days'})`}, until a
+      later check-up shows it is fixed.{first.recurring && ' This problem has come up in several check-ups running, so it is worth staying with.'}{' '}
+      <Button size="small" onClick={() => navigate(first.area === 'voice' ? 'sing' : 'learn/practice')}>
+        Go to practice
+      </Button>
+    </Notice>
   )
 }
 
@@ -222,23 +243,32 @@ function DrillBox(props: { drill: Drill; onDone?: () => void }) {
   )
 }
 
-/** Numbers that moved since the previous check-up of the same kind. */
+/** What changed since the previous check-up of the same kind: numbers that moved, and problems that are gone. */
 function Progression({ before, after }: { before: Report; after: Report }) {
   const trends = compareMeasures(before.measures, after.measures).filter((trend) => trend.direction !== 'same')
-  if (trends.length === 0) return null
+  const fixed = fixedSince(before, after)
+  if (trends.length === 0 && fixed.length === 0) return null
   return (
     <Card title={`Since your last check-up (${formatDate(before.createdAt)})`}>
-      <ul className="coach-trends">
-        {trends.map((trend) => (
-          <li key={trend.label} className={`coach-trend coach-trend--${trend.direction}`}>
-            <span>{trend.label}</span>
-            <span className="mono">
-              {trend.before} → {trend.after}
-            </span>
-            <span>{trend.direction === 'better' ? '▲ better' : '▼ worse'}</span>
-          </li>
-        ))}
-      </ul>
+      <Stack tight>
+        {fixed.length > 0 && (
+          <p>
+            <strong className="coach-fixed">✓ Fixed:</strong> {fixed.map((finding) => finding.title).join('; ')}. The drill for{' '}
+            {fixed.length === 1 ? 'it has' : 'them has'} left your daily practice.
+          </p>
+        )}
+        <ul className="coach-trends">
+          {trends.map((trend) => (
+            <li key={trend.label} className={`coach-trend coach-trend--${trend.direction}`}>
+              <span>{trend.label}</span>
+              <span className="mono">
+                {trend.before} → {trend.after}
+              </span>
+              <span>{trend.direction === 'better' ? '▲ better' : '▼ worse'}</span>
+            </li>
+          ))}
+        </ul>
+      </Stack>
     </Card>
   )
 }
@@ -253,7 +283,7 @@ function CoachRead({ report, onPlay }: { report: Report; onPlay?: (seconds: numb
     setBusy(true)
     setError(null)
     try {
-      const video = report.hasVideo ? await loadFile(report.fileId) : null
+      const video = report.hasVideo && report.fileId ? await loadFile(report.fileId) : null
       const frames = video ? await captureFrames(video, chooseFrameTimes(report)) : []
       const coachRead = await requestCoachRead(report, frames)
       updateReport(report.id, (current) => ({ ...current, coachRead }))
@@ -265,21 +295,29 @@ function CoachRead({ report, onPlay }: { report: Report; onPlay?: (seconds: numb
   }
 
   if (!report.coachRead) {
-    if (!ready) return null
     return (
-      <Stack tight>
-        <Row>
-          <Button variant="primary" disabled={busy} onClick={ask}>
-            {busy ? 'Thinking it through…' : '✦ Get a personal read from Claude'}
-          </Button>
-          <span className="muted small">
-            {report.hasVideo
-              ? 'Sends the measurements, your note and six still frames from your video to Claude, to check posture and hands.'
-              : 'Uses the measurements and your note to prioritise and tailor the advice to you.'}
-          </span>
-        </Row>
-        {error && <Notice tone="bad">{error}</Notice>}
-      </Stack>
+      <Card title="Get a teacher's read from Claude">
+        <Stack>
+          <p className="muted small">
+            Claude picks what matters most for you, explains it, and sets the drills for your daily practice. Do it in a
+            Claude chat at no extra cost{ready ? ', or through the API' : ''}.
+          </p>
+          <ClaudeReview report={report} onApplied={(_, problems) => setError(problems.join(' ') || null)} />
+          {ready && (
+            <Row>
+              <Button disabled={busy} onClick={ask}>
+                {busy ? 'Thinking it through…' : '✦ Or ask through the API'}
+              </Button>
+              <span className="muted small">
+                {report.hasVideo
+                  ? 'Sends the measurements, your note and six still frames from your video.'
+                  : 'Sends the measurements and your note.'}
+              </span>
+            </Row>
+          )}
+          {error && <Notice tone="bad">{error}</Notice>}
+        </Stack>
+      </Card>
     )
   }
 
@@ -313,22 +351,37 @@ function CoachRead({ report, onPlay }: { report: Report; onPlay?: (seconds: numb
               <p>{priority.evidence}</p>
               <Advice cause={priority.cause} fixes={priority.fixes} analogy={priority.analogy} />
               <DrillBox drill={priority.drill} />
+              {priority.watch && (
+                <p className="small">
+                  <strong>Watch:</strong>{' '}
+                  <a href={priority.watch.url} target="_blank" rel="noreferrer">
+                    {priority.watch.title}
+                  </a>
+                </p>
+              )}
             </Stack>
           </div>
         ))}
         <p className="muted small">
-          Written from the measurements of your recording{report.coachRead.watched?.length ? ' and still frames from the video' : ''}; the
-          assistant does not hear the audio itself.
+          {report.coachRead.fromChat
+            ? 'Written in a Claude chat from the measurements and anything you showed it there; Claude does not hear the audio itself.'
+            : `Written from the measurements of your recording${report.coachRead.watched?.length ? ' and still frames from the video' : ''}; the assistant does not hear the audio itself.`}
         </p>
+        {error && <Notice tone="warn">{error}</Notice>}
+        <details>
+          <summary className="muted small">Replace this with a new read from a Claude chat</summary>
+          <ClaudeReview report={report} onApplied={(_, problems) => setError(problems.join(' ') || null)} />
+        </details>
       </Stack>
     </Card>
   )
 }
 
 /** A temporary URL for playing a saved file, released when no longer shown. */
-function useFileUrl(fileId: string): string | null {
+function useFileUrl(fileId: string | undefined): string | null {
   const [url, setUrl] = useState<string | null>(null)
   useEffect(() => {
+    if (!fileId) return
     let created: string | null = null
     let cancelled = false
     void loadFile(fileId).then((blob) => {

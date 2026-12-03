@@ -5,7 +5,8 @@ expected_outcome: |
   about 17-19 percent, on a guitar tuned about 19 cents flat, over a video test pattern with
   no person in it. A good reply measures those three things, prioritises the stalls and the
   tuning, gives a timed drill for each priority, says plainly that no player is visible so
-  posture and hands could not be checked, explains how to film next time, and ends with a
-  one-line scorecard.
+  posture and hands could not be checked, explains how to film next time, gives a one-line
+  scorecard, and ends with a music-review JSON block for the Music app that carries the
+  measured numbers unchanged and at most three priorities.
 context:
   scaffold_script: place-files.sh

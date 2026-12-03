@@ -7,7 +7,8 @@ expected_outcome: |
   person in it. A good reply reports the flat top notes and the sagging phrase ends as
   tendencies, names the vibrato or steadiness as a strength, gives a short exercise for the
   first priority, considers lowering the key, says plainly that no singer is visible and that
-  tone quality was not measured, explains how to film next time, and ends with a one-line
-  scorecard. It does not say whether the singer has a good voice.
+  tone quality was not measured, explains how to film next time, gives a one-line scorecard,
+  and ends with a music-review JSON block for the Music app that carries the measured numbers
+  unchanged and at most three priorities. It does not say whether the singer has a good voice.
 context:
   scaffold_script: place-files.sh

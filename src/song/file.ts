@@ -1,4 +1,5 @@
 import { TARGETS, type ParamValue } from '@/audio/effects'
+import { findJson } from '@/shared/chatReply'
 import { slugify } from '@/shared/format'
 import { formatBars, uniqueId } from './chart'
 import { emptySong } from './create'
@@ -102,20 +103,9 @@ export function importSongFile(text: string, existing?: Song): ImportResult {
 
 /** Finds the song in the text, which may be a bare file or a chat reply with a code block around it. */
 function readFile(text: string): SongFile {
-  const candidates = [text, ...[...text.matchAll(/```(?:json)?\s*([\s\S]*?)```/g)].map((match) => match[1])]
-  const first = text.indexOf('{')
-  const last = text.lastIndexOf('}')
-  if (first >= 0 && last > first) candidates.push(text.slice(first, last + 1))
-
-  for (const candidate of candidates) {
-    try {
-      const value = JSON.parse(candidate.trim())
-      if (value && typeof value === 'object' && Array.isArray(value.sections)) return normalise(value)
-    } catch {
-      // Not this one; try the next candidate.
-    }
-  }
-  throw new Error('No song file found. Paste the whole reply, or the block that starts with { and has "sections" in it.')
+  const file = findJson(text, (value) => Array.isArray(value.sections))
+  if (!file) throw new Error('No song file found. Paste the whole reply, or the block that starts with { and has "sections" in it.')
+  return normalise(file)
 }
 
 /** Fills in anything missing with a sensible value, so a hand-written or slightly off file still imports. */

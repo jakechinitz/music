@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { RhythmMeasures } from './analysis/rhythm'
-import type { VoiceMeasures } from './analysis/voice'
+import type { RhythmMeasures } from '@/shared/analysis/rhythm'
+import type { VoiceMeasures } from '@/shared/analysis/voice'
 import { compareMeasures } from './compare'
 import { diagnose } from './findings'
 import type { Measures } from './types'

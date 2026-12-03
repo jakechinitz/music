@@ -27,6 +27,8 @@ python <this skill's folder>/scripts/checkup.py "<file>" --focus playing --out g
 
 It prints measurements, flagged problems in order of importance, what is going well, and a list of frames it saved. A minute of video takes a few seconds. For stalls it also gives how late each one was, whether they come at every change or only some, and a best guess at the chords involved. An out-of-tune guitar is printed under its own "do before practising" heading.
 
+A pack from the Music app also carries what the app knows about the player, and the script prints it first: their level on the app's learning path, problems that keep coming back, what changed since the last check-up, and the drills they were set with the days they practised them. Use it. Open with what changed. Call a recurring problem recurring, and change the approach rather than setting the same drill a third time. Pitch the advice at their level, and credit the days they practised. With this history, do not ask for a scorecard.
+
 If it reports a problem instead, it says what to tell the player. The common ones:
 - **No code execution available:** you cannot measure. Coach from any photos plus what they describe, using `references/form-checklist.md`, and say that turning on code execution in the Claude app's settings lets you measure their timing and tuning.
 - **The app would not accept the video:** suggest zipping it first, or trimming it to under a minute, or sending the audio plus three or four screenshots, or exporting a check-up pack from the Music app's Coach.
@@ -91,7 +93,21 @@ Use this structure. Keep it tight: the player should be able to act on it withou
 
 End with a **scorecard**: one line of the key numbers, e.g.
 `Scorecard 4 Mar: stalls 3 · timing ±6.2% · tempo −4% · tuning +8c`
-(stalls = the number of `hesitations`; timing = `unevennessPercent`; tempo = `tempoChangePercent`, plus meaning faster; tuning = `offsetCents`; add the voice numbers if they sing). Tell them to paste it in next time. Chats do not share memory, so this line is how progress carries over; when a previous scorecard is in the conversation, open with what changed since.
+(stalls = the number of `hesitations`; timing = `unevennessPercent`; tempo = `tempoChangePercent`, plus meaning faster; tuning = `offsetCents`; add the voice numbers if they sing). Chats do not share memory. For a player with the Music app, the review file (step 7) is what carries progress over; the scorecard is for anyone without the app: tell them to paste it in next time, and when a previous scorecard is in the conversation, open with what changed since.
+
+### 7. Hand the review back to the app
+
+The player's Music app logs each check-up, puts your drills into their daily five minutes and tracks which problems keep coming back — but only if your coaching reaches it. So end every check-up with a **review file**, unless they say they do not use the app.
+
+1. Save your summary and priorities as `read.json` in the check-up folder: the same points as the feedback you just wrote, at most three, most important first. The first one's drill is what the app schedules every day, so write each drill to make sense on its own weeks later. `references/review-file.md` has the exact fields; `finding` is the flag id a priority is about, or null when it comes from the frames or their description.
+2. Run the command the check-up script printed last:
+
+```bash
+python <this skill's folder>/scripts/review_file.py --read guitar-checkup/read.json --report guitar-checkup/report.json
+```
+
+   It adds the check-up's id and every measurement, so no number is copied by hand, and says what to fix if something is missing.
+3. End your reply with the file it prints, complete, in a single json code block. Share the saved `.review.json` too if you can share files. Add one line: *In the Music app, open Coach and choose "Paste a review from the Claude app" (or open this check-up, if you sent it from the app), paste this whole reply and press Apply — the drills then show up in your daily five minutes.*
 
 ## How to say it
 
@@ -117,6 +133,7 @@ The player is trusting you over their own impression of how they sound, so the l
 
 - **Photos only:** go straight to `references/form-checklist.md`. No measurements, no scorecard numbers.
 - **A question only** ("why does my F chord buzz?", "what should I practise?"): start at `form-checklist.md` section 12, follow it to the section it points to, and use `learning-path.md` for what to learn next. Keep the same shape for each point — the problem, why it happens, how to fix it, a drill — but drop "Going well", "What I heard / saw" and the scorecard, since nothing was measured, and say once that the answer is worked out from their description. Close by offering a check-up: a 30–60 second video of the problem gets a far more specific answer, and section 13 of the checklist says how to film it.
+- **Either way, still hand the advice to the app** (step 7): write `read.json` and run `review_file.py` without `--report`, adding `--name "<what it was about>"`. The file then carries your drills with no measurements, and the app schedules them all the same.
 
 ## Reference files
 
@@ -125,6 +142,7 @@ The player is trusting you over their own impression of how they sound, so the l
 | `references/sound-findings.md` | A guitar flag was raised (stalls, tuning, tempo, evenness), or you need to interpret a number |
 | `references/voice-findings.md` | They sing and a voice flag was raised. For a check-up that is mainly about the voice, the singing-coach skill goes further if it is installed |
 | `references/form-checklist.md` | There are frames or photos, or the player describes a physical problem. Sections stand alone: read section 1 plus the ones you need |
+| `references/review-file.md` | Writing `read.json` for step 7: the fields of a review file and what the app does with each |
 | `references/learning-path.md` | Placing the player's level, choosing what to learn next, finding a lesson link or drill for a skill. Long: search it for the skill's heading rather than reading it all |
 
 Lesson links in `learning-path.md` were collected from search results; offer them as "a lesson worth trying", not as something you have checked.

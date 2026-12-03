@@ -129,3 +129,16 @@
 .coach-trend--worse span:last-child {
   color: var(--bad);
 }
+
+.coach-fixed {
+  color: var(--good);
+}
+
+.coach-from-claude > summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.coach-from-claude[open] > summary {
+  margin-bottom: 10px;
+}

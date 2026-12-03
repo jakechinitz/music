@@ -48,6 +48,7 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can pick up the guitar, tune all six strings in under two minutes and name any open string without thinking.',
+      checks: [{ kind: 'tuning' }],
     },
     {
       id: 'g-fretting',
@@ -120,6 +121,12 @@ export const guitar: Curriculum = {
         },
       ],
       checkpoint: 'You can form A, D and E from memory, each within about three seconds, with every string ringing.',
+      checks: [
+        {
+          kind: 'progression', chords: ['A', 'D', 'E'], rounds: 2,
+          honesty: 'The microphone hears that each chord came in turn, not that every string rang. Listen for that yourself.',
+        },
+      ],
     },
     {
       id: 'g-strumming-basics',
@@ -156,6 +163,9 @@ export const guitar: Curriculum = {
         },
       ],
       checkpoint: 'You can strum four even down strums per bar for a full minute at 80 bpm without drifting off the click.',
+      checks: [
+        { kind: 'steady', bpm: 80, seconds: 60, play: 'Strum one chord, four even down strums to the bar.' },
+      ],
     },
     {
       id: 'g-chord-changes',
@@ -199,6 +209,12 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You score 30 or more on one-minute changes for every pair of A, D and E, and can change between them at 60 bpm without stopping your strumming.',
+      checks: [
+        { kind: 'changes', chords: ['A', 'D'], perMinute: 30 },
+        { kind: 'changes', chords: ['A', 'E'], perMinute: 30 },
+        { kind: 'changes', chords: ['D', 'E'], perMinute: 30 },
+        { kind: 'progression', chords: ['A', 'D', 'E', 'A'], bpm: 60, rounds: 2 },
+      ],
     },
     {
       id: 'g-more-open-chords',
@@ -243,6 +259,12 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can play all eight open chords (A, D, E, Em, Am, Dm, G, C) from memory with clean notes, and loop G–Em–C–D at 60 bpm.',
+      checks: [
+        {
+          kind: 'progression', chords: ['G', 'Em', 'C', 'D'], bpm: 60, rounds: 2,
+          honesty: 'This tests the loop. That you know all eight open chords from memory is for you to check.',
+        },
+      ],
     },
     {
       id: 'g-strum-patterns',
@@ -280,6 +302,9 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can play Old Faithful on a single chord for a minute at 80 bpm with a hand that never stops swinging.',
+      checks: [
+        { kind: 'steady', bpm: 80, seconds: 60, play: 'Play Old Faithful (down, down-up, up-down-up) on a single chord.' },
+      ],
     },
     {
       id: 'g-first-songs',
@@ -389,6 +414,9 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can switch between quarter, eighth and sixteenth-note strumming at 70 bpm without losing the click.',
+      checks: [
+        { kind: 'steady', bpm: 70, seconds: 45, play: 'Strum one chord: two bars of quarter notes, two of eighth notes, two of sixteenth notes, and round again.' },
+      ],
     },
     {
       id: 'g-f-chord',
@@ -431,6 +459,12 @@ export const guitar: Curriculum = {
         },
       ],
       checkpoint: 'You can change to a small F in time in the C–Am–F–G loop at 70 bpm and all four strings ring.',
+      checks: [
+        {
+          kind: 'progression', chords: ['C', 'Am', 'F', 'G'], bpm: 70, rounds: 2,
+          honesty: 'The microphone hears that F arrived on time, not that all four strings rang. Listen for that yourself.',
+        },
+      ],
     },
     {
       id: 'g-sus-7th-chords',
@@ -468,6 +502,12 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can decorate D and A with sus chords without stopping your strumming, and play a twelve-bar blues in A from memory.',
+      checks: [
+        {
+          kind: 'progression', chords: ['A7', 'A7', 'A7', 'A7', 'D7', 'D7', 'A7', 'A7', 'E7', 'D7', 'A7', 'E7'], bpm: 80,
+          honesty: 'This tests the twelve-bar blues. Decorating D and A with sus chords while strumming is for you to check.',
+        },
+      ],
     },
     {
       id: 'g-fingerpicking-basics',
@@ -504,6 +544,12 @@ export const guitar: Curriculum = {
         },
       ],
       checkpoint: 'You can fingerpick p-i-m-a-m-i through G–C–D–Em at 60 bpm without looking at your picking hand.',
+      checks: [
+        {
+          kind: 'progression', chords: ['G', 'C', 'D', 'Em'], bpm: 60, rounds: 2,
+          honesty: 'Fingerpick it, p-i-m-a-m-i, without looking at your picking hand. The microphone cannot see which fingers you use.',
+        },
+      ],
     },
     {
       id: 'g-barre-chords',
@@ -547,6 +593,12 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can play F, G, A, Bm and C as barre chords with clean notes and change between open and barre chords in time at 70 bpm.',
+      checks: [
+        {
+          kind: 'progression', chords: ['G', 'Bm', 'C', 'F'], bpm: 70, rounds: 2,
+          honesty: 'Play Bm and F as barre chords. The microphone cannot tell a barre shape from an open one.',
+        },
+      ],
     },
     {
       id: 'g-power-chords-muting',
@@ -584,6 +636,9 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can play a four-power-chord progression in steady eighth notes at 100 bpm, palm-muted, with no extra strings ringing.',
+      checks: [
+        { kind: 'steady', bpm: 100, seconds: 30, play: 'Play a four-power-chord progression in palm-muted eighth notes.' },
+      ],
     },
     {
       id: 'g-pentatonic-scale',
@@ -621,6 +676,12 @@ export const guitar: Curriculum = {
       ],
       checkpoint:
         'You can play pattern 1 up and down from memory at 90 bpm with alternate picking, and improvise simple phrases over a backing track.',
+      checks: [
+        {
+          kind: 'notes', name: 'A minor pentatonic, pattern 1, up and down', notes: 'A C D E G A C D E G A C A G E D C A G E D C A', bpm: 90,
+          honesty: 'This tests the scale. Improvising phrases over a backing track is for you to judge.',
+        },
+      ],
     },
     {
       id: 'g-capo-and-keys',
@@ -768,6 +829,12 @@ export const guitar: Curriculum = {
         },
       ],
       checkpoint: 'You can Travis-pick through C–G–Am–F at 80 bpm with an unbroken alternating thumb.',
+      checks: [
+        {
+          kind: 'progression', chords: ['C', 'G', 'Am', 'F'], bpm: 80, rounds: 2,
+          honesty: 'Travis-pick it with an alternating thumb. The microphone hears the chords and the timing, not the pattern.',
+        },
+      ],
     },
     {
       id: 'g-embellishments',
@@ -841,6 +908,9 @@ export const guitar: Curriculum = {
         },
       ],
       checkpoint: 'You can play a slap groove through a four-chord song at 90 bpm without the rhythm wobbling.',
+      checks: [
+        { kind: 'steady', bpm: 90, seconds: 45, play: 'Play your slap groove through a four-chord song.' },
+      ],
     },
     {
       id: 'g-singing-while-playing',

@@ -29,6 +29,8 @@ python <this skill's folder>/scripts/checkup.py "<file>" --focus singing --out s
 
 It prints measurements, flagged problems in order of importance, what is going well, and a list of frames it saved. A minute of video takes a few seconds.
 
+A pack from the Music app also carries what the app knows about the singer, and the script prints it first: their level on the app's learning path, problems that keep coming back, what changed since the last check-up, and the drills they were set with the days they practised them. Use it. Open with what changed. Call a recurring problem recurring, and change the approach rather than setting the same exercise a third time. Pitch the advice at their level, and credit the days they practised. With this history, do not ask for a scorecard.
+
 If it reports a problem instead, it says what to tell the singer. The common ones:
 - **No code execution available:** you cannot measure. Coach from any photos plus what they describe, using `references/form-checklist.md` section 10, and say that turning on code execution in the Claude app's settings lets you measure their pitch.
 - **The app would not accept the video:** suggest zipping it first, trimming it to under a minute, sending just the audio or a voice memo (pitch is measured from sound; frames only add posture), or exporting a check-up pack from the Music app's Coach.
@@ -98,7 +100,21 @@ Use this structure. Keep it tight: the singer should be able to act on it withou
 
 End with a **scorecard**: one line of the key numbers, e.g.
 `Scorecard 4 Mar: in tune 64% · top notes −22c · scoops 31% · sagging ends 12% · range A2–E4`
-(in tune = `inTunePercent`; top notes = `highNotesBiasCents`; scoops = `scoopPercent`; sagging ends = `saggingEndsPercent`; range = lowest to highest note used). Tell them to paste it in next time. Chats do not share memory, so this line is how progress carries over; when a previous scorecard is in the conversation, open with what changed since.
+(in tune = `inTunePercent`; top notes = `highNotesBiasCents`; scoops = `scoopPercent`; sagging ends = `saggingEndsPercent`; range = lowest to highest note used). Chats do not share memory. For a singer with the Music app, the review file (step 7) is what carries progress over; the scorecard is for anyone without the app: tell them to paste it in next time, and when a previous scorecard is in the conversation, open with what changed since.
+
+### 7. Hand the review back to the app
+
+The singer's Music app logs each check-up, puts your first exercise at the top of their Sing page to do every day, and tracks which problems keep coming back — but only if your coaching reaches it. So end every check-up with a **review file**, unless they say they do not use the app.
+
+1. Save your summary and priorities as `read.json` in the check-up folder: the same points as the feedback you just wrote, at most three, most important first. The first one's exercise is what the app schedules every day, so write each exercise to make sense on its own weeks later. `references/review-file.md` has the exact fields; an exercise goes in the `drill` field, and `finding` is the flag id a priority is about, or null when it comes from the frames or their description.
+2. Run the command the check-up script printed last:
+
+```bash
+python <this skill's folder>/scripts/review_file.py --read singing-checkup/read.json --report singing-checkup/report.json
+```
+
+   It adds the check-up's id and every measurement, so no number is copied by hand, and says what to fix if something is missing.
+3. End your reply with the file it prints, complete, in a single json code block. Share the saved `.review.json` too if you can share files. Add one line: *In the Music app, open Coach and choose "Paste a review from the Claude app" (or open this check-up, if you sent it from the app), paste this whole reply and press Apply — the first exercise then appears at the top of the Sing page, to do every day.*
 
 ## How to say it
 
@@ -126,6 +142,7 @@ The singer is trusting you over their own ears, so the line between measured, se
 
 - **Photos only:** go straight to `references/form-checklist.md`. No measurements, no scorecard numbers.
 - **A question only** ("why can't I hit high notes?", "how do I warm up?", "what should I practise?"): start at `form-checklist.md` section 10, follow it to the section it points to, and use `exercises.md` for the exercises. Keep the same shape for each point — the problem, why it happens, how to fix it, an exercise — but drop "Going well", "What I measured / saw" and the scorecard, since nothing was measured, and say once that the answer is worked out from their description. When several rows of section 10 fit, look for the one cause behind them and keep to three points. The references are written for frames and measurements; turn "in the frames" into something they can check themselves in a mirror or by feel. If they ask what to practise, give the five-minute routine from `exercises.md` section 8 with the exercise for their main complaint in the middle slot. Close by offering a check-up — 30 to 90 seconds of them singing gets a far more specific answer, and section 11 of the checklist says how to record it — unless the health point above applies, in which case offer it for when their voice is back.
+- **Either way, still hand the advice to the app** (step 7): write `read.json` and run `review_file.py` without `--report`, adding `--name "<what it was about>"`. The file then carries your exercises with no measurements, and the app schedules them all the same. When the health point applies, skip the review file: there is nothing to schedule until their voice is back.
 
 ## Reference files
 
@@ -133,6 +150,7 @@ The singer is trusting you over their own ears, so the line between measured, se
 | --- | --- |
 | `references/voice-findings.md` | Anything was flagged, you need to interpret a number, or you need to know what is not measured |
 | `references/form-checklist.md` | There are frames or photos, or the singer describes a problem. Sections stand alone: read section 1 plus the ones you need |
+| `references/review-file.md` | Writing `read.json` for step 7: the fields of a review file and what the app does with each |
 | `references/exercises.md` | A drill needs more detail, they ask what to practise or how to warm up, or about range, registers, voice care or lessons |
 
 If they sing while playing guitar and want the playing coached too, the acoustic-guitar-coach skill does that if it is installed.

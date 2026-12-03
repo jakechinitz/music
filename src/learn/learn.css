@@ -221,6 +221,15 @@
   color: var(--good);
 }
 
+.learn-node--due {
+  border-style: dashed;
+}
+
+.learn-node--due .learn-node__state {
+  color: var(--warn);
+  font-weight: 600;
+}
+
 @media (max-width: 760px) {
   .learn-tree__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -264,6 +273,33 @@
 .learn-instructions {
   font-size: 1.05rem;
   line-height: 1.6;
+  /* Coach drills arrive as numbered steps on separate lines. */
+  white-space: pre-line;
+}
+
+/* ---- Measured tests ---- */
+
+.learn-check-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+
+.learn-check-results li {
+  display: contents;
+}
+
+.learn-check-result--ok > span:first-child {
+  color: var(--good);
+}
+
+.learn-check-result--miss > span:first-child {
+  color: var(--bad);
+  font-weight: 600;
 }
 
 .learn-plan {
