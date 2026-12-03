@@ -46,7 +46,7 @@ One JSON object:
 \`\`\`
 
 - **id**: if the file you were given has an "id", keep it exactly, so importing updates that song instead of making a copy.
-- **sound** at the top is the whole song. A section's **sound** changes it while that section plays. **moments** change it for a range of bars inside a section (bars count from 1): a delay throw on the last line, a swell into the chorus.
+- **sound** at the top is the whole song. A section's **sound** changes it while that section plays, and only then: the next section goes back to the top-level sound plus its own changes, so nothing carries over from one section to the next. **moments** change it for a range of bars inside a section (bars count from 1): a delay throw on the last line, a swell into the chorus.
 - Inside a sound, each path — **voice** (the vocal mic), **instrument** (the guitar or piano), **master** (everything together) — maps effect ids to their settings. Settings you leave out keep their defaults.
 - An effect set to **null** is switched off there: \`"reverb": null\` in a verse turns off a reverb the whole song has. An effect not mentioned carries on from the layer above. Put what is constant at the top and only differences in sections.
 - **chart**: bars separated by "|", lines by "\\n". Several chords in one bar share it equally ("Em C" is two beats each in 4/4). "%" repeats the previous bar. No lyrics. Every section needs at least one bar.
